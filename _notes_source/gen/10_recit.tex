@@ -1,0 +1,22 @@
+\begin{steps}{2}
+\step{Recursive: ``Do it for me''}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic[scale=.85] at (2.3,0){server=c-head};\node[tiny,text=c-head,anchor=north] at (2.3,-0.33){server A};
+\pic[scale=.85] at (4.6,0){server=c-head};\node[tiny,text=c-head,anchor=north] at (4.6,-0.33){server B};
+\pic[scale=.85] at (6.9,0){server=c-head};\node[tiny,text=c-head,anchor=north] at (6.9,-0.33){server C};
+\pic[scale=.85] at (0,0){pc};\node[tiny] at (0,-.45){local machine};
+\draw[msg] (0.42,.12)--node[tiny,above]{1}(1.88,.12);\draw[msgok] (1.88,-.08)--node[tiny,below]{6}(0.42,-.08);
+\draw[msg] (2.7199999999999998,.12)--node[tiny,above]{2}(4.18,.12);\draw[msgok] (4.18,-.08)--node[tiny,below]{5}(2.7199999999999998,-.08);
+\draw[msg] (5.02,.12)--node[tiny,above]{3}(6.4799999999999995,.12);\draw[msgok] (6.4799999999999995,-.08)--node[tiny,below]{4}(5.02,-.08);
+\end{tikzpicture}\end{adjustbox}\capt{Every server asks the next one. The answer comes back the same way.}}
+\step{Iterative: ``Tell me whom to ask''}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic[scale=.85] at (6.1,0.95){server=c-head};\node[tiny,text=c-head,anchor=west] at (6.46,0.95){root};
+\pic[scale=.85] at (6.1,0){server=c-head};\node[tiny,text=c-head,anchor=west] at (6.46,0){com};
+\pic[scale=.85] at (6.1,-0.95){server=c-head};\node[tiny,text=c-head,anchor=west] at (6.46,-0.95){google.com};
+\pic[scale=.85] at (2.6,0){server=c-head};\node[tiny,text=c-head,anchor=north] at (2.6,-0.33){local server};
+\pic[scale=.85] at (0,0){pc};\node[tiny] at (0,-.45){you};
+\draw[msg] (.42,.12)--(2.2,.12);\draw[msgok] (2.2,-.08)--(.42,-.08);
+\draw[msg] (3.05,0.24)--node[tiny,above,pos=.62]{1}(5.72,1.01);\draw[msgread] (5.72,0.83)--(3.05,0.06);
+\draw[msg] (3.05,0.06)--node[tiny,above,pos=.62]{2}(5.72,0.06);\draw[msgread] (5.72,-0.12)--(3.05,-0.12);
+\draw[msg] (3.05,-0.12)--node[tiny,above,pos=.62]{3}(5.72,-0.89);\draw[msgread] (5.72,-1.07)--(3.05,-0.30);
+\end{tikzpicture}\end{adjustbox}\capt{The local server asks one after the other: 1 root, 2 com, 3 google.com.}}
+\end{steps}%

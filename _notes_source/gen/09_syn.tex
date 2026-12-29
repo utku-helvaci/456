@@ -1,0 +1,34 @@
+\begin{steps}{3}
+\step{1. Many SYNs with false addresses}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (0.00,-0.42) {attacker};
+\pic at (4.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (4.00,-0.42) {server};
+\draw[msgbad] (0.62,1.02)--(3.38,1.02);
+\node[small,anchor=south] at (2.00,1.04) {SYN from 1.1.1.1};
+\draw[msgbad] (0.62,0.57)--(3.38,0.57);
+\node[small,anchor=south] at (2.00,0.59) {SYN from 2.2.2.2};
+\draw[msgbad] (0.62,0.12)--(3.38,0.12);
+\node[small,anchor=south] at (2.00,0.14) {SYN from 3.3.3.3};
+\end{tikzpicture}\end{adjustbox}\capt{Every source address is spoofed.}}
+\step{2. The server answers and waits}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (0.00,-0.42) {attacker};
+\pic at (4.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (4.00,-0.42) {server};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (4.00,-0.95){\strut half open: 1.1.1.1};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (4.00,-1.47){\strut half open: 2.2.2.2};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (4.00,-1.98){\strut half open: 3.3.3.3};
+\draw[msgread] (3.38,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (2.00,0.14) {3 $\times$ SYN-ACK};
+\end{tikzpicture}\end{adjustbox}\capt{The ACK never comes. It waits about 3 minutes for each one.}}
+\step{3. No place for real users}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {real user};
+\pic at (4.00,0) {server=c-bad};
+\node[who,text=c-bad,anchor=north] at (4.00,-0.42) {server};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (4.00,-0.95){\strut \textbf{full}};
+\draw[msg] (0.62,0.12)--(3.38,0.12);
+\node[small,anchor=south] at (2.00,0.14) {SYN};
+\end{tikzpicture}\end{adjustbox}\capt{Denial of service.}}
+\end{steps}%

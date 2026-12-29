@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{01}{Introduction to Security}{What must be protected, how it is attacked, who may do what, and the first words of cryptography.}
+  {Ch01-Introduction (slides), exercise ``Access Control'' from Ch08\_0, midterm problem session 27.10.2025 (Q1, Q2, Q4, Q5), problem session 6.11.2023, midterms 2018, 2019, 2022}
+
+\section{The three goals: C I A}
+A system is never just ``secure''. We always say \emph{which property} we want and against \emph{which attacker}. The three main properties:
+
+\fig{01_cia}
+\Needspace{6cm}
+\textbf{The tools for each goal:}
+
+\fig{01_tools}
+The tools for integrity all use \textbf{redundancy}: we store \emph{more} than the data itself.
+
+\Needspace{3.4cm}
+\textbf{No tool, no integrity: the telephone game.} Every child whispers the sentence to the next child:
+\cfig{01_whisper}
+
+\Needspace{8cm}
+\section{Three more goals: A A A}
+\fig{01_aaa}
+\Needspace{4.6cm}
+\textbf{Assurance needs three things.} Example: an online music shop.
+
+\fig{01_music}
+\Needspace{5cm}
+\textbf{Nonrepudiation} = nobody can deny a signed statement later. A signature with a pen can be copied. A \emph{digital} signature is very hard to copy (topic 8).
+
+\fig{01_cheque}
+\Needspace{5cm}
+\textbf{Four tools for anonymity:}
+
+\fig{01_anon}
+\begin{keybox}
+Slide 22 adds one more word: \textbf{usability} = how easy the system is to use. A system that is too hard to use will be used wrongly.
+\end{keybox}
+
+\Needspace{9cm}
+\section{Threats and attacks}
+\fig{01_vta}
+\Needspace{9cm}
+\textbf{The six attacks of the slides.} Every attack hits one of the six goals:
+
+\fig{01_six}
+
+\Needspace{9cm}
+\subsection{Passive and active attacks}
+{\centering\small\renewcommand{\arraystretch}{1.25}\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+ & \rd{Passive attack} & \bad{Active attack}\\\midrule
+What happens? & the attacker only \textbf{listens or watches} & the attacker \textbf{changes} the system or the data, or creates false data\\
+Kinds & release of the message contents; traffic analysis & replay; masquerade; modification of messages; denial of service\\\bottomrule
+\end{tabularx}\par}
+\vspace{1.5mm}
+\fig{01_passive}
+\extranote{Passive attacks leave no trace, so we \emph{prevent} them (encrypt). Active attacks are hard to prevent, so we also try to \emph{detect} them.}
+
+\Needspace{8.5cm}
+\subsection{Which part of the computer can be attacked?\enspace\readlabel}
+{\centering\footnotesize\renewcommand{\arraystretch}{1.25}\begin{tabularx}{\linewidth}{@{}lLLL@{}}\toprule
+ & \textbf{Availability} & \textbf{Confidentiality} & \textbf{Integrity}\\\midrule
+\textbf{Hardware} & a computer is stolen or switched off & a DVD that is not encrypted is stolen & \muted{(empty in the slides)}\\
+\textbf{Software} & programs are deleted & a copy is made without permission & a program is changed: it fails, or does something else\\
+\textbf{Data} & files are deleted & data is read; secrets are found with statistics & files are changed, false files are made\\
+\textbf{Network} & messages are destroyed, the line is cut & messages are read, traffic is watched & messages are changed, delayed, reordered, doubled or invented\\\bottomrule
+\end{tabularx}\par}
+
+\Needspace{7.5cm}
+\subsection{Ten principles for a secure design\enspace\readlabel}
+\fig{01_ten}
+
+\Needspace{10cm}
+\section{Access control: who may do what?}
+\fig{01_two}
+\Needspace{4cm}
+\textbf{Three ways to prove who you are.} Two of them together = \textbf{two-factor} authentication:
+
+\fig{01_know}
+
+\Needspace{9cm}
+\subsection{The access control matrix (ACM)}
+A table. \textbf{Rows} = subjects (users, groups, programs). \textbf{Columns} = objects (files, folders, devices). In the \textbf{cell}: the rights. \texttt{r} = read, \texttt{w} = write, \texttt{x} = execute (start it). An empty cell = no right.
+\cfig{01_acm}
+
+\problem[10cm]{Write this matrix as access control lists and as capability lists}{slides 49--51}
+A big matrix is almost empty. So we store only the filled cells, in one of two ways.
+\steprow{ACL = access control list: cut the matrix into its \emph{columns}. One list for every object: ``who may use me?''}
+\fig{01_acl}
+\steprow{CL = capability list: cut the matrix into its \emph{rows}. One list for every subject: ``what may I use?''}
+\fig{01_cl}
+{\centering\answer{ACL = columns, stored with the \textbf{object}. Capability list = rows, stored with the \textbf{subject}.}\par}
+\vspace{1mm}
+\begin{keybox}
+\textbf{Which one is better?} ``Who can read this file?'': one look into the \textbf{ACL}. ``What can Mike do?'': one look into the \textbf{capability list} of Mike.\par\vspace{1.5mm}
+\textbf{Linux shows a short ACL} with \texttt{ls -l}: three letters for the owner, three for the group, three for all others:\par\vspace{1mm}\fig{01_ls}
+\end{keybox}
+
+\problem[14cm]{Emre can read O1 and owns O3 \dots{} Construct an access control list}{midterm 28.11.2018, Q1}
+Users: Emre, John, Simon, Ahmed. Objects: O1, \dots, O5. Take the text sentence by sentence and fill in the matrix:
+
+\fig{01_m18}
+\steprow{Now read the columns from top to bottom. This is the answer:}
+\fig{01_m18acl}
+
+\Needspace{9cm}
+\subsection{Role-based access control (RBAC)}
+People come and go, but the \textbf{jobs} stay. So the rights are given to \textbf{roles}, and people get roles.
+
+\fig{01_rbac}
+\Needspace{8cm}
+Roles can stand \textbf{above each other}, like in a university. \now{Orange}: a professor with the roles ``Faculty'' and ``Lab Manager'' gets the union of both.
+\cfig{01_hier}
+
+\Needspace{11cm}
+\subsection{Mandatory access control (MAC): the Bell--LaPadula model}
+It comes from the army. Every \textbf{document} has a level, every \textbf{person} has a level (the \emph{clearance}). The goal is \textbf{confidentiality}: secrets must never flow \textbf{down}. The person in the picture has level 2:
+
+\fig{01_blp}
+\begin{keybox}
+\textbf{No read-up} = ``simple security property''.\enspace \textbf{No write-down} = ``star property'' (*-property).\enspace Same level: both allowed.
+\end{keybox}
+\Needspace{5cm}
+\textbf{Why is writing down forbidden?} Because of Trojan horses:
+
+\fig{01_trojan}
+
+\problem[9cm]{Mr Brown has the level 3. Which documents can Mr Brown read, and which write?}{Ch08\_0, last page}
+Five levels: 0 Unclassified, 1 Confidential, 2 Secret, 3 Top secret, 4 Top2 secret. For every document make two comparisons:
+
+\fig{01_brown}
+\vspace{1mm}
+{\centering\fig{01_browntab}\par}
+
+\Needspace{8cm}
+\section{A first look at cryptography}
+Everything here comes back later with all details. Learn the \textbf{words} now.
+\cfig{01_crypt}
+\cfig{01_ology}
+
+\Needspace{8cm}
+\subsection{A cryptosystem has seven parts}
+Example: the Caesar cipher, every letter moves three places.
+\cfig{01_seven}
+{\centering\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}cl@{\hspace{9mm}}cl@{}}\toprule
+1 & plaintexts: all texts with the letters A--Z & 5 & which key belongs to which: $d=-e$\\
+2 & ciphertexts: all texts with the letters A--Z & 6 & encryption algorithm: move every letter $e$ places\\
+3 & encryption keys: only $\{3\}$ & 7 & decryption algorithm: move every letter $d$ places\\
+4 & decryption keys: only $\{-3\}$\\\bottomrule
+\end{tabular}\par}
+
+\Needspace{4.5cm}
+\textbf{The circular shift} $s(\text{letter},k)$: move $k$ places. After Z comes A again. $k<0$: move back.
+\cfig{01_strip}
+{\centering\small $s(D,3)=G$\qquad $s(Z,2)=B$\qquad $s(R,-2)=P$\qquad $s(B,-2)=Z$\par}
+
+\problem[13cm]{Encrypt ``Mathematically give each letter a number'' with $e=5$. Then decrypt with $d=-5$}{exercise, slide 66}
+Every letter gets a number: a\,=\,0, b\,=\,1, \dots, z\,=\,25.\enspace $C=(p+5)\bmod26$\enspace and back\enspace $p=(C-5)\bmod26$. The first word:
+\vspace{1mm}
+
+{\centering\fig{01_e5}\par}
+\vspace{1mm}
+\now{Orange}: 26 or more, so subtract 26. In the same way all the other words:\enspace \fig{01_e5text}\par
+\Needspace{4cm}
+\textbf{Back:} subtract 5. \now{Orange}: below 0, so add 26.
+\vspace{1mm}
+
+{\centering\fig{01_e5back}\par}
+\vspace{1.5mm}
+{\centering\answer{\fig{01_e5text}, and back to the same text.}\par}
+
+\Needspace{5.5cm}
+\subsection{One key or two keys}
+\fig{01_sym}
+\Needspace{6cm}
+\subsection{Signature, hash, MAC, certificate}
+\textbf{Digital signature} (topic 8). Alice encrypts with the \bad{private} key: $C=E_{S_A}(M)$. Everybody can check with the \good{public} key: is $D_{P_A}(C)=M$\,?
+
+\Needspace{5cm}
+\textbf{Hash function} $h$ (topic 7). A short fingerprint of a text of any length:
+\cfig{01_hash}
+\begin{keybox}
+\textbf{One-way}: from the hash nobody can find the message.\quad \textbf{Collision-resistant}: nobody can find two messages with the same hash.\quad We sign the \emph{hash}, not the whole message, because it is short.
+\end{keybox}
+\Needspace{5.5cm}
+\textbf{MAC = message authentication code}: a hash with a secret key inside. $\text{MAC}(K,M)=h(K\,||\,M)$, where $||$ means ``write one after the other''. It protects the \textbf{integrity}:
+
+\fig{01_mac}
+\textbf{Certificate} (topic 8). A trusted office, the \textbf{CA} (certification authority), signs: ``this public key belongs to this name''. Inside: name of the CA, date, end date, web address, organization, public key, hash function, signature. Against phishing: look whether the \emph{right organization} stands in it.
+
+\Needspace{9cm}
+\section{Passwords}
+\textbf{How many passwords are there?} (number of different symbols)$^{\text{length}}$. \textbf{Time} = how long it takes to try them all with one billion tries per second.\par\vspace{1.5mm}
+{\centering\fig{01_pwsix}\hspace{8mm}\fig{01_pwlen}\par}
+\vspace{1.5mm}
+\extranote{The numbers of passwords are from slides 79--80. The column ``Time'' ($10^9$ tries per second) is our addition.}
+
+\begin{methodbox}[A strong password]
+At least \textbf{8 symbols}, with small letters, capital letters, digits and special signs. No word, no name. Good trick: a whole sentence, \texttt{I re@lly want to buy 11 Dogs!}
+\end{methodbox}
+\Needspace{4.5cm}
+\textbf{Slide 78 asks: which of these is strong?}
+
+\fig{01_pwgood}
+\extranote{The slide gives no answer. The reasons are ours.}
+
+\Needspace{8cm}
+\section{Attack the people: social engineering}
+\textbf{Social engineering} = trick \emph{people}, not computers, to get secrets. Add the three B's of spies: \textbf{b}urglary (break in), \textbf{b}ribery (pay money), \textbf{b}lackmail (``or I tell everybody \dots'').
+
+\fig{01_social}
+
+\Needspace{8cm}
+\section{Attack the program: buffer overflow}
+A \textbf{buffer} is a piece of memory for the input. If the program does not check the length, a long input runs \textbf{over the end} and writes into the next variable:\par\vspace{1.5mm}
+{\centering\fig{01_bof}\par}
+\vspace{1.5mm}
+The attacker can choose these extra letters. In this way even \textbf{own code} gets into the program. The language C is in danger, because \texttt{strcpy} copies until it finds the end sign \texttt{\textbackslash 0} and never checks the room.\par\vspace{1mm}
+\extranote{On a normal PC the four bytes \texttt{e r s \textbackslash 0} are now the number $x=\,$\fig{01_x}.}
+
+\begin{methodbox}[What helps]
+Clear instructions and exact security requirements for the programmers.\enspace Test against \emph{all} requirements.\enspace Check every input, most of all from the network and from users.
+\end{methodbox}
+
+\Needspace{5cm}
+\section{Who writes the standards?}
+{\centering\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}lll@{}}\toprule
+\textbf{NIST} & National Institute of Standards and Technology & US agency: DES, AES, SHA\\
+\textbf{ISOC} & Internet Society & home of the groups that make the Internet standards\\
+\textbf{ITU-T} & International Telecommunication Union & part of the United Nations: telephone and networks\\
+\textbf{ISO} & International Organization for Standardization & international standards of all kinds\\\bottomrule
+\end{tabular}\par}
+
+\examsection
+\qa{What are the requirements of confidentiality, integrity and availability? Give examples.}{midterm session Q1; midterm 2019, Q1}{%
+\textbf{Confidentiality}: data is read only by authorized people. Example: the records of a student are seen only by the student and the advisor.\\
+\textbf{Integrity}: data is not changed in an unauthorized way, and it fits the rules. Example: one student number cannot appear twice.\\
+\textbf{Availability}: authorized users get the data in time, as agreed. Example: 24 hours a day, 7 days a week.}
+
+\qa{What are the requirements of assurance, authenticity and anonymity?}{midterm session Q2}{%
+\textbf{Assurance}: trust is managed. Policies say what is expected, permissions say what is allowed, protections enforce it.\\
+\textbf{Authenticity}: statements, policies and permissions are genuine. Tool: digital signature. It also gives nonrepudiation.\\
+\textbf{Anonymity}: records and actions cannot be connected to a person. Tools: aggregation, mixing, proxies, pseudonyms.}
+
+\qa{What is an access control matrix? An access control list? A capability list?}{midterm session Q4}{%
+\textbf{Matrix}: rows = subjects, columns = objects, cell = rights. \textbf{ACL} = one column: for one object, all subjects with their rights. \textbf{Capability list} = one row: for one subject, all objects with the rights. Draw a small example (Problem 1.1).}
+
+\qa[7cm]{What is the mandatory access control model? What two rules does it use? Why is each rule important?}{midterm session Q5; midterm 2022, Q2}{%
+Subjects (users, programs) and objects (files) get levels: Unclassified 0, Confidential 1, Secret 2, Top secret 3. Subject level $i$, object level $j$:\\
+\textbf{Read only if $i\geq j$} (no read-up). Users with a low level cannot read secrets.\\
+\textbf{Write only if $i\leq j$} (no write-down). A Trojan horse in a high-level program cannot copy secrets into a low-level file.\\
+Both rules protect the \textbf{confidentiality}.}
+
+\qa{What is the availability requirement? Why is it important?}{midterm 2022, Q1}{%
+The system is available to authorized users in the agreed times. If not, the work that needs the system stops. In telemedicine people can die; blackouts are possible; the company loses its good name.}
+
+\qa{What is social engineering? Explain the quid pro quo technique.}{midterm 2019, Q2}{%
+Social engineering = methods to get secret information from \emph{people}, for example by bribery. Quid pro quo = ``something for something'': the attacker first does something useful for the victim. The victim wants to give something back and tells, for example, the password.}
+
+\qa{What is a cryptosystem? What is it comprised of?}{problem session 6.11.2023, Q3}{%
+Seven parts: plaintexts, ciphertexts, encryption keys, decryption keys, which key belongs to which, encryption algorithm, decryption algorithm. Example: Caesar.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item Mixing up \textbf{authentication} (who are you?) and \textbf{authorization} (what may you do?).
+\item ACL = \emph{columns}, capability list = \emph{rows}. Not the other way round.
+\item Bell--LaPadula: writing \emph{up} is allowed. It sounds strange, but the model protects only confidentiality, not integrity.
+\item MAC has two meanings: \emph{mandatory access control} and \emph{message authentication code}. In topic 9 there is a third one: the MAC address of a network card.
+\item A hash is not an encryption: there is no way back.
+\end{itemize}
+\end{trapbox}
+
+\begin{keybox}
+\textbf{Slips in the slides.}\enspace Slide 51 (capability lists): ``/usr/passwd'' must be \texttt{/etc/passwd}; roberto has \texttt{r,x} on \texttt{/usr/bin/} (not only r); backup has only \texttt{r} on \texttt{/etc/passwd} (not r,x). So say the matrix and the ACLs.\enspace Slide 72: signatures are usually made on the \emph{hash}, ``not'' is missing in the sentence; SHA-1 gives 160 bits, not 256.
+\end{keybox}
+
+\begin{sumbox}
+\small\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{CIA} & confidentiality (read), integrity (change), availability (in time)\\
+\textbf{AAA} & assurance (trust), authenticity (genuine), anonymity (nobody knows who)\\
+\textbf{Attacks} & eavesdropping, alteration, denial of service, masquerading, repudiation, correlation and traceback\\
+\textbf{Passive / active} & only listen / change or create something\\
+\textbf{Access control} & matrix; ACL = column; capability list = row; roles: union of the rights\\
+\textbf{Bell--LaPadula} & read if person $\geq$ document; write if person $\leq$ document\\
+\textbf{Cryptosystem} & 7 parts; symmetric: one key; public key: two keys\\
+\textbf{Passwords} & (symbols)$^{\text{length}}$; at least 8 symbols of all kinds\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

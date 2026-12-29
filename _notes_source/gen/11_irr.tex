@@ -1,0 +1,11 @@
+\begin{steps}{3}
+\step{$x^4+1$ over GF(2)}{\small $x=1$: $1+1=0$ \bad{zero}\\[1mm]So $(x+1)$ is a factor:\\$x^4+1=(x+1)(x^3+x^2+x+1)$\\[1mm]\bad{reducible}}
+\step{$x^3+x+1$ over GF(2)}{\small $x=0$: $0+0+1=1$\\$x=1$: $1+1+1=1$\\[1mm]No zero, so no factor of degree 1.\\Degree 3 = 1 + 2 is not possible.\\[1mm]\good{irreducible}}
+\step{$x^2+2x+1$ and $x^2+2x+2$ over $Z_3$}{{\footnotesize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}lccc@{}}\toprule
+\textbf{$x$} & \textbf{0} & \textbf{1} & \textbf{2}\\
+\midrule
+$x^2+2x+1$ & 1 & $4\to1$ & $9\to\bad{0}$\\
+$x^2+2x+2$ & 2 & $5\to2$ & $10\to1$\\
+\bottomrule
+\end{tabular}}\capt{First: $(x+1)^2$, \bad{reducible}.\\Second: no zero, \good{irreducible}.}}
+\end{steps}%

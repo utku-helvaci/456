@@ -1,0 +1,59 @@
+\begin{steps}{2}
+\step{$11\bmod7$: put 11 things into rows of 7}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\fill[c-read!55] (0.00,0.00) circle (.11);
+\fill[c-read!55] (0.36,0.00) circle (.11);
+\fill[c-read!55] (0.72,0.00) circle (.11);
+\fill[c-read!55] (1.08,0.00) circle (.11);
+\fill[c-read!55] (1.44,0.00) circle (.11);
+\fill[c-read!55] (1.80,0.00) circle (.11);
+\fill[c-read!55] (2.16,0.00) circle (.11);
+\fill[c-now] (0.00,-0.41) circle (.11);
+\fill[c-now] (0.36,-0.41) circle (.11);
+\fill[c-now] (0.72,-0.41) circle (.11);
+\fill[c-now] (1.08,-0.41) circle (.11);
+\draw[c-read,line width=.7pt,rounded corners=1mm] (-.19,0.19) rectangle (2.35,-0.19);
+\node[small,anchor=west,text=c-read] at (2.44,0.00){1 full row of 7};
+\node[small,anchor=west,text=c-now] at (2.44,-0.41){rest \textbf{4}};
+\end{tikzpicture}\end{adjustbox}\capt{$11=1\cdot7+\now{4}$\enspace so\enspace $11\bmod7=\now{4}$}}
+\step{$-11\bmod7$: go \emph{down} to the next multiple of 7}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[wire] (-3.97,0)--(3.97,0);
+\draw[c-read,line width=1.4pt] (-3.67,0.16)--(-3.67,-0.16);
+\node[small,text=c-read,anchor=north] at (-3.67,-.2){$\mathbf{-14}$};
+\draw[c-mute!60,line width=.5pt] (-3.41,0.08)--(-3.41,-0.08);
+\draw[c-mute!60,line width=.5pt] (-3.14,0.08)--(-3.14,-0.08);
+\draw[c-mute!60,line width=.5pt] (-2.88,0.08)--(-2.88,-0.08);
+\draw[c-mute!60,line width=.5pt] (-2.62,0.08)--(-2.62,-0.08);
+\draw[c-mute!60,line width=.5pt] (-2.36,0.08)--(-2.36,-0.08);
+\draw[c-mute!60,line width=.5pt] (-2.10,0.08)--(-2.10,-0.08);
+\draw[c-read,line width=1.4pt] (-1.83,0.16)--(-1.83,-0.16);
+\node[small,text=c-read,anchor=north] at (-1.83,-.2){$\mathbf{-7}$};
+\draw[c-mute!60,line width=.5pt] (-1.57,0.08)--(-1.57,-0.08);
+\draw[c-mute!60,line width=.5pt] (-1.31,0.08)--(-1.31,-0.08);
+\draw[c-mute!60,line width=.5pt] (-1.05,0.08)--(-1.05,-0.08);
+\draw[c-mute!60,line width=.5pt] (-0.79,0.08)--(-0.79,-0.08);
+\draw[c-mute!60,line width=.5pt] (-0.52,0.08)--(-0.52,-0.08);
+\draw[c-mute!60,line width=.5pt] (-0.26,0.08)--(-0.26,-0.08);
+\draw[c-read,line width=1.4pt] (0.00,0.16)--(0.00,-0.16);
+\node[small,text=c-read,anchor=north] at (0.00,-.2){$\mathbf{0}$};
+\draw[c-mute!60,line width=.5pt] (0.26,0.08)--(0.26,-0.08);
+\draw[c-mute!60,line width=.5pt] (0.52,0.08)--(0.52,-0.08);
+\draw[c-mute!60,line width=.5pt] (0.79,0.08)--(0.79,-0.08);
+\draw[c-mute!60,line width=.5pt] (1.05,0.08)--(1.05,-0.08);
+\draw[c-mute!60,line width=.5pt] (1.31,0.08)--(1.31,-0.08);
+\draw[c-mute!60,line width=.5pt] (1.57,0.08)--(1.57,-0.08);
+\draw[c-read,line width=1.4pt] (1.83,0.16)--(1.83,-0.16);
+\node[small,text=c-read,anchor=north] at (1.83,-.2){$\mathbf{7}$};
+\draw[c-mute!60,line width=.5pt] (2.10,0.08)--(2.10,-0.08);
+\draw[c-mute!60,line width=.5pt] (2.36,0.08)--(2.36,-0.08);
+\draw[c-mute!60,line width=.5pt] (2.62,0.08)--(2.62,-0.08);
+\draw[c-mute!60,line width=.5pt] (2.88,0.08)--(2.88,-0.08);
+\draw[c-mute!60,line width=.5pt] (3.14,0.08)--(3.14,-0.08);
+\draw[c-mute!60,line width=.5pt] (3.41,0.08)--(3.41,-0.08);
+\draw[c-read,line width=1.4pt] (3.67,0.16)--(3.67,-0.16);
+\node[small,text=c-read,anchor=north] at (3.67,-.2){$\mathbf{14}$};
+\fill[c-now] (-2.88,0) circle (.1);\node[small,anchor=north] at (-2.88,-.2){$-11$};
+\draw[msg] (-2.88,.14) to[bend right=38] node[small,above]{$r=3$} (-3.67,.2);
+\fill[c-now] (2.88,0) circle (.1);\node[small,anchor=north] at (2.88,-.2){$11$};
+\draw[msg] (2.88,.14) to[bend right=38] node[small,above]{$r=4$} (1.83,.2);
+\end{tikzpicture}\end{adjustbox}\capt{$-11=-2\cdot7+\now{3}$\enspace so\enspace $-11\bmod7=\now{3}$ (not $-4$)}}
+\end{steps}%

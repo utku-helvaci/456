@@ -1,0 +1,6 @@
+\begin{steps}{4}
+\step{1. The slope $\lambda$}{$\displaystyle\lambda=\frac{y_k-y_m}{x_k-x_m}$\\[1.5mm]$\displaystyle=\frac{84-26}{68-112}=\frac{58}{-44}$\\[1.5mm]$\displaystyle=\frac{58}{213}$ (mod 257)}
+\step{2. Divide = times the inverse}{$213^{-1}\bmod257=\mathbf{146}$\\[1mm](213$\cdot$146 $=$ 31098 $=$ 121$\cdot$257$+$1)\\[1.5mm]$\lambda=58\cdot146=8468$\\[1mm]mod $257=$ \colorbox{c-goodbg}{$\mathbf{244}$}}
+\step{3. $x_R$}{$x_R=\lambda^2-x_m-x_k$\\[1.5mm]$=244^2-112-68$\\[1.5mm]$=59356$\\[1.5mm]mod $257=$ \colorbox{c-goodbg}{$\mathbf{246}$}}
+\step{4. $y_R$}{$y_R=\lambda(x_m-x_R)-y_m$\\[1.5mm]$=244(112-246)-26$\\[1.5mm]$=-32722$\\[1.5mm]mod $257=$ \colorbox{c-goodbg}{$\mathbf{174}$}}
+\end{steps}%

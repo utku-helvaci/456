@@ -1,0 +1,5 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\node[who] at (0,-.6){client};\pic at (9.6,0){server};\node[who] at (9.6,-.6){server};\pic at (4.8,1.15){evil};
+\draw[draw=c-good,fill=c-goodbg,line width=1pt,rounded corners=1.5mm] (1.6,-.32) rectangle (8.0,.32);\draw[msgok] (.55,0)--(9.1,0);\node[small,fill=c-goodbg] at (4.8,0){encrypted, automatically};
+\draw[msgbad,dashed] (4.8,.75)--(4.8,.38);\node[small,anchor=west,text=c-bad] at (5.25,1.15){sees only garbage};
+\end{tikzpicture}\end{adjustbox}%

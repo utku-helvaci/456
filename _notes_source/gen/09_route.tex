@@ -1,0 +1,30 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=k3!70!black,fill=k3!25] (0,0) ellipse (1.95 and 1.55);\draw[draw=k3!70!black,fill=k3!25] (14.6,0) ellipse (1.75 and 1.45);
+\node[small] at (0,1.15){\textbf{LAN A}};\node[small] at (14.75,1.08){\textbf{LAN B}};
+\pic at (-1.00,0.35) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (-1.00,-0.05) {client};
+\pic at (0.35,-0.65) {server=c-head};
+\node[who,text=c-head,anchor=north] at (0.35,-1.05) {server A};
+\pic at (14.90,0.05) {server=c-head};
+\node[who,text=c-head,anchor=north] at (14.90,-0.35) {server B};
+\pic at (2.6,0.3){router};
+\pic at (5.1,0.95){router};
+\pic at (7.6,0.95){router};
+\pic at (10.1,0.5){router};
+\pic at (5.6,-0.95){router};
+\pic at (8.3,-0.95){router};
+\pic at (12.6,0){router};
+\node[who] at (2.75,-.3){gateway};\node[who] at (12.55,-.58){gateway};\node[tiny] at (6.35,1.4){routers};
+\draw[wire] (2.95,.12)--(5.25,-.8);
+\draw[wire] (5.95,-.95)--(7.95,-.95);
+\draw[wire] (8.6,-.8)--(12.25,-.12);
+\draw[wire] (5.35,.68)--(8.05,-.72);
+\draw[msgok,dashed] (-.55,.12)--(-.02,-.42);
+\draw[msg] (-.5,.38)--(2.25,.3);
+\draw[msg] (2.93,.4)--(4.75,.85);
+\draw[msg] (5.46,.95)--(7.24,.95);
+\draw[msg] (7.95,.88)--(9.76,.55);
+\draw[msg] (10.45,.4)--(12.26,.08);
+\draw[msg] (12.95,0)--(14.5,.05);
+\node[small,text=c-good] at (-.42,-.3){1};\node[small,text=c-now] at (3.8,.95){2};
+\end{tikzpicture}\end{adjustbox}%

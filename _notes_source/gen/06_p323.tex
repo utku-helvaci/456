@@ -1,0 +1,25 @@
+\begin{steps}{12}
+\step[raster multicolumn=4]{1. The numbers}{\small primes in $[15,20]$:\\only $p=17$ and $q=19$\\[1.2mm]$N=17\cdot19=\mathbf{323}$\\[1.2mm]$\varphi(N)=16\cdot18=\mathbf{288}$\\[1.2mm]choose \textbf{5}: $\gcd(5,288)=1$}
+\step[raster multicolumn=8]{2. $5^{-1}\bmod288$ with extended Euclid}{{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}c@{\hspace{5mm}}rrr@{\hspace{5mm}}c@{}rrr@{}}\toprule
+\textbf{$Q$} & \textbf{$A_1$} & \textbf{$A_2$} & \textbf{$A_3$} &  & \textbf{$B_1$} & \textbf{$B_2$} & \textbf{$B_3$}\\
+\midrule
+ & $1$ & $0$ & $288$ &  & $0$ & $1$ & $5$\\
+57 & $0$ & $1$ & $5$ &  & $1$ & $-57$ & $3$\\
+1 & $1$ & $-57$ & $3$ &  & $-1$ & $58$ & $2$\\
+1 & $-1$ & $58$ & $2$ &  & $2$ & \colorbox{c-goodbg}{$\mathbf{-115}$} & $\mathbf{1}$\\
+\bottomrule
+\end{tabular}}\\[1mm]$-115\bmod288=-115+288=\mathbf{173}$.\enspace Check: $5\cdot173=865=3\cdot288+1$ \good{ok}\\[.8mm]\rd{public key $\mathbf{(173,323)}$},\enspace \bad{private key $\mathbf{(5,323)}$}}
+\step[raster multicolumn=6]{3. Encrypt $M=11$ with the \rd{public} key}{{\footnotesize $173=128+32+8+4+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$11^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{11}$}\\
+$11^{2}$ & $=$ & $11^2$ & $\to$ & $121$\\
+$11^{4}$ & $=$ & $121^2=14641$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{106}$}\\
+$11^{8}$ & $=$ & $106^2=11236$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{254}$}\\
+$11^{16}$ & $=$ & $254^2=64516$ & $\to$ & $239$\\
+$11^{32}$ & $=$ & $239^2=57121$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{273}$}\\
+$11^{64}$ & $=$ & $273^2=74529$ & $\to$ & $239$\\
+$11^{128}$ & $=$ & $239^2=57121$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{273}$}\\
+\end{tabular}}\\[.8mm]$11\cdot106=1166\to197$\\$197\cdot254=50038\to296$\\$296\cdot273=80808\to58$\\$58\cdot273=15834\to7$\\[.8mm]$11^{173}\bmod 323=$ \colorbox{c-goodbg}{$\mathbf{7}$}}}
+\step[raster multicolumn=6]{4. Decrypt $C=7$ with the \bad{private} key}{{\footnotesize $5=4+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$7^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{7}$}\\
+$7^{2}$ & $=$ & $7^2$ & $\to$ & $49$\\
+$7^{4}$ & $=$ & $49^2=2401$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{140}$}\\
+\end{tabular}}\\[.8mm]$7\cdot140=980\to11$\\[.8mm]$7^{5}\bmod 323=$ \colorbox{c-goodbg}{$\mathbf{11}$}}}
+\end{steps}%

@@ -1,0 +1,38 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[draw=c-head,fill=c-readbg,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](ia) at (0.00,0){a};
+\node[draw=c-head,fill=c-nowbg,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](oa) at (0.00,-4.9){a};
+\node[draw=c-head,fill=c-readbg,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](ib) at (1.75,0){b};
+\node[draw=c-head,fill=c-soft,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](ob) at (1.75,-4.9){b};
+\node[draw=c-head,fill=c-readbg,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](ic) at (3.50,0){c};
+\node[draw=c-head,fill=c-soft,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](oc) at (3.50,-4.9){c};
+\node[draw=c-head,fill=c-readbg,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](id) at (5.25,0){d};
+\node[draw=c-head,fill=c-soft,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](od) at (5.25,-4.9){d};
+\node[draw=c-head,fill=c-readbg,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](ie) at (7.00,0){e};
+\node[draw=c-head,fill=c-nowbg,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](oe) at (7.00,-4.9){e};
+\node[draw=c-head,fill=c-readbg,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](if) at (8.75,0){f};
+\node[draw=c-head,fill=c-soft,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](of) at (8.75,-4.9){f};
+\node[draw=c-head,fill=c-readbg,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](ig) at (10.50,0){g};
+\node[draw=c-head,fill=c-soft,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](og) at (10.50,-4.9){g};
+\node[draw=c-head,fill=c-readbg,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](ih) at (12.25,0){h};
+\node[draw=c-head,fill=c-soft,minimum width=1.5cm,minimum height=.6cm,font=\bfseries](oh) at (12.25,-4.9){h};
+\draw[line width=.8pt,draw=c-mute!65,-{Stealth[length=1.8mm]}] (ia.south) .. controls +(0,-3.0) and +(0,1.3) .. (ob.north);
+\draw[line width=.8pt,draw=c-mute!65,-{Stealth[length=1.8mm]}] (ib.south) .. controls +(0,-3.0) and +(0,1.3) .. (oc.north);
+\draw[line width=.8pt,draw=c-mute!65,-{Stealth[length=1.8mm]}] (ic.south) .. controls +(0,-3.0) and +(0,1.3) .. (od.north);
+\draw[line width=.8pt,draw=c-mute!65,-{Stealth[length=1.8mm]}] (ie.south) .. controls +(0,-3.0) and +(0,1.3) .. (of.north);
+\draw[line width=.8pt,draw=c-mute!65,-{Stealth[length=1.8mm]}] (if.south) .. controls +(0,-3.0) and +(0,1.3) .. (og.north);
+\draw[line width=.8pt,draw=c-mute!65,-{Stealth[length=1.8mm]}] (ig.south) .. controls +(0,-3.0) and +(0,1.3) .. (oh.north);
+\node[draw=c-now,fill=c-nowbg,rounded corners=1mm,minimum width=4.3cm,align=center,font=\footnotesize](t1) at (10.60,-2.05){$\mathbf{T_1}=h+\mathrm{Ch}(e,f,g)+\Sigma_1(e)+W_t+K_t$};
+\node[draw=c-now,fill=c-nowbg,rounded corners=1mm,minimum width=3.2cm,align=center,font=\footnotesize](t2) at (1.75,-2.05){$\mathbf{T_2}=\Sigma_0(a)+\mathrm{Maj}(a,b,c)$};
+\node[circle,draw=c-good,fill=c-goodbg,inner sep=1.4pt,font=\small](pa) at (0.00,-3.75){$+$};
+\node[circle,draw=c-good,fill=c-goodbg,inner sep=1.4pt,font=\small](pe) at (7.00,-3.75){$+$};
+\draw[msg] (t2.south -| 0.00,0)--(pa);
+\draw[msg] (t1.south) -- (10.60,-3.05) -- (0.90,-3.05) -- (pa);
+\draw[msg] (7.90,-3.05)--(pe);
+\draw[msgok] (pa)--(oa);
+\draw[msgok] (pe)--(oe);
+\draw[msgread] (id.south)--(5.25,-1.3)--(pe);
+\node[lab] at (0.00,.62){in};
+\node[lab] at (0.00,-5.5){out: $T_1+T_2$};\node[lab] at (7.00,-5.5){out: $d+T_1$};
+\node[small,text=c-mute] at (3.50,-5.5){only moved};
+\node[small,text=c-mute] at (10.50,-5.5){only moved};
+\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,10 @@
+\begin{steps}{4}
+\step{1. Letters to numbers}{\small ``\texttt{pl}'' $\to\ \begin{pmatrix}15\\11\end{pmatrix}$}
+\step{2. Multiply: row $\times$ column}{$ \begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}15\\11\end{pmatrix}=\begin{pmatrix}37\\89\end{pmatrix}$\capt{$1\cdot15+2\cdot11=37$\\$3\cdot15+4\cdot11=89$}}
+\step{3. Take mod 27}{$\begin{pmatrix}37\\89\end{pmatrix}\to\begin{pmatrix}10\\8\end{pmatrix}$\\[1.2mm]\small ciphertext \good{``\texttt{ki}''}}
+\step{4. Is the key allowed?}{$\det K=1\cdot4-2\cdot3=-2$\\[1mm]$-2\bmod 27=25$\\[1mm]$\gcd(25,27)=1$: \good{yes}}
+\step{5. Inverse of 25 mod 27}{$25\cdot13=325=12\cdot27+1$\\[1.2mm]so $\det^{-1}=\mathbf{13}$}
+\step{6. Inverse key}{$13\cdot\begin{pmatrix}4&-2\\-3&1\end{pmatrix}$\\[1mm]$\to K^{-1}=\begin{pmatrix}25&1\\15&13\end{pmatrix}$}
+\step{7. Check $K\cdot K^{-1}$}{$\begin{pmatrix}55&27\\135&55\end{pmatrix}$\\[1mm]$\to\begin{pmatrix}1&0\\0&1\end{pmatrix}$ \good{right}}
+\step{8. Decrypt}{$\begin{pmatrix}25&1\\15&13\end{pmatrix}\begin{pmatrix}10\\8\end{pmatrix}=\begin{pmatrix}258\\254\end{pmatrix}$\\[1mm]$\to\begin{pmatrix}15\\11\end{pmatrix}=$ \good{``\texttt{pl}''}}
+\end{steps}%

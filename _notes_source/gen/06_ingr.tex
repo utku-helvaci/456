@@ -1,0 +1,10 @@
+{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}llll@{}}\toprule
+ & \textbf{What} & \textbf{Who knows it?} & \textbf{Where from?}\\
+\midrule
+$p,q$ & two different prime numbers & \bad{private} & chosen\\
+$N$ & $N=p\cdot q$, the \textbf{modulus} & \rd{public} & calculated\\
+$\varphi(N)$ & $(p-1)(q-1)$, Euler's totient & \bad{private} & calculated\\
+$e$ & $1<e<\varphi(N)$ and $\gcd(e,\varphi(N))=1$ & \rd{public} & chosen\\
+$d$ & $d=e^{-1}\bmod\varphi(N)$, so $e\cdot d\bmod\varphi(N)=1$ & \bad{private} & calculated\\
+\bottomrule
+\end{tabular}}%

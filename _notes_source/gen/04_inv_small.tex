@@ -1,0 +1,20 @@
+\begin{steps}{3}
+\step{$5^{-1}\bmod7$}{{\footnotesize\setlength{\tabcolsep}{3.4pt}\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}lcccccc@{}}\toprule
+$x$ & 1 & 2 & 3 & 4 & 5 & 6\\
+$5x$ & 5 & 10 & 15 & 20 & 25 & 30\\
+$\bmod{7}$ & 5 & 3 & \colorbox{c-goodbg}{$\mathbf{1}$} & 6 & 4 & 2\\
+\bottomrule
+\end{tabular}}\capt{$5\cdot3=15=2\cdot7+1$\\so $5^{-1}=\mathbf3$}}
+\step{$5^{-1}\bmod8$}{{\footnotesize\setlength{\tabcolsep}{3.4pt}\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}lccccccc@{}}\toprule
+$x$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+$5x$ & 5 & 10 & 15 & 20 & 25 & 30 & 35\\
+$\bmod{8}$ & 5 & 2 & 7 & 4 & \colorbox{c-goodbg}{$\mathbf{1}$} & 6 & 3\\
+\bottomrule
+\end{tabular}}\capt{$5\cdot5=25=3\cdot8+1$\\so $5^{-1}=\mathbf5$}}
+\step{$6^{-1}\bmod8$}{{\footnotesize\setlength{\tabcolsep}{3.4pt}\renewcommand{\arraystretch}{1.15}\begin{tabular}{@{}lccccccc@{}}\toprule
+$x$ & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+$6x$ & 6 & 12 & 18 & 24 & 30 & 36 & 42\\
+$\bmod{8}$ & 6 & 4 & 2 & 0 & 6 & 4 & 2\\
+\bottomrule
+\end{tabular}}\capt{Never 1, because $\gcd(6,8)=2$.\\\bad{No inverse.}}}
+\end{steps}%

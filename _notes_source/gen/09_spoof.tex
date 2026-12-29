@@ -1,0 +1,53 @@
+\begin{steps}{2}
+\step{Before: the ARP caches are right}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Alice \,.105};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut 192.168.1.1 $\to$ \dots{}:01};
+\pic at (2.75,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.75,-0.42) {Eve \,.106};
+\pic at (5.50,0) {router=c-head};
+\node[who,text=c-head,anchor=north] at (5.50,-0.42) {Bob \,.1 (gateway)};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-0.95){\strut 192.168.1.105 $\to$ \dots{}:02};
+\draw[msgok] (0.62,0.62)--(4.88,0.62);
+\node[small,anchor=south] at (2.75,0.64) {data to MAC \dots{}:01};
+\end{tikzpicture}\end{adjustbox}\capt{MAC addresses: Bob \texttt{00:11:22:33:44:01}, Alice \texttt{\dots{}:02}, Eve \texttt{\dots{}:03}}}
+\step{1. Eve lies to Alice}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Alice \,.105};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut 192.168.1.1 $\to$ \dots{}:\bad{03}};
+\pic at (2.75,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.75,-0.42) {Eve \,.106};
+\pic at (5.50,0) {router=c-head};
+\node[who,text=c-head,anchor=north] at (5.50,-0.42) {Bob \,.1 (gateway)};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-0.95){\strut 192.168.1.105 $\to$ \dots{}:02};
+\draw[msgbad] (2.13,0.62)--(0.62,0.62);
+\node[small,anchor=south] at (1.38,0.64) {``.1 is at \dots{}:03''};
+\end{tikzpicture}\end{adjustbox}\capt{An ARP reply without a question. Alice believes it and changes the cache.}}
+\step{2. Eve lies to Bob}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Alice \,.105};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut 192.168.1.1 $\to$ \dots{}:\bad{03}};
+\pic at (2.75,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.75,-0.42) {Eve \,.106};
+\pic at (5.50,0) {router=c-head};
+\node[who,text=c-head,anchor=north] at (5.50,-0.42) {Bob \,.1 (gateway)};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-0.95){\strut 192.168.1.105 $\to$ \dots{}:\bad{03}};
+\draw[msgbad] (3.37,0.62)--(4.88,0.62);
+\node[small,anchor=south] at (4.12,0.64) {``.105 is at \dots{}:03''};
+\end{tikzpicture}\end{adjustbox}\capt{Now both caches are \textbf{poisoned}.}}
+\step{After: Eve is the man in the middle}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Alice \,.105};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut 192.168.1.1 $\to$ \dots{}:\bad{03}};
+\pic at (2.75,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.75,-0.42) {Eve \,.106};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.75,-0.95){\strut reads all};
+\pic at (5.50,0) {router=c-head};
+\node[who,text=c-head,anchor=north] at (5.50,-0.42) {Bob \,.1 (gateway)};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-0.95){\strut 192.168.1.105 $\to$ \dots{}:\bad{03}};
+\draw[msgbad] (0.62,0.12)--(2.13,0.12);
+\node[small,anchor=south] at (1.38,0.14) {data};
+\draw[msgbad] (3.37,0.12)--(4.88,0.12);
+\node[small,anchor=south] at (4.12,0.14) {data};
+\end{tikzpicture}\end{adjustbox}\capt{Reading: passwords. Changing: false data. Stopping: denial of service.}}
+\end{steps}%

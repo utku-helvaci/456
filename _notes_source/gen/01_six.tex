@@ -1,0 +1,47 @@
+\begin{steps}{3}
+\step{1. Eavesdropping}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){Alice};
+\pic at (4.2,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (4.2,-0.42){Bob};
+\draw[msg] (.55,.08)--node[small,above]{PIN 1234}(3.65,.08);\draw[msgbad,dashed] (2.1,.0)--(2.1,-.4);\pic at (2.1,-0.85){evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.1,-1.27){Eve};
+\path (0,1.0) (0,-1.75);
+\end{tikzpicture}\end{adjustbox}\capt{Somebody listens on the line.\\Against \now{confidentiality}.}}
+\step{2. Alteration}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){Alice};
+\pic at (4.2,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (4.2,-0.42){Bob};
+\pic at (2.1,0){evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.1,-0.42){Eve};
+\draw[msg] (.5,.1)--node[small,above]{pay 10}(1.65,.1);\draw[msgbad] (2.55,.1)--node[small,above,text=c-bad]{pay 1000}(3.72,.1);\path (0,1.0) (0,-1.75);
+\end{tikzpicture}\end{adjustbox}\capt{Catch it, change it, send it on: \textbf{man in the middle}.\\Against \now{integrity}.}}
+\step{3. Denial of service (DoS)}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){Alice};
+\pic at (4.2,0){server=c-bad};\draw[msg,draw=c-mute] (.55,.08)--(2.9,.08);\draw[c-bad,line width=1.4pt] (3.0,-.1)--(3.3,.26)(3.0,.26)--(3.3,-.1);\draw[msgbad] (2.30,-.85)--(3.70,-.35);\draw[msgbad] (2.62,-.85)--(3.80,-.35);\draw[msgbad] (2.94,-.85)--(3.90,-.35);\draw[msgbad] (3.26,-.85)--(4.00,-.35);\draw[msgbad] (3.58,-.85)--(4.10,-.35);\pic at (1.6,-0.85){evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (1.6,-1.27){Eve};
+\path (0,1.0) (0,-1.75);
+\end{tikzpicture}\end{adjustbox}\capt{So much spam or traffic that real users get no answer.\\Against \now{availability}.}}
+\step{4. Masquerading}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (0,-0.42){Eve};
+\pic at (4.2,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (4.2,-0.42){Bob};
+\draw[msgbad] (.55,.08)--node[small,above]{``From: Alice''}(3.65,.08);\node[small,align=center] at (2.1,-1.25){\textbf{phishing}: a false bank page\\\textbf{spoofing}: a false sender address};\path (0,1.0) (0,-1.75);
+\end{tikzpicture}\end{adjustbox}\capt{Somebody plays another person.\\Against \now{authenticity}.}}
+\step{5. Repudiation}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-bad};
+\node[who,text=c-bad,anchor=north] at (0,-0.42){Alice};
+\pic at (4.2,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (4.2,-0.42){Bob};
+\pic at (2.1,.2){doc};\node[small] at (2.1,-.4){``10 PCs, please''};\node[tag=c-bad] at (1.1,-1.3){``I never ordered them!''};\path (0,1.0) (0,-1.75);
+\end{tikzpicture}\end{adjustbox}\capt{Somebody denies an order or the receipt of data.\\Against \now{assurance}.}}
+\step{6. Correlation and traceback}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,.45){doc};\pic at (0,-.35){doc};\pic at (0,-1.15){doc};\node[small,anchor=west] at (.35,.45){lives in Famagusta};\node[small,anchor=west] at (.35,-.35){studies CMPE};\node[small,anchor=west] at (.35,-1.15){plays chess};
+\draw[msgbad] (2.95,.4)--(3.65,-.1);\draw[msgbad] (2.95,-.35)--(3.65,-.35);\draw[msgbad] (2.95,-1.1)--(3.65,-.6);\pic at (4.2,-0.35){person=c-head};
+\node[who,text=c-head,anchor=north] at (4.2,-0.77){Bob!};
+\path (0,1.0) (0,-1.75);
+\end{tikzpicture}\end{adjustbox}\capt{Many small pieces together show the person.\\Against \now{anonymity}.}}
+\end{steps}%

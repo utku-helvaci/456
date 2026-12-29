@@ -1,0 +1,14 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tag=c-head](p) at (0,0){DOG};\node[draw=c-now,fill=c-nowbg,rounded corners=.8mm,minimum width=1.5cm,minimum height=.9cm,font=\small\bfseries](e) at (3.4,0){encrypt};\node[tag=c-bad](c) at (7.0,0){GRJ};
+\node[draw=c-now,fill=c-nowbg,rounded corners=.8mm,minimum width=1.5cm,minimum height=.9cm,font=\small\bfseries](d) at (10.6,0){decrypt};\node[tag=c-head](q) at (14.0,0){DOG};
+\draw[msg] (p)--(e);\draw[msg] (e)--(c);\draw[msg] (c)--(d);\draw[msg] (d)--(q);
+\pic at (3.4,1.35){key};\draw[msg] (3.4,1.1)--(e.north);\pic at (10.6,1.35){key};\draw[msg] (10.6,1.1)--(d.north);
+\node[small,anchor=west] at (3.85,1.35){$3$};\node[small,anchor=west] at (11.05,1.35){$-3$};\draw[labar,<->,>={Stealth[length=1.6mm]}] (4.4,1.35)--(10.0,1.35);
+\node[circle,fill=c-name,text=white,font=\scriptsize\bfseries,inner sep=1.1pt] at (0,0.52){1};
+\node[circle,fill=c-name,text=white,font=\scriptsize\bfseries,inner sep=1.1pt] at (7.0,0.52){2};
+\node[circle,fill=c-name,text=white,font=\scriptsize\bfseries,inner sep=1.1pt] at (2.85,1.35){3};
+\node[circle,fill=c-name,text=white,font=\scriptsize\bfseries,inner sep=1.1pt] at (10.05,1.72){4};
+\node[circle,fill=c-name,text=white,font=\scriptsize\bfseries,inner sep=1.1pt] at (7.2,1.35){5};
+\node[circle,fill=c-name,text=white,font=\scriptsize\bfseries,inner sep=1.1pt] at (3.4,-0.68){6};
+\node[circle,fill=c-name,text=white,font=\scriptsize\bfseries,inner sep=1.1pt] at (10.6,-0.68){7};
+\end{tikzpicture}\end{adjustbox}%

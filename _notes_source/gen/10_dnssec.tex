@@ -1,0 +1,9 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\node[who] at (0,-.62){client};\node[tag=c-good] at (0,-1.15){knows the key of \textbf{.com}};
+\pic at (5.2,0){server};\node[who] at (5.2,-.62){book.example.com};
+\pic at (9.8,0){server};\node[who] at (9.8,-.62){example.com};
+\pic at (14.4,0){server};\node[who] at (14.4,-.62){.com};
+\node[tag=c-now] at (5.2,1.05){1.1.1.1\\+ my signature\\+ my key $K_1$};\node[tag=c-read] at (9.8,1.05){``$K_1$ is right''\\+ my signature\\+ my key $K_2$};\node[tag=c-good] at (14.4,1.05){``$K_2$ is right''\\+ my signature};
+\draw[msg] (12.95,1.05)--(11.2,1.05);\draw[msg] (8.4,1.05)--(6.45,1.05);\draw[msgok] (3.95,1.05)--(.55,.2);\node[small,text=c-good] at (1.55,1.15){all three go to the client};
+\node[lab] at (12.1,.72){vouches for};\node[lab] at (7.45,.72){vouches for};
+\end{tikzpicture}\end{adjustbox}%

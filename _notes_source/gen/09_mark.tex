@@ -1,0 +1,14 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0.00) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (0.00,-0.40) {attacker};
+\pic at (2.6,0){router};\node[who] at (2.6,-.6){R1};
+\pic at (5.2,0){router};\node[who] at (5.2,-.6){R2};
+\pic at (7.800000000000001,0){router};\node[who] at (7.800000000000001,-.6){R3};
+\pic at (10.40,0.00) {server=c-bad};
+\node[who,text=c-bad,anchor=north] at (10.40,-0.40) {victim};
+\draw[msgold] (0.45,0)--(2.15,0);
+\draw[msgold] (3.05,0)--(4.75,0);
+\draw[msgold] (5.65,0)--(7.35,0);
+\draw[msgold] (8.25,0)--(9.95,0);
+\node[small,text=c-now] at (2.6,.65){$p\,(1-p)^2$};\node[small,text=c-now] at (5.2,.65){$p\,(1-p)$};\node[small,text=c-now] at (7.8,.65){$p$};
+\end{tikzpicture}\end{adjustbox}%

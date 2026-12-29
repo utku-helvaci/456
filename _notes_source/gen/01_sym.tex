@@ -1,0 +1,22 @@
+\begin{steps}{2}
+\step{Symmetric = shared key: one key for both}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Alice};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut key $K$};
+\pic at (5.20,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (5.20,-0.42) {Bob};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.20,-0.95){\strut key $K$};
+\draw[msg] (0.62,0.12)--(4.58,0.12);
+\node[small,anchor=south] at (2.60,0.14) {$C=E_K(M)$};
+\end{tikzpicture}\end{adjustbox}\capt{Fast. Problem: how does $K$ come to Bob? (AES, DES)}}
+\step{Public key: two keys of Bob}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Alice};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $P_B$: public, for all};
+\pic at (5.20,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (5.20,-0.42) {Bob};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.20,-0.95){\strut $S_B$: private, only Bob};
+\draw[msg] (0.62,0.12)--(4.58,0.12);
+\node[small,anchor=south] at (2.60,0.14) {$C=E_{P_B}(M)$};
+\end{tikzpicture}\end{adjustbox}\capt{$M=D_{S_B}(C)$. Slow, so mainly used to send a key. (RSA)}}
+\end{steps}%

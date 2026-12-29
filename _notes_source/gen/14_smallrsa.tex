@@ -1,0 +1,5 @@
+\begin{steps}{3}
+\step{Small message, small public $e=3$}{\small $N=33$, $m=3$\\[1mm]$C=3^3=27$\\[1mm]$27<33$, so ``mod 33'' did nothing!\\[1mm]\bad{Attacker:} $\sqrt[3]{27}=\mathbf3$\capt{No private key was needed.}}
+\step{The same $m$ to three people, $e=3$}{\small $m^3\bmod33=10$\\$m^3\bmod85=65$\\$m^3\bmod46=34$\\[1mm]Only one number below $33\cdot85\cdot46$ fits: $m^3=1000$\\[1mm]\bad{Attacker:} $\sqrt[3]{1000}=\mathbf{10}$}
+\step{Small subgroup in Diffie--Hellman}{\small $q=11$. The attacker sends $Y=10$.\\[1mm]$10^X\bmod11=10,1,10,1,\dots$\\[1mm]Only \textbf{two} possible keys $K$.\\[1mm]Try both. $K=1$: $X$ is even.\capt{The numbers $\{1,10\}$ are a \textbf{small subgroup}.}}
+\end{steps}%

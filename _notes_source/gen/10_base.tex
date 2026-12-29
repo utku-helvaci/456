@@ -1,0 +1,6 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tag=c-read] (a) at (0,0){1\,000\,000 events};\node[tag=c-bad] (b) at (4.6,.6){100 attacks};\node[tag=c-good] (c) at (4.6,-.6){999\,900 harmless};
+\node[tag=c-good] (d) at (9.6,.6){99\% $\to$ \textbf{99} right alarms};\node[tag=c-bad] (e) at (9.6,-.6){1\% $\to$ \textbf{9\,999} false alarms};
+\draw[msgold] (a)--(b);\draw[msgold] (a)--(c);\draw[msgold] (b)--(d);\draw[msgold] (c)--(e);
+\node[small,anchor=west] at (12.6,0){$\dfrac{99}{99+9999}\approx1\%$};
+\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,17 @@
+\begin{steps}{3}
+\step{\badge{c-head}{A}~Assurance: can I trust it?}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){user};
+\pic at (4.2,0){server};\node[who,anchor=north] at (4.2,-.42){system};\draw[msgok] (.55,.2)--node[small,above]{trust}(3.65,.2);\draw[msgok] (3.65,-.1)--node[small,below]{trust}(.55,-.1);
+\end{tikzpicture}\end{adjustbox}\capt{How trust is made and managed. People and systems behave \textbf{as we expect}. It works in both directions.}}
+\step{\badge{c-head}{A}~Authenticity: is it genuine?}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){Alice};
+\draw[msg] (.55,.08)--(1.45,.08);\pic at (2.1,.05){cert};\draw[msgok] (2.7,.08)--(3.6,.08);\pic at (4.2,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (4.2,-0.42){Bob};
+\node[small] at (2.1,-.62){signed by Alice};
+\end{tikzpicture}\end{adjustbox}\capt{Statements, rules and permissions are \textbf{really from} the person who seems to give them. Tool: \textbf{digital signature}.}}
+\step{\badge{c-head}{A}~Anonymity: nobody knows who}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){doc};\pic at (.75,0){doc};\pic at (1.5,0){doc};\draw[msgbad,dashed] (2.0,.05)--node[small,above]{whose?}(3.6,.05);\pic at (4.2,0){person=c-dim};\path (0,-.75);
+\end{tikzpicture}\end{adjustbox}\capt{A record or an action \textbf{cannot be connected} to one person.}}
+\end{steps}%

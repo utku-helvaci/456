@@ -1,0 +1,11 @@
+{\footnotesize\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}>{\raggedright}p{1.7cm}>{\raggedright}p{2.9cm}>{\raggedright}p{3.5cm}>{\raggedright}p{3.2cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}\toprule
+ & \textbf{WEP} & \textbf{WPA} & \textbf{WPA2} & \textbf{WPA3}\\
+\midrule
+Year & 1997 & 2003 & 2004 & 2018\\
+Standard & 802.11 & draft of 802.11i & 802.11i & \\
+Encryption & RC4 & RC4, keys change & \textbf{AES} (CCMP) & AES-128 (personal),\newline AES-256 in GCM (enterprise)\\
+Key & short & 128 bits, start value 48 bits & 128 bits & 192-bit strength in enterprise mode\\
+New &  & integrity check, frame counter against replay, user name and password & MAC by CCMP, needs newer hardware & key exchange SAE, forward secrecy, protected management frames (802.11w)\\
+Safe? & \bad{no}: broken in 3 minutes (FBI, 2005) & better & \good{good} & \good{best}, also with weak passwords\\
+\bottomrule
+\end{tabular}}%

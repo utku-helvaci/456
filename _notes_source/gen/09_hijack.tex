@@ -1,0 +1,8 @@
+{\footnotesize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}clrrrl@{}}\toprule
+ & \textbf{Who sends} & \textbf{seq} & \textbf{length} & \textbf{ack} & \\
+\midrule
+1 & client $\to$ server & 1873994000 & 45 &  & \\
+2 & server $\to$ client & 1052289000 & 220 & \rd{1873994045} & $1873994000+45$\\
+\bad{3} & \bad{attacker} $\to$ server, source = client & \bad{1873994045} & 75 & \bad{1052289220} & $1052289000+220$\\
+\bottomrule
+\end{tabular}}%

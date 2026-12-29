@@ -1,0 +1,24 @@
+\begin{steps}{12}
+\step[raster multicolumn=7]{Class table}{{\footnotesize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}rrrr@{\hspace{4mm}}c@{}rrl@{}}\toprule
+\textbf{$q$} & \textbf{$m$} & \textbf{$b$} & \textbf{$r$} &  & \textbf{$t_1$} & \textbf{$t_2$} & \textbf{$t_3=t_1-q\cdot t_2$}\\
+\midrule
+1 & 200 & 131 & 69 &  & $0$ & $1$ & $0-1\cdot1=-1$\\
+1 & 131 & 69 & 62 &  & $1$ & $-1$ & $1-1\cdot(-1)=2$\\
+1 & 69 & 62 & 7 &  & $-1$ & $2$ & $-1-1\cdot2=-3$\\
+8 & 62 & 7 & 6 &  & $2$ & $-3$ & $2-8\cdot(-3)=26$\\
+1 & 7 & 6 & 1 &  & $-3$ & $26$ & $-3-1\cdot26=-29$\\
+6 & 6 & \good{1} & 0 &  & $26$ & \colorbox{c-goodbg}{$\mathbf{-29}$} & $26-6\cdot(-29)=200$\\
+\bottomrule
+\end{tabular}}}
+\step[raster multicolumn=5]{The same with $A$ and $B$}{{\footnotesize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}c@{\hspace{3mm}}rrr@{\hspace{3mm}}c@{}rrr@{}}\toprule
+\textbf{$Q$} & \textbf{$A_1$} & \textbf{$A_2$} & \textbf{$A_3$} &  & \textbf{$B_1$} & \textbf{$B_2$} & \textbf{$B_3$}\\
+\midrule
+ & $1$ & $0$ & $200$ &  & $0$ & $1$ & $131$\\
+1 & $0$ & $1$ & $131$ &  & $1$ & $-1$ & $69$\\
+1 & $1$ & $-1$ & $69$ &  & $-1$ & $2$ & $62$\\
+1 & $-1$ & $2$ & $62$ &  & $2$ & $-3$ & $7$\\
+8 & $2$ & $-3$ & $7$ &  & $-17$ & $26$ & $6$\\
+1 & $-17$ & $26$ & $6$ &  & $19$ & \colorbox{c-goodbg}{$\mathbf{-29}$} & $\mathbf{1}$\\
+\bottomrule
+\end{tabular}}}
+\end{steps}%

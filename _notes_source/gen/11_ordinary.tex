@@ -1,0 +1,20 @@
+\begin{steps}{2}
+\step{$f(x)+g(x)$}{\small $(x^{3}+x^{2}+2)+(x^{2}-x+1)$\\[1mm]$=\mathbf{x^{3}+2x^{2}-x+3}$\capt{Add the numbers in front of the same power.}}
+\step{$f(x)-g(x)$}{\small $(x^{3}+x^{2}+2)-(x^{2}-x+1)$\\[1mm]$=\mathbf{x^{3}+x+1}$\capt{Careful: $-(-x)=+x$ and $2-1=1$.}}
+\step{$f(x)\cdot g(x)$}{{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}rrrrrr@{\hspace{3mm}}l@{}}
+$x^{5}$ & $+x^{4}$ &  & $+2x^{2}$ &  &  & \rd{$\mathbf{x^{2}}\cdot f(x)$}\\
+ & $-x^{4}$ & $-x^{3}$ &  & $-2x$ &  & \rd{$\mathbf{-x}\cdot f(x)$}\\
+ &  & $x^{3}$ & $+x^{2}$ &  & $+2$ & \rd{$\mathbf{1}\cdot f(x)$}\\
+\cmidrule(lr){1-6}
+\textcolor{c-good}{$\mathbf{x^{5}}$} &  &  & \textcolor{c-good}{$\mathbf{+3x^{2}}$} & \textcolor{c-good}{$\mathbf{-2x}$} & \textcolor{c-good}{$\mathbf{+2}$} & \good{sum}\\
+\end{tabular}}\capt{Every term of $g$ times $f$, then add.}}
+\step{$f(x):g(x)$}{{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}r@{\ }rrrr@{\hspace{3mm}}l@{}}
+ & \textcolor{c-now}{$\mathbf{x^{3}}$} & $+x^{2}$ &  & $+2$ & \\
+$-$ & \textcolor{c-now}{$\mathbf{x^{3}}$} & $-x^{2}$ & $+x$ &  & \rd{$\mathbf{x}\cdot g(x)$}\\
+\cmidrule(lr){2-5}
+ &  & \textcolor{c-now}{$\mathbf{2x^{2}}$} & $-x$ & $+2$ & \\
+$-$ &  & \textcolor{c-now}{$\mathbf{2x^{2}}$} & $-2x$ & $+2$ & \rd{$\mathbf{2}\cdot g(x)$}\\
+\cmidrule(lr){2-5}
+ &  &  & \textcolor{c-good}{$\mathbf{x}$} &  & \good{rest}\\
+\end{tabular}}\capt{Quotient $\mathbf{x+2}$, rest $\mathbf{x}$.}}
+\end{steps}%

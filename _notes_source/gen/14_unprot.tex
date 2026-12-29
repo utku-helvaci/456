@@ -1,0 +1,38 @@
+\begin{steps}{4}
+\step{1. Name and password}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut password};
+\pic at (2.90,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (2.90,-0.42) {B};
+\draw[msg] (0.62,0.12)--(2.28,0.12);
+\node[small,anchor=south] at (1.45,0.14) {A, password};
+\end{tikzpicture}\end{adjustbox}}
+\step{2. B asks the directory}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {B};
+\pic at (2.90,0) {db=c-head};
+\node[who,text=c-head,anchor=north] at (2.90,-0.42) {Directory};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.90,-0.95){\strut list of users};
+\draw[msg] (0.62,0.12)--(2.28,0.12);
+\node[small,anchor=south] at (1.45,0.14) {A, password?};
+\end{tikzpicture}\end{adjustbox}}
+\step{3. The directory compares}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {B};
+\pic at (2.90,0) {db=c-head};
+\node[who,text=c-head,anchor=north] at (2.90,-0.42) {Directory};
+\node[draw=c-read,fill=c-readbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.90,-0.95){\strut list of users};
+\draw[msg] (2.28,0.62)--(0.62,0.62);
+\node[small,anchor=south] at (1.45,0.64) {right / wrong};
+\end{tikzpicture}\end{adjustbox}}
+\step{4. B tells A}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\pic at (2.90,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (2.90,-0.42) {B};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.90,-0.95){\strut A is A};
+\draw[msg] (2.28,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (1.45,0.14) {yes / no};
+\end{tikzpicture}\end{adjustbox}}
+\end{steps}%

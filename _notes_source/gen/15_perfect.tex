@@ -1,0 +1,15 @@
+\begin{steps}{3}
+\step{1. Suppose it exists}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tag=c-line](p) at (0,0){any program};\node[flow,draw=c-good,fill=c-goodbg](d) at (2.7,0){perfect detector};\draw[msg] (p)--(d);\node[small,anchor=north] at (2.7,-.4){``bad'' or ``harmless''};
+\end{tikzpicture}\end{adjustbox}\capt{It is always right.}}
+\step{2. Write this program X}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-line,fill=c-soft,rounded corners=.8mm] (0,.32) rectangle (5.0,-2.02);
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt] at (.1,-0.00){ask the detector about X};
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt] at (.1,-0.44){if it says "bad":};
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt] at (.1,-0.88){\ \ do nothing};
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt] at (.1,-1.32){if it says "harmless":};
+\fill[c-badbg] (.04,-1.56) rectangle (4.96,-1.98);
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt,text=c-bad] at (.1,-1.76){\ \ spread like a worm};
+\end{tikzpicture}\end{adjustbox}}
+\step{3. The detector is always wrong}{\small says ``bad'': X does nothing, X is \good{harmless}\\[1.5mm]says ``harmless'': X spreads, X is \bad{bad}\\[1.5mm]So the perfect detector \textbf{cannot exist}.}
+\end{steps}%

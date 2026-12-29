@@ -1,0 +1,20 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[draw=c-head,fill=c-head,text=white,rounded corners=1mm,minimum width=2.5cm,minimum height=3.0cm,align=center,font=\bfseries](m) at (0,0){SHA-512\\[1mm]{\footnotesize\mdseries a fixed recipe,}\\{\footnotesize\mdseries no key}};
+\node[tag=c-read,anchor=east,minimum width=2.1cm](i0) at (-2.0,1.0){\textbf{abc}};
+\node[tiny,text=c-mute,anchor=north] at ([yshift=.2mm]i0.south){3 letters};
+\draw[msgread] (i0.east)--(-1.27,1.0);
+\draw[msgok] (1.27,1.0)--(2.0,1.0);
+\node[tag=c-good,anchor=west](o0) at (2.05,1.0){\texttt{ddaf35a193617aba\dots{}c94fa54ca49f}};
+\node[tag=c-read,anchor=east,minimum width=2.1cm](i1) at (-2.0,0.0){\textbf{cbc}};
+\node[tiny,text=c-mute,anchor=north] at ([yshift=.2mm]i1.south){one letter changed};
+\draw[msgread] (i1.east)--(-1.27,0.0);
+\draw[msgok] (1.27,0.0)--(2.0,0.0);
+\node[tag=c-good,anchor=west](o1) at (2.05,0.0){\texttt{531668966ee79b70\dots{}1e125c0f925f}};
+\node[tag=c-read,anchor=east,minimum width=2.1cm](i2) at (-2.0,-1.0){\textbf{aaaa\dots{}a}};
+\node[tiny,text=c-mute,anchor=north] at ([yshift=.2mm]i2.south){1\,000\,000 letters};
+\draw[msgread] (i2.east)--(-1.27,-1.0);
+\draw[msgok] (1.27,-1.0)--(2.0,-1.0);
+\node[tag=c-good,anchor=west](o2) at (2.05,-1.0){\texttt{e718483d0ce76964\dots{}b217ad8cc09b}};
+\node[small,text=c-read] at (-3.1,1.75){\textbf{message}: any length};
+\node[small,text=c-good] at (4.5,1.75){\textbf{hash value}: always 512 bits = 128 hex digits};
+\end{tikzpicture}\end{adjustbox}%

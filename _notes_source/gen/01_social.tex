@@ -1,0 +1,20 @@
+\begin{steps}{3}
+\step{Pretexting: tell a story}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (0,-0.42){Eve};
+\pic at (4.2,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (4.2,-0.42){helpdesk};
+\draw[msgbad] (.55,.2)--node[small,above,align=center]{``I am Alice. I forgot\\my password.''}(3.65,.2);\draw[msg] (3.65,-.1)--node[small,below]{a new password}(.55,-.1);
+\end{tikzpicture}\end{adjustbox}\capt{Eve knows a few facts about Alice and answers all questions of the helpdesk.}}
+\step{Baiting: leave a gift}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[draw=c-bad,fill=c-badbg,rounded corners=.4mm,minimum width=.8cm,minimum height=.35cm,font=\scriptsize](u) at (0,-.1){game};\draw[ic,draw=c-bad,fill=white] (.4,-.2) rectangle (.62,0);\node[small,anchor=north] at (.05,-.4){USB drive in the car park};\draw[msgbad] (.9,-.05)--(1.6,-.05);\pic at (2.1,0){person=c-head};
+\draw[msgbad] (2.6,-.05)--(3.4,-.05);\pic at (4.0,0){pc=c-bad};\path (0,.75);
+\end{tikzpicture}\end{adjustbox}\capt{Somebody finds it, takes it to work and plugs it in. The malware is inside.}}
+\step{Quid pro quo}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (0,-0.42){Bob};
+\pic at (4.2,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (4.2,-0.42){Alice};
+\draw[msg] (.55,.2)--node[small,above]{help with the PC}(3.65,.2);\draw[msgbad] (3.65,-.1)--node[small,below]{password}(.55,-.1);
+\end{tikzpicture}\end{adjustbox}\capt{``Something for something''. The free help comes first. Then Alice wants to give something back.}}
+\end{steps}%

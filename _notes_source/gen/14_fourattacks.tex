@@ -1,0 +1,14 @@
+\begin{steps}{4}
+\step{C changes the message}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){doc=c-bad};\draw[msgbad] (.45,0)--(1.5,0);\pic at (2.1,0){server};
+\end{tikzpicture}\end{adjustbox}\capt{The \textbf{signature} of A does not fit any more.}}
+\step{C sends it to D, not to B}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){doc};\draw[msgbad] (.45,0)--(1.5,0);\pic at (2.1,0){pc};\node[small,anchor=west] at (2.5,0){D};
+\end{tikzpicture}\end{adjustbox}\capt{D reads $\mathbf{ID_B}$: ``not for me''.}}
+\step{C sends a copy tomorrow}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){doc};\pic[scale=.8] at (.95,.32){clock=c-bad};\draw[msgbad] (.45,0)--(1.5,0);\pic at (2.1,0){server};
+\end{tikzpicture}\end{adjustbox}\capt{The \textbf{timestamp} $t_A$ is over.}}
+\step{C sends a copy at once}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){doc};\pic at (.15,-.1){doc=c-bad};\draw[msgbad] (.55,0)--(1.5,0);\pic at (2.1,0){server};
+\end{tikzpicture}\end{adjustbox}\capt{B has seen the \textbf{nonce} $r_A$ already.}}
+\end{steps}%

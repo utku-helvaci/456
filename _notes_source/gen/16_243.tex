@@ -1,0 +1,14 @@
+\begin{steps}{4}
+\step{Enter without permission}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){evil};\draw[msgbad] (.5,0)--(1.4,0);\pic at (2.0,0){pc};
+\end{tikzpicture}\end{adjustbox}\capt{An e-mail account, a cloud, a company database. Money is \textbf{not} necessary: going in is enough.}}
+\step{Stay inside}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\node[tag=c-bad,anchor=west] at (.55,.05){permission is over};
+\end{tikzpicture}\end{adjustbox}\capt{Somebody who may not be there any more, but does not leave.}}
+\step{Data is lost because of it}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){evil};\draw[msgbad] (.5,0)--(1.2,0);\pic at (1.7,0){doc=c-bad};\draw[c-bad,line width=1.3pt] (1.7-.3,-.35)--(1.7+.3,.35) (1.7-.3,.35)--(1.7+.3,-.35);
+\end{tikzpicture}\end{adjustbox}\capt{A higher penalty: 6 months to 2 years.}}
+\step{Listen from outside}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\pic at (2.4,0){server};\draw[msg] (.5,.12)--(1.95,.12);\pic[scale=.8] at (1.2,-.42){evil};
+\end{tikzpicture}\end{adjustbox}\capt{Watch the data transfer \textbf{without entering} the system: 1 to 3 years.}}
+\end{steps}%

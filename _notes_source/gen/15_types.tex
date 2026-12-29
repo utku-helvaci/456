@@ -1,0 +1,13 @@
+\begin{steps}{3}
+\step{Program virus (file virus)}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-mute,fill=c-badbg] (0.00,-0.31) rectangle (0.95,0.31);\node[small] at (0.47,0){\bad{virus}};
+\draw[draw=c-mute,fill=white] (0.95,-0.31) rectangle (2.65,0.31);\node[small] at (1.80,0){program};
+\node[tiny,anchor=north,text=c-mute] at (1.32,-0.33){game.exe};
+\end{tikzpicture}\end{adjustbox}\capt{In a program file. Runs \textbf{every time the program runs}. Best place: a program that everybody uses often.}}
+\step{Macro virus (document virus)}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){doc};\node[tag=c-bad,anchor=west] at (.4,.0){macro};\draw[msgbad] (1.75,0)--(2.35,0);\pic at (2.8,0){doc=c-bad};\node[tiny,anchor=north] at (2.8,-.38){template};
+\end{tikzpicture}\end{adjustbox}\capt{In a document. Runs when you \textbf{open the document}. It can infect the standard template: then \emph{every new} document is infected.}}
+\step{Boot sector virus}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-mute,fill=white] (0,0)circle(.42);\fill[c-badbg,draw=c-bad] (0,0)--(60:.42)arc(60:110:.42)--cycle;\draw[draw=c-mute,fill=white] (0,0)circle(.09);\draw[msgbad] (.55,.1)--(1.3,.1);\pic at (1.85,.02){pc};
+\end{tikzpicture}\end{adjustbox}\capt{In the first part of the disk. Runs \textbf{every time the computer starts}, before everything else. Hard to remove.}}
+\end{steps}%

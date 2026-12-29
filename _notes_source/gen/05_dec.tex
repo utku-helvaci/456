@@ -1,0 +1,4 @@
+\begin{steps}{2}
+\step{Encrypt, round 1}{known: \texttt{5a005a00} $=L_0$, \texttt{3cf03c0f} $=R_0$\\[1mm]$L_1=R_0=$ \texttt{3cf03c0f}\\[.6mm]$R_1=L_0\oplus F(R_0,K_1)$\\$=$ \texttt{5a005a00} $\oplus$ \now{\texttt{e0d27245}} $=$ \texttt{bad22845}}
+\step{Decrypt the same round}{known: \texttt{3cf03c0f} $=L_1$, \texttt{bad22845} $=R_1$\\[1mm]$R_0=L_1=$ \texttt{3cf03c0f}\\[.6mm]$L_0=R_1\oplus F(L_1,K_1)$\\$=$ \texttt{bad22845} $\oplus$ \now{\texttt{e0d27245}} $=$ \good{\texttt{5a005a00}}}
+\end{steps}%

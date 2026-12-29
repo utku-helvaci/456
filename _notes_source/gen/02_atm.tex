@@ -1,0 +1,5 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\pic at (.05,-.95){card};\draw[msg] (.6,0)--node[small,above]{card, PIN}(2.6,0);\draw[ic,draw=c-head,fill=c-head!10,rounded corners=.5mm] (2.75,-0.75) rectangle (3.8499999999999996,0.7);\draw[ic,draw=c-head,fill=c-readbg] (2.92,0.15) rectangle (3.6799999999999997,0.55);\fill[c-head] (2.94,-0.10) circle (.045);\fill[c-head] (3.08,-0.10) circle (.045);\fill[c-head] (3.22,-0.10) circle (.045);\fill[c-head] (2.94,-0.24) circle (.045);\fill[c-head] (3.08,-0.24) circle (.045);\fill[c-head] (3.22,-0.24) circle (.045);\fill[c-head] (2.94,-0.38) circle (.045);\fill[c-head] (3.08,-0.38) circle (.045);\fill[c-head] (3.22,-0.38) circle (.045);\draw[line width=1.6pt,draw=c-ink] (3.4,-0.08)--(3.7199999999999998,-0.08);
+\draw[msg] (4.0,0)--node[small,above]{encrypted PIN (3DES, AES)}(8.2,0);\pic at (8.8,0){bank};\draw[msg] (9.3,0)--(10.1,0);\pic at (10.6,0){db};\node[small,anchor=west] at (11.0,0){compare with the PIN stored there};
+\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,9 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\node[flow](s) at (0,0){sender};\node[flow,draw=c-now,fill=c-nowbg](e) at (4.1,0){\textbf{E}\\encryption algorithm};\node[flow,draw=c-now,fill=c-nowbg](d) at (11.0,0){\textbf{D}\\decryption algorithm};\node[flow](r) at (15.1,0){receiver};
+\draw[msg] (s)--node[small,above]{$X$}(e);\draw[msg] (e)--node[small,above,pos=.3]{$Y=E(K,X)$}(d);\draw[msg] (d)--node[small,above]{$X$}(r);
+\pic at (4.1,-1.75){key};\node[small,anchor=east] at (3.7,-1.75){secret key $K$};\draw[msg] (4.1,-1.5)--(e.south);
+\draw[draw=c-good,fill=c-goodbg,line width=.8pt] (5.0,-1.93) rectangle (10.2,-1.57);\node[small,font=\scriptsize] at (7.6,-1.75){secure channel for the key};\draw[msgok] (4.55,-1.75)--(5.0,-1.75);\draw[msgok] (10.2,-1.75)-|(d.south);
+\pic at (8.3,1.35){evil};\draw[msgbad] (8.3,.05)--(8.3,.92);\node[small,anchor=west,text=c-bad,align=left] at (8.75,1.35){attacker: knows $Y$, $E$ and $D$.\\Wants $X$ or, better, $K$.};
+\node[lab,anchor=north] at (1.52,-.08){plaintext};\node[lab,anchor=north] at (6.75,-.08){ciphertext};
+\end{tikzpicture}\end{adjustbox}%

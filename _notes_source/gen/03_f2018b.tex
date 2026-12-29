@@ -1,0 +1,6 @@
+\begin{steps}{4}
+\step{Second block, letters to numbers}{\small ``\texttt{a\textvisiblespace}'' $\to\ \begin{pmatrix}0\\26\end{pmatrix}$}
+\step{Second block, multiply: row $\times$ column}{$ \begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}0\\26\end{pmatrix}=\begin{pmatrix}52\\104\end{pmatrix}$\capt{$1\cdot0+2\cdot26=52$\\$3\cdot0+4\cdot26=104$}}
+\step{Second block, take mod 27}{$\begin{pmatrix}52\\104\end{pmatrix}\to\begin{pmatrix}25\\23\end{pmatrix}$\\[1.2mm]\small ciphertext \good{``\texttt{zx}''}}
+\step{Second block, decrypt}{$\begin{pmatrix}25&1\\15&13\end{pmatrix}\begin{pmatrix}25\\23\end{pmatrix}=\begin{pmatrix}648\\674\end{pmatrix}$\\[1mm]$\to\begin{pmatrix}0\\26\end{pmatrix}=$ \good{``\texttt{a\textvisiblespace}''}}
+\end{steps}%

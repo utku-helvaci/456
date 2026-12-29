@@ -1,0 +1,31 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\begin{scope}
+\draw[line width=.6pt,draw=c-line] (0.00,-.42)--(0.00,-4.90);
+\pic at (0.00,0.42) {pc=c-head};
+\node[who,text=c-head,anchor=north,fill=white] at (0.00,0.02) {client};
+\draw[line width=.6pt,draw=c-line] (6.20,-.42)--(6.20,-4.90);
+\pic at (6.20,0.42) {ap=c-head};
+\node[who,text=c-head,anchor=north,fill=white] at (6.20,0.02) {access point};
+\draw[msgold] (6.14,-0.75)--(0.06,-0.75);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (3.10,-0.73) {\textbf{beacon}: ``network EMU is here''};
+\draw[msg] (0.06,-1.30)--(6.14,-1.30);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (3.10,-1.28) {authentication frame};
+\draw[msgok] (6.14,-1.85)--(0.06,-1.85);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (3.10,-1.83) {authentication frame: ok};
+\draw[msg] (0.06,-2.40)--(6.14,-2.40);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (3.10,-2.38) {association request};
+\draw[msgok] (6.14,-2.95)--(0.06,-2.95);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (3.10,-2.93) {association response: ok};
+\draw[msgread] (0.06,-3.50)--(6.14,-3.50);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (3.10,-3.48) {\textbf{data frames}};
+\draw[msgbad] (6.14,-4.05)--(0.06,-4.05);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (3.10,-4.03) {disassociation frame};
+\draw[msgbad] (6.14,-4.60)--(0.06,-4.60);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (3.10,-4.58) {deauthentication frame};
+\end{scope}
+\node[small,anchor=west] at (7.2,-0.72){sent again and again to everybody};
+\node[small,anchor=west] at (7.2,-1.55){\now{who are you?}};
+\node[small,anchor=west] at (7.2,-2.65){\now{may I join?} the access point keeps a place free};
+\node[small,anchor=west] at (7.2,-3.5){web pages, files, \dots{}};
+\node[small,anchor=west] at (7.2,-4.3){\bad{goodbye}};
+\end{tikzpicture}\end{adjustbox}%

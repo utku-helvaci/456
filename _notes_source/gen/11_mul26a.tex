@@ -1,0 +1,18 @@
+\begin{steps}{1}
+\step{1. Multiply: one row for every term of $f(x)=x^5+x^2+x$}{{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}rrrrrrrrrrrrr@{\hspace{3mm}}l@{}}
+$x^{12}$ &  &  & $+x^{9}$ & $+x^{8}$ & $+x^{7}$ & $+x^{6}$ &  &  &  &  &  &  & \rd{$\mathbf{x^{5}}\cdot g(x)$}\\
+ &  &  & $x^{9}$ &  &  & $+x^{6}$ & $+x^{5}$ & $+x^{4}$ & $+x^{3}$ &  &  &  & \rd{$\mathbf{x^{2}}\cdot g(x)$}\\
+ &  &  &  & $x^{8}$ &  &  & $+x^{5}$ & $+x^{4}$ & $+x^{3}$ & $+x^{2}$ &  &  & \rd{$\mathbf{x}\cdot g(x)$}\\
+\cmidrule(lr){1-13}
+\textcolor{c-good}{$\mathbf{x^{12}}$} &  &  &  &  & \textcolor{c-good}{$\mathbf{+x^{7}}$} &  &  &  &  & \textcolor{c-good}{$\mathbf{+x^{2}}$} &  &  & \good{sum}\\
+\end{tabular}}}
+\step{2. Divide by $m(x)=x^8+x^4+x^3+x+1$ and keep the rest}{{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}r@{\ }rrrrrrrrrrrrr@{\hspace{3mm}}l@{}}
+ & \textcolor{c-now}{$\mathbf{x^{12}}$} &  &  &  &  & $+x^{7}$ &  &  &  &  & $+x^{2}$ &  &  & \\
+$\oplus$ & \textcolor{c-now}{$\mathbf{x^{12}}$} &  &  &  & $+x^{8}$ & $+x^{7}$ &  & $+x^{5}$ & $+x^{4}$ &  &  &  &  & \rd{$\mathbf{x^{4}}\cdot m(x)$}\\
+\cmidrule(lr){2-14}
+ &  &  &  &  & \textcolor{c-now}{$\mathbf{x^{8}}$} &  &  & $+x^{5}$ & $+x^{4}$ &  & $+x^{2}$ &  &  & \\
+$\oplus$ &  &  &  &  & \textcolor{c-now}{$\mathbf{x^{8}}$} &  &  &  & $+x^{4}$ & $+x^{3}$ &  & $+x$ & $+1$ & \rd{$\mathbf{1}\cdot m(x)$}\\
+\cmidrule(lr){2-14}
+ &  &  &  &  &  &  &  & \textcolor{c-good}{$\mathbf{x^{5}}$} &  & \textcolor{c-good}{$\mathbf{+x^{3}}$} & \textcolor{c-good}{$\mathbf{+x^{2}}$} & \textcolor{c-good}{$\mathbf{+x}$} & \textcolor{c-good}{$\mathbf{+1}$} & \good{rest}\\
+\end{tabular}}}
+\end{steps}%

@@ -1,0 +1,17 @@
+\begin{steps}{2}
+\step{The file with salt}{{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}lll@{}}\toprule
+\textbf{user} & \textbf{salt $S$} & \textbf{$h(S||P)$}\\
+\midrule
+alice & 71 & \texttt{2A4EDEC9}\\
+bob & 05 & \texttt{7620CF07}\\
+carol & 38 & \texttt{8D73090D}\\
+\bottomrule
+\end{tabular}}\capt{The \textbf{salt} is a random number, a new one for every user. Same password, but now \textbf{different} hash values.}}
+\step{The list is not enough any more}{{\footnotesize\setlength{\tabcolsep}{4pt}{\footnotesize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}llll@{}}\toprule
+\textbf{word} & \textbf{$h$(05$||$word)} & \textbf{$h$(38$||$word)} & \textbf{$h$(71$||$word)}\\
+\midrule
+dragon & \texttt{5C88438E} & \texttt{225F48CE} & \texttt{B6512A3D}\\
+summer & \texttt{EB91A1B9} & \texttt{8D73090D} & \texttt{2A4EDEC9}\\
+\bottomrule
+\end{tabular}}}\capt{The attacker needs every word with every possible salt.}}
+\end{steps}%

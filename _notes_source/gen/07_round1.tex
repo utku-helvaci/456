@@ -1,0 +1,17 @@
+\begin{steps}{2}
+\step{Round 1: $T_1$}{{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\hspace{3mm}}l@{}}$h$ & \texttt{1f83\,d9ab\,fb41\,bd6b}\\
+$\mathrm{Ch}(e,f,g)$ & \texttt{d30e\,6abc\,29ae\,629f}\\
+$\Sigma_1(e)$ & \texttt{239c\,6f91\,00f0\,91f8}\\
+$W_{1}$ & \texttt{0000\,0000\,0000\,0000}\\
+$K_{1}$ & \texttt{7137\,4491\,23ef\,65cd}\\
+\midrule
+sum $T_1$ & \colorbox{c-nowbg}{\texttt{8765\,f88a\,49d0\,17cf}}\\
+\end{tabular}}}
+\step{Round 1: $T_2$ and the two new values}{{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\hspace{3mm}}l@{}}$\Sigma_0(a)$ & \texttt{918b\,1199\,fcba\,47b8}\\
+$\mathrm{Maj}(a,b,c)$ & \texttt{fa2f\,eea5\,b4fc\,cd39}\\
+\midrule
+sum $T_2$ & \colorbox{c-nowbg}{\texttt{8bbb\,003f\,b1b7\,14f1}}\\
+\end{tabular}}\\[3mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\hspace{3mm}}l@{}}new $a=T_1+T_2$ & \colorbox{c-goodbg}{\texttt{1320\,f8c9\,fb87\,2cc0}}\\
+new $e=d+T_1$ & \colorbox{c-goodbg}{\texttt{c3d4\,ebfd\,4865\,0ffa}}\\
+\end{tabular}}}
+\end{steps}%

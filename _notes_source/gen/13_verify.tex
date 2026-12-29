@@ -1,0 +1,11 @@
+\begin{steps}{2}
+\step{1. $w=s^{-1}\bmod n$}{{\footnotesize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}rrrr@{\hspace{6mm}}c@{}rrl@{}}\toprule
+\textbf{$q$} & \textbf{$m$} & \textbf{$b$} & \textbf{$r$} &  & \textbf{$t_1$} & \textbf{$t_2$} & \textbf{$t_3=t_1-q\cdot t_2$}\\
+\midrule
+80 & 241 & 3 & 1 &  & $0$ & $1$ & $0-80\cdot1=-80$\\
+3 & 3 & \good{1} & 0 &  & $1$ & \colorbox{c-goodbg}{$\mathbf{-80}$} & $1-3\cdot(-80)=241$\\
+\bottomrule
+\end{tabular}}\\[1mm]$3^{-1}\bmod241=-80+241=\mathbf{161}$}
+\step{2. Two numbers}{\small$u_1=z\cdot w=100\cdot161\bmod241=\mathbf{194}$\\[1.5mm]$u_2=r\cdot w=142\cdot161\bmod241=\mathbf{208}$}
+\step[raster multicolumn=2]{3. One point}{\small$u_1G+u_2Q_A=194\cdot(2,2)+208\cdot(115,\,48)=(195,\,139)+(163,\,50)=\mathbf{(142,\,15)}$\\[1.5mm]$x\bmod n=142=r$:\enspace\good{the signature is valid}}
+\end{steps}%

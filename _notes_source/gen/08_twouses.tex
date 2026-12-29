@@ -1,0 +1,10 @@
+\begin{steps}{2}
+\step{Secret message: lock with the \rd{public} key of the receiver}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\pic at (0,0){doc};\node[small] at (0,-.6){message};\draw[msg] (.45,0)--node[tiny,above]{\rd{public} key of B}(3.1,0);\pic at (3.6,-.02){lock};\node[small] at (3.6,-.6){secret};
+\draw[msg] (4.05,0)--node[tiny,above]{\bad{private} key of B}(6.7,0);\pic at (7.2,0){doc};\node[small] at (7.2,-.6){message};\end{tikzpicture}\end{adjustbox}\capt{Everybody can lock. Only B can open. This gives \textbf{confidentiality}.}}
+\step{Signature: lock with the \bad{private} key of the sender}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\pic at (0,0){doc};\node[small] at (0,-.6){hash};\draw[msg] (.45,0)--node[tiny,above]{\bad{private} key of C}(3.1,0);\pic at (3.6,-.02){key=c-bad};\node[small] at (3.6,-.6){signature};
+\draw[msg] (4.05,0)--node[tiny,above]{\rd{public} key of C}(6.7,0);\pic at (7.2,0){doc};\node[small] at (7.2,-.6){hash};\end{tikzpicture}\end{adjustbox}\capt{Only C can make it. Everybody can check it. This gives \textbf{authentication}.}}
+\end{steps}%

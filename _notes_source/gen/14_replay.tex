@@ -1,0 +1,25 @@
+\begin{steps}{2}
+\step{Monday: C listens}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\pic at (2.70,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.70,-0.42) {C};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.70,-0.95){\strut copy of the message};
+\pic at (5.40,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.40,-0.42) {B};
+\draw[msg] (0.62,0.62)--(4.78,0.62);
+\node[small,anchor=south] at (2.70,0.64) {login of A};
+\end{tikzpicture}\end{adjustbox}}
+\step{Tuesday: C sends the copy}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\pic at (2.70,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.70,-0.42) {C};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.70,-0.95){\strut copy of the message};
+\pic at (5.40,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.40,-0.42) {B};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.40,-0.95){\strut ``hello A''};
+\draw[msgbad] (3.32,0.12)--(4.78,0.12);
+\node[small,anchor=south] at (4.05,0.14) {login of A};
+\end{tikzpicture}\end{adjustbox}\capt{C does not even need to understand it.}}
+\end{steps}%

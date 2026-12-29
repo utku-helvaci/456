@@ -1,0 +1,14 @@
+\begin{steps}{4}
+\step{Mark letters}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[font=\ttfamily,inner sep=1pt] at (0,0){th\textcolor{c-now}{\textbf{\.{e}}} cat s\textcolor{c-now}{\textbf{\.{a}}}\textcolor{c-now}{\textbf{\.{t}}}};
+\end{tikzpicture}\end{adjustbox}\capt{Go over some printed letters with a pencil.}}
+\step{Invisible ink}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){doc=c-dim};\draw[line width=1.4pt,draw=c-now] (.75,-.3)..controls(.55,-.05)and(.95,.0)..(.75,.3);\draw[msg] (1.1,0)--(1.7,0);\pic at (2.1,0){doc};
+\end{tikzpicture}\end{adjustbox}\capt{Nothing to see. Warm the paper and the text appears.}}
+\step{Correction ribbon}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[font=\ttfamily,inner sep=1pt] at (0,.15){typed line};\node[font=\ttfamily,inner sep=1pt,text=c-line] at (0,-.2){hidden line};
+\end{tikzpicture}\end{adjustbox}\capt{Type between the lines with white ribbon. Visible only in strong light.}}
+\step{First letters}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[font=\small,inner sep=1pt,align=left] at (0,0){\now{H}ot \now{e}ggs, \now{l}ittle \now{p}epper};\path (0,.35)(0,-.3);
+\end{tikzpicture}\end{adjustbox}\capt{The first letters of the words are the message.}}
+\end{steps}%

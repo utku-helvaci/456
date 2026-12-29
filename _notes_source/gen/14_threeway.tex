@@ -1,0 +1,14 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[line width=.6pt,draw=c-line] (0.00,-.42)--(0.00,-3.10);
+\pic at (0.00,0.42) {person=c-head};
+\node[who,text=c-head,anchor=north,fill=white] at (0.00,0.02) {A};
+\draw[line width=.6pt,draw=c-line] (8.20,-.42)--(8.20,-3.10);
+\pic at (8.20,0.42) {server=c-head};
+\node[who,text=c-head,anchor=north,fill=white] at (8.20,0.02) {B};
+\draw[msgold] (0.06,-0.75)--(8.14,-0.75);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (4.10,-0.73) {A$\{\,0,\,r_A,\,ID_B,\,sgnData,\,E_{P_B}[K_{AB}]\,\}$};
+\draw[msgold] (8.14,-1.67)--(0.06,-1.67);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (4.10,-1.65) {B$\{\,0,\,r_B,\,ID_A,\,\mathbf{r_A},\,sgnData,\,E_{P_A}[K_{BA}]\,\}$};
+\draw[msg] (0.06,-2.59)--(8.14,-2.59);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (4.10,-2.57) {A$\{\,\mathbf{r_B}\,\}$};
+\end{tikzpicture}\end{adjustbox}%

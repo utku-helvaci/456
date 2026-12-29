@@ -1,0 +1,14 @@
+\begin{steps}{4}
+\step{Stop or disturb the system}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){evil};\draw[msgbad] (.5,.15)--(1.3,.1);\draw[msgbad] (.5,0)--(1.3,0);\draw[msgbad] (.5,-.15)--(1.3,-.1);\pic at (1.8,0){server=c-bad};\draw[c-bad,line width=1.3pt] (1.8-.3,-.35)--(1.8+.3,.35) (1.8-.3,.35)--(1.8+.3,-.35);
+\end{tikzpicture}\end{adjustbox}\capt{For example a denial-of-service attack: 1 to 5 years.}}
+\step{Attack the data}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){db=c-bad};\pic at (.95,0){lock=c-bad};
+\end{tikzpicture}\end{adjustbox}\capt{Delete, change, make unreadable, put in, or send somewhere else: 6 months to 3 years.}}
+\step{Bank or public institution: + half}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){bank=c-bad};\node[tag=c-bad,anchor=west] at (.6,0){$\times1.5$};
+\end{tikzpicture}\end{adjustbox}\capt{1 to 5 years becomes \textbf{1.5 to 7.5 years}. Also for credit institutions.}}
+\step{With a profit}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){evil};\node[tag=c-now,anchor=west] at (.5,0){money};
+\end{tikzpicture}\end{adjustbox}\capt{2 to 6 years and a fine, if it is not already another crime.}}
+\end{steps}%

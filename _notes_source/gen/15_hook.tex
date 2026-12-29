@@ -1,0 +1,10 @@
+\begin{steps}{2}
+\step{Normal: the table of system functions}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\node[flow](p) at (0,0){any program};\draw[draw=c-line,fill=white] (2.6,-.75) rectangle (4.7,.75);\foreach \y/\t in {.5/open file,0/list files,-.5/delete file}{\node[small] at (3.65,\y){\t};}
+\draw[c-line] (2.6,.25)--(4.7,.25) (2.6,-.25)--(4.7,-.25);\draw[msg] (p)--(2.6,0);\node[flow,draw=c-good,fill=c-goodbg](o) at (7.0,0){real function};\draw[msgok] (4.7,0)--(o);\end{tikzpicture}\end{adjustbox}\capt{Every program that wants a list of files goes through this table.}}
+\step{After \textbf{function hooking}}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\node[flow](p) at (0,0){any program};\draw[draw=c-line,fill=white] (2.6,-.75) rectangle (4.7,.75);\fill[c-badbg] (2.62,-.24) rectangle (4.68,.24);\foreach \y/\t in {.5/open file,0/list files,-.5/delete file}{\node[small] at (3.65,\y){\t};}
+\draw[c-line] (2.6,.25)--(4.7,.25) (2.6,-.25)--(4.7,-.25);\draw[msg] (p)--(2.6,0);\node[flow,draw=c-bad,fill=c-badbg](o) at (7.2,0){function of the rootkit:\\skips its own files};\draw[msgbad] (4.7,0)--(o);\end{tikzpicture}\end{adjustbox}\capt{One change is enough, and \textbf{all} programs are fooled.}}
+\end{steps}%

@@ -1,0 +1,10 @@
+{\footnotesize\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}cl>{\raggedright}p{4.0cm}>{\raggedright}p{2.3cm}>{\raggedright}p{2.6cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}\toprule
+ & \textbf{Layer} & \textbf{Its job} & \textbf{Its address} & \textbf{Its packet is called} & \textbf{Examples}\\
+\midrule
+5 & \colorbox{k2}{Application} & useful services for programs & a name (www.\dots{}) & message, data & HTTP, HTTPS, DNS, SMTP, IMAP, VoIP\\
+4 & \colorbox{k1}{Transport} & connects two \emph{programs} & port, 16 bits & segment (TCP), datagram (UDP) & TCP, UDP\\
+3 & \colorbox{k5}{Network} & moves packets between any two hosts & IP address: 32 or 128 bits & packet & IPv4, IPv6, ICMP\\
+2 & \colorbox{k4}{Link} & moves frames inside one LAN, finds errors & MAC address, 48 bits & frame & Ethernet, Wi-Fi, ARP\\
+1 & \colorbox{c-gray!45}{Physical} & moves the bits & none & bits & copper, optical fibre, radio\\
+\bottomrule
+\end{tabular}}%

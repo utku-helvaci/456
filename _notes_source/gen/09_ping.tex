@@ -1,0 +1,18 @@
+\begin{steps}{2}
+\step{Ping: are you alive?}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {you};
+\pic at (6.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (6.00,-0.42) {www.google.com};
+\draw[msg] (0.62,0.74)--(5.38,0.74);
+\node[small,anchor=south] at (3.00,0.76) {ICMP echo \textbf{request}, 32 bytes};
+\draw[msgok] (5.38,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (3.00,0.14) {ICMP echo \textbf{response}};
+\end{tikzpicture}\end{adjustbox}}
+\step{What the class picture shows}{{\scriptsize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}lrrrr@{\hspace{6mm}}c@{}rrr@{}}\toprule
+\textbf{reply} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} &  & \textbf{min} & \textbf{max} & \textbf{average}\\
+\midrule
+time (ms) & 100 & 86 & 81 & 83 &  & 81 & 100 & 87\\
+\bottomrule
+\end{tabular}}\capt{Sent 4, received 4, lost 0 (0\%).\quad$(100+86+81+83)/4=87.5$; Windows cuts it to 87.}}
+\end{steps}%

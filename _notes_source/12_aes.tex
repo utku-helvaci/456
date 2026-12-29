@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{12}{Advanced Encryption Standard (AES)}{Four simple steps, repeated 10 times: the cipher that protects almost everything today.}
+  {Ch08\_3\_AES, board photos of 3.12.2026, final problem session 1.1.2026 (Q4, Q5), final 2018 (Q9), final 2019 (Q5), problem sessions 2019--2023}
+
+\section{What is AES?}
+\begin{plainbox}
+AES takes \textbf{16 bytes} and a \textbf{secret key} and gives 16 bytes that look random. With the \textbf{same key} we get the text back. This is a \textbf{symmetric block cipher}: symmetric = one key for both directions, block = always 16 bytes at a time.
+\end{plainbox}
+\cfig{12_idea}
+
+\Needspace{4.5cm}
+\textbf{Where it comes from}
+\cfig{12_history}
+NIST (the standards office of the USA) looked at three things: \textbf{security} (keys of at least 128 bits), \textbf{cost} (fast), and \textbf{algorithm and implementation} (simple, flexible, good in hardware and software). Rijndael comes from Joan Daemen and Vincent Rijmen (Belgium).
+
+\Needspace{5cm}
+\textbf{Three key sizes.} The block is always 128 bits. A longer key only means more rounds.
+\cfig{12_sizes}
+{\footnotesize A \textbf{word} = 4 bytes = 32 bits. The notes always use AES-128, so 10 rounds and 44 words.\par}
+
+\Needspace{8cm}
+\section{The state: a 4 \texorpdfstring{$\times$}{×} 4 table of bytes}
+The 16 bytes go into a table, the \textbf{state}. Every step changes this table. At the end, the table is the ciphertext.
+\cfig{12_state}
+
+\Needspace{9cm}
+\section{The whole cipher}
+\textbf{Four steps} make one round:
+\cfig{12_steps4}
+\textbf{The whole encryption on one line} (S = SubBytes, R = ShiftRows, M = MixColumns, K = AddRoundKey):
+\cfig{12_train}
+
+\Needspace{5.5cm}
+\textbf{One full round with real numbers.} These are the numbers of the lecture notes. The next sections do each step by hand.
+\cfig{12_round9}
+
+\Needspace{14.5cm}
+\textbf{Encryption and decryption side by side.} At the same height the state is the same on both sides.
+\cfig{12_structure}
+
+\begin{keybox}
+\textbf{Facts to write in the exam.}\enspace (1) AES is \textbf{not a Feistel cipher}: every step changes the whole block (DES changes only one half).\enspace (2) The key becomes a long key of 44 words; \textbf{4 words = one round key}.\enspace (3) \textbf{Only AddRoundKey uses the key.} So AES begins and ends with it: another step at the beginning or end could be undone by everybody, without the key.\enspace (4) AddRoundKey alone is a weak Vernam cipher (XOR). The other three steps give confusion, diffusion and nonlinearity, but no security alone, because they use no key. Together they are strong.\enspace (5) Every step can be undone. For XOR: $A\oplus B\oplus B=A$.\enspace (6) Decryption uses the round keys in \textbf{reverse order}, and it is not the same program as encryption.\enspace (7) The last round has only 3 steps.
+\end{keybox}
+
+\Needspace{12cm}
+\section{Step 1: SubBytes}
+Every byte is replaced with the help of a table, the \textbf{S-box}. First hex digit = row, second hex digit = column.
+\cfig{12_sbox}
+{\centering $\hex{95}$: row 9, column 5 $\to$ \good{\hex{2A}}\par}
+
+\problem[6cm]{Use the S-box: S(95), S(AB), S\textsuperscript{$-1$}(AB)}{pages 12--13; problem sessions 2019, 2022, 2023}
+{\centering\small\begin{tabular}{@{}llll@{}}\toprule
+\textbf{Wanted} & \textbf{Table} & \textbf{Row, column} & \textbf{Result}\\\midrule
+S(95) & S-box & 9, 5 & \good{2A}\\
+S(AB) & S-box & A, B & \good{62}\\
+S\textsuperscript{$-1$}(AB) & \textbf{inverse} S-box (next pages) & A, B & \good{0E}\\\bottomrule
+\end{tabular}\par}
+\vspace{1mm}
+S\textsuperscript{$-1$} with the normal S-box: search the value AB \emph{inside} the table. It stands in row 0, column E. So S\textsuperscript{$-1$}(AB) = 0E.
+
+\Needspace{4cm}
+\textbf{The whole state:}
+\cfig{12_sub_state}
+
+\Needspace{6cm}
+\subsection{How the S-box is made}
+\begin{methodbox}[S-box in three steps]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Write \hex{00}, \hex{01}, \dots, \hex{FF} into the table, row by row. So row $x$, column $y$ has \hex{xy}.
+\item Replace every byte by its \textbf{inverse} in GF($2^8$). \hex{00} stays \hex{00}.
+\item Mix the bits:\quad $b'_i=b_i\oplus b_{i+4}\oplus b_{i+5}\oplus b_{i+6}\oplus b_{i+7}\oplus c_i$\quad with $c=\hex{63}=0110\,0011$\enspace (all indexes mod 8)
+\end{enumerate}
+\end{methodbox}
+Step 3 can also be written with a matrix: row $i$ has a 1 where $b_i, b_{i+4},\dots,b_{i+7}$ stand.
+
+\problem[13cm]{Why is S(95) = 2A? (1) The inverse of \hex{95}}{page 17; board, 3.12.2026}
+$\hex{95}=1001\,0101=x^7+x^4+x^2+1$. Extended Euclid with $m(x)=x^8+x^4+x^3+x+1$ (topic 11):
+
+\fig{12_inv95}
+\cfig{12_inv95_tab}
+{\centering\answer{$\hex{95}^{-1}=x^7+x^3+x=1000\,1010=\hex{8A}$}\enspace{\footnotesize(on the board photo the exponent 3 looks like a 5)}\par}
+
+\problem[8cm]{Why is S(95) = 2A? (2) The matrix and \hex{63}}{page 17; board, 3.12.2026}
+Write $b=\hex{8A}$ \textbf{backwards} ($b_0$ first). In each row count the 1s that stand under a 1 of $b$: even $\to$ 0, odd $\to$ 1. Then $\oplus\,c$.
+\cfig{12_aff95}
+{\centering\answer{S(95) $=0010\,1010=$ \hex{2A}. The same as in the table.}\par}
+
+\problem[14cm]{S(37) with the formula}{page 17; board, 3.12.2026}
+\textbf{(1) The inverse.} $\hex{37}=0011\,0111=x^5+x^4+x^2+x+1$.
+
+\fig{12_inv37}
+\cfig{12_inv37_tab}
+$\hex{37}^{-1}=x^6+x=0100\,0010=\hex{42}$.\par
+\Needspace{5cm}
+\textbf{(2) The formula} $b'_i=b_i\oplus b_{i+4}\oplus b_{i+5}\oplus b_{i+6}\oplus b_{i+7}\oplus c_i$:
+\cfig{12_aff37}
+{\centering\answer{S(37) $=b'_7\dots b'_0=1001\,1010=$ \hex{9A}}\par}
+\begin{keybox}
+\textbf{Practise:} homework 1 found $\hex{45}^{-1}=\hex{31}$. Put \hex{31} into the formula or into the matrix. You must get S(45) = \hex{6E} (row 4, column 5).
+\end{keybox}
+
+\problem[13cm]{Calculate the S-box entry (2,2)}{midterm 2018, Q7}
+Row 2, column 2: this is S(22). \textbf{(1) The inverse.} $\hex{22}=0010\,0010=x^5+x$.
+
+\fig{12_inv22}
+\cfig{12_inv22_tab}
+$\hex{22}^{-1}=x^6+x^4+x^3+x=0101\,1010=\hex{5A}$.\par
+\Needspace{6cm}
+\textbf{(2) The matrix and \hex{63}:}
+\cfig{12_aff22}
+{\centering\answer{S(22) $=1001\,0011=$ \hex{93}}\par}
+
+\problem[15cm]{The inverse of \hex{25} in GF(2\textsuperscript{8})}{problem sessions 2019 (Q20) and 2022 (Q23)}
+$\hex{25}=0010\,0101=x^5+x^2+1$.
+
+\fig{12_inv25}
+\cfig{12_inv25_tab}
+{\centering\answer{$\hex{25}^{-1}=x^6+x^3+x^2+1=0100\,1101=\hex{4D}$}\par}
+
+\problem[8cm]{Calculate matrix $\cdot B\oplus\hex{63}$ for $B=\hex{32}$}{problem session 2019 (Q21)}
+Here $B$ goes \textbf{directly} into the matrix. This is not S(32). (For S(32) we need the inverse first: $\hex{32}^{-1}=\hex{92}$, and then the matrix gives \hex{23}.)
+\cfig{12_aff32}
+{\centering\answer{$B'=$ \fig{12_aff32_val}}\par}
+
+\Needspace{11cm}
+\subsection{The way back: InvSubBytes}
+The inverse S-box undoes the S-box: it has \hex{95} at \hex{2A}.
+\cfig{12_isbox}
+\begin{methodbox}[Inverse S-box]
+First undo the bit mixing: $b'_i=b_{i+2}\oplus b_{i+5}\oplus b_{i+7}\oplus d_i$ with $d=\hex{05}=0000\,0101$. Then take the inverse in GF($2^8$).
+\end{methodbox}
+
+\problem[8cm]{S\textsuperscript{$-1$}(2A) with the matrix}{pages 20--21}
+\cfig{12_iaff2a}
+{\centering\answer{\hex{8A}, and $\hex{8A}^{-1}=\hex{95}$. So S\textsuperscript{$-1$}(2A) = \hex{95}.}\par}
+\begin{keybox}
+\textbf{Why it works.} $X$ = first matrix, $Y$ = second matrix. $B'=XB\oplus C$. Multiply by $Y$: $YB'=YXB\oplus YC$. We have $YX=E$ (unit matrix) and $YC=D$, so $B=YB'\oplus D$.\enspace \textbf{Good properties of the S-box:} little correlation between input and output bits, no simple formula, and \textbf{no fixed points}: never S($a$) = $a$.
+\end{keybox}
+
+\Needspace{8cm}
+\section{Step 2: ShiftRows}
+Row 0 stays. Row 1 goes 1 place to the \textbf{left}, row 2 goes 2 places, row 3 goes 3 places. What falls out on the left comes back on the right.
+\cfig{12_shift}
+Look at the colours: the 4 bytes of one column are now in \textbf{4 different columns}.\enspace \textbf{InvShiftRows}: the same to the \textbf{right}.
+
+\problem[5cm]{ShiftRows of an exam state}{problem sessions 2019 (Q22), 2022 (Q24, Q26)}
+\cfig{12_shift_exam}
+
+\Needspace{9cm}
+\section{Step 3: MixColumns}
+Each \textbf{column} is multiplied by a fixed matrix. All sums are XOR. All products are in GF($2^8$) with $m(x)=x^8+x^4+x^3+x+1$.
+\cfig{12_mix}
+{\centering $\good{\hex{47}}=\hex{02}\cdot\hex{87}\oplus\hex{03}\cdot\hex{6E}\oplus\hex{01}\cdot\hex{46}\oplus\hex{01}\cdot\hex{A6}$\quad (\now{row} $\cdot$ \rd{column})\par}
+
+\Needspace{6.5cm}
+\textbf{We need only three products:} times 1 (nothing), times 2 (shift), times 3 (shift and add).
+\fig{12_mixrule}
+\Needspace{6cm}
+\textbf{The same two products with polynomials} (the way of the lecture notes):
+\fig{12_mixpoly}
+
+\problem[9cm]{The first column: 87, 6E, 46, A6}{page 25; final 2018 (Q9): \hex{37}}
+\cfig{12_mixprod1}
+\fig{12_mix1}
+{\centering\answer{The new column is \hex{47}, \hex{37}, \hex{94}, \hex{ED}.}\par}
+
+\problem[9cm]{Show that the element in the 1st row, 2nd column is \hex{40}}{final 2019 (Q5); problem sessions 2019, 2022}
+Row 0 is 02 03 01 01. The second column is F2, 4C, E7, 8C.
+
+\fig{12_mix40}
+{\centering\answer{$\hex{02}\hex{F2}\oplus\hex{03}\hex{4C}\oplus\hex{E7}\oplus\hex{8C}=\hex{FF}\oplus\hex{D4}\oplus\hex{E7}\oplus\hex{8C}=\hex{40}$}\par}
+
+\Needspace{5cm}
+\textbf{All 16 elements} (cover the green boxes and practise):
+\cfig{12_mix_all}
+\begin{keybox}
+\textbf{With polynomials.} The standard takes a column as a polynomial with \emph{bytes} as coefficients: $s(x)=s_3x^3+s_2x^2+s_1x+s_0$, and multiplies it by $a(x)=\hex{03}x^3+\hex{01}x^2+\hex{01}x+\hex{02}$ mod $x^4+1$. There $x^4=1$, so the coefficients go round in a circle. This gives exactly the matrix above.
+\end{keybox}
+
+\Needspace{8cm}
+\textbf{Why ShiftRows and MixColumns together?} One changed bit in the plaintext reaches all 16 bytes after two rounds:
+\cfig{12_diffusion}
+
+\Needspace{7cm}
+\subsection{The way back: InvMixColumns}
+Another matrix undoes it, because the product of both is the unit matrix:
+\cfig{12_imix}
+
+\problem[6.5cm]{Check the first element of the product}{page 28}
+Row 0 of the first matrix times column 0 of the second: $\hex{0E}\hex{02}\oplus\hex{0B}\hex{01}\oplus\hex{0D}\hex{01}\oplus\hex{09}\hex{03}$.
+
+\fig{12_imixcheck}
+{\centering\answer{$\hex{1C}\oplus\hex{0B}\oplus\hex{0D}\oplus\hex{1B}=\hex{01}$}\par}
+
+\problem[7cm]{Go back: from the column 47, 37, 94, ED to the element \hex{87}}{problem session 2023 (Q2): ``or, vice versa''}
+Row 0 is 0E 0B 0D 09. Make the doubles of each byte, then add the ones we need ($\text{E}=8+4+2$, $\text{B}=8+2+1$, $\text{D}=8+4+1$, $9=8+1$).
+\cfig{12_imix87}
+{\centering\answer{\fig{12_imix87_sum} $=\hex{87}$}\par}
+
+\Needspace{6cm}
+\section{Step 4: AddRoundKey}
+State $\oplus$ round key, byte by byte. The same step again takes it away.
+\cfig{12_addkey}
+
+\problem[4cm]{The first byte of the state is \hex{AB}, of the key \hex{CD}}{problem sessions 2019 (Q24), 2022 (Q26)}
+\cfig{12_abcd}
+{\centering\answer{$\hex{AB}\oplus\hex{CD}=\hex{66}$}\par}
+
+\Needspace{11cm}
+\section{Key expansion: from 4 words to 44 words}\label{sec:keyexpansion}
+Every round needs a new round key of 4 words. Each new word = the word \rd{4 places before} $\oplus$ the word \now{directly before}.
+\cfig{12_keyexp}
+\begin{code}
+\cl{0}{\kw{for} $i=0$ \kw{to} 3:\enspace $w[i]=$ key bytes $4i,\,4i+1,\,4i+2,\,4i+3$}{the key itself is round key 0}
+\cl{0}{\kw{for} $i=4$ \kw{to} 43:}{}
+\cl{1.5}{temp $=w[i-1]$}{the word before}
+\cl{1.5}{\kw{if} $i\bmod4=0$:\enspace temp $=$ SubWord(RotWord(temp)) $\oplus$ Rcon[$i/4$]}{the function $g$, only for every 4th word}
+\cl{1.5}{$w[i]=w[i-4]\oplus$ temp}{}
+\end{code}
+\Needspace{4cm}
+\textbf{Round constants.} $\text{Rcon}[j]=(\text{RC}[j],0,0,0)$. Each RC is the double of the one before:
+\cfig{12_rcon}
+{\centering\footnotesize $2\cdot\hex{80}$: a 1 falls out, so we get \hex{1B}. The constants are different in every round, so the rounds are not similar.\par}
+
+\problem[13cm]{Round key 8 is given. Calculate round key 9.}{page 34; final session 2026 (Q5); sessions 2019--2023}
+Round key 8:\enspace $w_{32}=$ \texttt{EA D2 73 21},\enspace $w_{33}=$ \texttt{B5 8D BA D2},\enspace $w_{34}=$ \texttt{31 2B F5 60},\enspace $w_{35}=$ \texttt{7F 8D 29 2F}.
+
+\steprow{First $g(w_{35})$, because $36\bmod4=0$ and $36/4=9$}
+\fig{12_g}
+\steprow{Then the four words: {\color{c-read}4 places before} $\oplus$ {\color{c-now}word before} = {\color{c-good}new}}
+\fig{12_w36}
+{\centering\answer{Round key 9 = \texttt{AC 77 66 F3\enspace 19 FA DC 21\enspace 28 D1 29 41\enspace 57 5C 00 6E}}\par}
+\Needspace{3cm}
+``What are the \textbf{second four bytes} of round 9?'' ($w_{37}$, asked four times) in bits:
+\cfig{12_w37bits}
+
+\Needspace{6cm}
+\section{Decryption}
+Undo the steps, last step first. The same numbers as before, now backwards:
+\cfig{12_decrypt}
+\begin{methodbox}[Order of decryption]
+\textbf{AddRoundKey} ($w_{40}\dots w_{43}$) $\to$ 9 times: \textbf{InvShiftRows, InvSubBytes, AddRoundKey, InvMixColumns} $\to$ last round: \textbf{InvShiftRows, InvSubBytes, AddRoundKey} ($w_0\dots w_3$)
+\end{methodbox}
+
+\problem[23cm]{The complete encryption of one block}{official example of FIPS 197, Appendix B}
+Plaintext \fig{12_full_in}.\enspace Key \fig{12_full_key}.\\ \good{Round 9} is exactly the example of the lecture notes.
+\cfig{12_full}
+
+\examsection
+\qa{AES structure. How many rounds? What are the key sizes? Which field and which irreducible polynomial?}{final session 2026, Q4; sessions 2019--2023}{%
+Block 128 bits. Key 128 / 192 / 256 bits $\to$ 10 / 12 / 14 rounds. First AddRoundKey, then rounds with SubBytes, ShiftRows, MixColumns, AddRoundKey. The last round has no MixColumns. Field GF($2^8$), $m(x)=x^8+x^4+x^3+x+1$.}
+\qa{What is the state array? What is column-major and row-major order? How do we get the ciphertext? How many round keys are there?}{sessions 2019, 2022, 2023}{%
+\textbf{State} = $4\times4$ table of the 16 bytes of the block. It is filled with the plaintext and changed by every step. \textbf{Column-major}: first column first (AES). \textbf{Row-major}: first row first. After the last round, the state read column by column is the ciphertext. AES-128 has \textbf{11 round keys} of 4 words = 44 words. Each round key is also a $4\times4$ table, one word per column.}
+\qa{Which transformations are used in a round? Which one mixes the state with secret information?}{sessions 2019, 2022, 2023}{%
+SubBytes (S-box), ShiftRows, MixColumns, AddRoundKey. Only \textbf{AddRoundKey} uses secret information (the round key).}
+\qa{How is the S-box used and how is it constructed?}{sessions 2019, 2022, 2023}{%
+\textbf{Used:} first hex digit = row, second = column. \textbf{Made:} (1) \hex{xy} in row $x$, column $y$; (2) the inverse in GF($2^8$), \hex{00} stays; (3) $b'_i=b_i\oplus b_{i+4}\oplus b_{i+5}\oplus b_{i+6}\oplus b_{i+7}\oplus c_i$ with $c=\hex{63}$.}
+\qa{Explain ShiftRows and its inverse.}{session 2023, Q1}{%
+Row $i$ is rotated $i$ bytes to the left ($i=0,1,2,3$). Row 0 stays. The inverse rotates row $i$ by $i$ bytes to the right.}
+\qa{What is MixColumns?}{final 2019, Q5; session 2023, Q2}{%
+It works on each column. The column is multiplied by the matrix with the rows 02 03 01 01 / 01 02 03 01 / 01 01 02 03 / 03 01 01 02 in GF($2^8$): $s'_{ij}=\sum_k M_{ik}\cdot s_{kj}$. Every new byte depends on all 4 bytes of the column. Then do the calculation as in Problem 12.10.}
+\qa{Expanded key generation}{final session 2026, Q5}{%
+Write the program of section \ref{sec:keyexpansion} and the example $w_{36}$: RotWord $\to$ SubWord $\to\oplus$ Rcon[9] $\to\oplus\,w_{32}$.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item Filling the state row by row. It is filled \textbf{column by column}.
+\item In the matrix step the bits of $b$ are written with $b_0$ \textbf{on top}. The result is read from the bottom.
+\item $\hex{03}\cdot b$ is $\hex{02}\cdot b\oplus b$. Do not forget the $\oplus\,b$.
+\item $\oplus\hex{1B}$ only if the first bit was 1 \emph{before} the shift.
+\item Rcon index: for $w_{36}$ it is $36/4=9$, so \hex{1B}, not \hex{36}.
+\item ``State(1,2)'' in the old questions counts from 1. In the formula $s'_{01}$ counts from 0. It is the same element.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{AES-128} & 16-byte block, 16-byte key, 10 rounds, 11 round keys = 44 words; not Feistel\\
+\textbf{Order} & K $|$ 9 times S R M K $|$ S R K\\
+\textbf{SubBytes} & S-box: inverse in GF($2^8$), then bit mixing with \hex{63}.\enspace S(95) = 2A, S(37) = 9A, S(AB) = 62\\
+\textbf{ShiftRows} & row $i$: $i$ places to the left\\
+\textbf{MixColumns} & rows 02 03 01 01 \dots;\enspace $2b$ = shift, if a 1 falls out $\oplus\hex{1B}$;\enspace $3b=2b\oplus b$\\
+\textbf{AddRoundKey} & XOR; the only step with the key\\
+\textbf{Key expansion} & $w_i=w_{i-4}\oplus w_{i-1}$; for every 4th word $g$: rotate, S-box, $\oplus$ Rcon\\
+\textbf{Decryption} & InvShiftRows, InvSubBytes, AddRoundKey, InvMixColumns; keys backwards\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

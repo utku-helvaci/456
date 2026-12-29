@@ -1,0 +1,36 @@
+\begin{steps}{2}
+\step{A: public key $Y_A$}{{\footnotesize $97=64+32+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$3^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{3}$}\\
+$3^{2}$ & $=$ & $3^2$ & $\to$ & $9$\\
+$3^{4}$ & $=$ & $9^2$ & $\to$ & $81$\\
+$3^{8}$ & $=$ & $81^2=6561$ & $\to$ & $207$\\
+$3^{16}$ & $=$ & $207^2=42849$ & $\to$ & $136$\\
+$3^{32}$ & $=$ & $136^2=18496$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{140}$}\\
+$3^{64}$ & $=$ & $140^2=19600$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{185}$}\\
+\end{tabular}}\\[.8mm]$3\cdot140=420\to67$\\$67\cdot185=12395\to40$\\[.8mm]$3^{97}\bmod 353=$ \colorbox{c-goodbg}{$\mathbf{40}$}}}
+\step{B: public key $Y_B$}{{\footnotesize $233=128+64+32+8+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$3^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{3}$}\\
+$3^{2}$ & $=$ & $3^2$ & $\to$ & $9$\\
+$3^{4}$ & $=$ & $9^2$ & $\to$ & $81$\\
+$3^{8}$ & $=$ & $81^2=6561$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{207}$}\\
+$3^{16}$ & $=$ & $207^2=42849$ & $\to$ & $136$\\
+$3^{32}$ & $=$ & $136^2=18496$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{140}$}\\
+$3^{64}$ & $=$ & $140^2=19600$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{185}$}\\
+$3^{128}$ & $=$ & $185^2=34225$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{337}$}\\
+\end{tabular}}\\[.8mm]$3\cdot207=621\to268$\\$268\cdot140=37520\to102$\\$102\cdot185=18870\to161$\\$161\cdot337=54257\to248$\\[.8mm]$3^{233}\bmod 353=$ \colorbox{c-goodbg}{$\mathbf{248}$}}}
+\step{A: the key $K$ from $Y_B$}{{\footnotesize $97=64+32+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$248^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{248}$}\\
+$248^{2}$ & $=$ & $248^2=61504$ & $\to$ & $82$\\
+$248^{4}$ & $=$ & $82^2=6724$ & $\to$ & $17$\\
+$248^{8}$ & $=$ & $17^2$ & $\to$ & $289$\\
+$248^{16}$ & $=$ & $289^2=83521$ & $\to$ & $213$\\
+$248^{32}$ & $=$ & $213^2=45369$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{185}$}\\
+$248^{64}$ & $=$ & $185^2=34225$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{337}$}\\
+\end{tabular}}\\[.8mm]$248\cdot185=45880\to343$\\$343\cdot337=115591\to160$\\[.8mm]$248^{97}\bmod 353=$ \colorbox{c-goodbg}{$\mathbf{160}$}}}
+\step{B: the key $K$ from $Y_A$}{{\footnotesize $233=128+64+32+8+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$40^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{40}$}\\
+$40^{2}$ & $=$ & $40^2=1600$ & $\to$ & $188$\\
+$40^{4}$ & $=$ & $188^2=35344$ & $\to$ & $44$\\
+$40^{8}$ & $=$ & $44^2=1936$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{171}$}\\
+$40^{16}$ & $=$ & $171^2=29241$ & $\to$ & $295$\\
+$40^{32}$ & $=$ & $295^2=87025$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{187}$}\\
+$40^{64}$ & $=$ & $187^2=34969$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{22}$}\\
+$40^{128}$ & $=$ & $22^2=484$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{131}$}\\
+\end{tabular}}\\[.8mm]$40\cdot171=6840\to133$\\$133\cdot187=24871\to161$\\$161\cdot22=3542\to12$\\$12\cdot131=1572\to160$\\[.8mm]$40^{233}\bmod 353=$ \colorbox{c-goodbg}{$\mathbf{160}$}}}
+\end{steps}%

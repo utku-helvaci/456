@@ -1,0 +1,9 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\foreach \x/\t/\c in {0/a/c-nowbg,1.6/b/white,3.2/c/white,4.8/d/white}{\node[draw=c-head,fill=\c,minimum width=1.25cm,minimum height=.55cm,font=\small](\t) at (\x,0){$\t$};}
+\node[flow](g) at (3.2,-1.15){$g$ ($F$, $G$, $H$ or $I$)};\draw[msgold] (b)--(1.6,-.72)-|([xshift=-6mm]g.north);\draw[msgold] (c)--(g);\draw[msgold] (d)--(4.8,-.72)-|([xshift=6mm]g.north);
+\foreach \y/\n in {-1.15/p1,-1.85/p2,-2.55/p3,-3.95/p4}{\node[circle,draw=c-now,fill=c-nowbg,inner sep=1pt,font=\small](\n) at (0,\y){$+$};}
+\draw[msg] (a)--(p1);\draw[msg] (p1)--(p2);\draw[msg] (p2)--(p3);\node[flow,fill=c-nowbg,draw=c-now](r) at (0,-3.25){$<<<s$};\draw[msg] (p3)--(r);\draw[msg] (r)--(p4);\draw[msgold] (g)--(p1);
+\node[tag=c-read](x) at (3.2,-1.85){$X[k]$: a word of the message};\draw[msgread] (x)--(p2);\node[tag=c-read](t) at (3.2,-2.55){$T[i]=\lfloor2^{32}\cdot|\sin i|\rfloor$};\draw[msgread] (t)--(p3);
+\draw[msgold] (1.6,-.72)--(1.6,-.95) (1.6,-3.95)--(p4);\node[small,anchor=west] at (1.6,-3.95){$b$};
+\node[small,anchor=west,text=c-now] at (-1.45,-3.95){new $a$};\end{tikzpicture}\end{adjustbox}%

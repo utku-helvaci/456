@@ -1,0 +1,24 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[who] (r) at (7.0,0){root \normalfont(empty name)};
+\node[tag=c-now] (com) at (3.4,-1.0){\textbf{com}};
+\node[tag=c-now] (edu) at (9.4,-1.0){\textbf{edu}};
+\node[tag=c-now] (cc) at (13.6,-1.0){de, it, au, pt \dots{}};
+\node[tag=c-read] (ex) at (0.7,-2.2){example.com};
+\node[tag=c-read] (go) at (3.4,-2.2){google.com\\\scriptsize 66.249.91.104};
+\node[tag=c-read] (mi) at (6.2,-2.2){microsoft.com\\\scriptsize 207.46.232.182};
+\node[tag=c-read] (st) at (9.1,-2.2){stanford.edu\\\scriptsize 171.67.216.18};
+\node[tag=c-read] (br) at (12.0,-2.2){brown.edu\\\scriptsize 128.148.128.180};
+\node[tag=c-good] (ww) at (0.7,-3.4){www.example.com\\\scriptsize 208.77.188.166};
+\node[tag=c-good] (cs) at (12.0,-3.4){cs.brown.edu\\\scriptsize 128.148.32.110};
+\draw[ge] (r)--(com);
+\draw[ge] (r)--(edu);
+\draw[ge] (r)--(cc);
+\draw[ge] (com)--(ex);
+\draw[ge] (com)--(go);
+\draw[ge] (com)--(mi);
+\draw[ge] (edu)--(st);
+\draw[ge] (edu)--(br);
+\draw[ge] (ex)--(ww);
+\draw[ge] (br)--(cs);
+\node[lab,anchor=west] at (14.3,-1.75){};\node[small,text=c-now,anchor=east] at (2.4,-1.0){\textbf{TLD}};
+\end{tikzpicture}\end{adjustbox}%

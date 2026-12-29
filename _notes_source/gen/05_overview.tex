@@ -1,0 +1,14 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\fill[k1!40,rounded corners=1mm] (1.62,-.72) rectangle (3.08,.95);\fill[k2!45,rounded corners=1mm] (3.55,-.72) rectangle (11.65,.95);\fill[k4!45,rounded corners=1mm] (11.95,-.72) rectangle (15.1,.95);
+\node[tiny,text=c-mute] at (2.35,.72){phase 1};\node[tiny,text=c-mute] at (7.6,.72){phase 2: 16 equal rounds};\node[tiny,text=c-mute] at (13.5,.72){phase 3};
+\node[flow,text width=1.35cm] (p) at (0,0){plaintext\\64 bits};\node[flow] (ip) at (2.35,0){IP};\node[flow] (r1) at (4.6,0){Round 1};\node[flow] (r2) at (7.05,0){Round 2};\node[small] (d) at (8.85,0){$\cdots$};\node[flow] (r16) at (10.6,0){Round 16};\node[flow] (sw) at (12.75,0){swap};\node[flow] (ii) at (14.35,0){IP$^{-1}$};\node[flow,text width=1.4cm] (c) at (16.6,0){ciphertext\\64 bits};
+\draw[msg] (p)--(ip);\draw[msg] (ip)--(r1);\draw[msg] (r1)--(r2);\draw[msg] (r2)--(d);\draw[msg] (d)--(r16);\draw[msg] (r16)--(sw);\draw[msg] (sw)--(ii);\draw[msg] (ii)--(c);
+\node[flow,text width=1.35cm,fill=k5!60] (k) at (0,-3.05){key\\64 bits};\node[flow,fill=k5!60] (pc) at (2.35,-3.05){PC-1};\draw[msgread] (k)--(pc);
+\node[flow,fill=k5!60] (s1) at (4.6,-3.05){shift};\node[flow,fill=k5!60] (qs1) at (4.6,-1.95){PC-2};\draw[msgread] (s1)--(qs1);\draw[msgread] (qs1)--node[small,right,text=c-read]{$K_{1}$}(r1);
+\draw[msgread] (pc)--(s1);
+\node[flow,fill=k5!60] (s2) at (7.05,-3.05){shift};\node[flow,fill=k5!60] (qs2) at (7.05,-1.95){PC-2};\draw[msgread] (s2)--(qs2);\draw[msgread] (qs2)--node[small,right,text=c-read]{$K_{2}$}(r2);
+\draw[msgread] (s1)--(s2);
+\node[flow,fill=k5!60] (s16) at (10.6,-3.05){shift};\node[flow,fill=k5!60] (qs16) at (10.6,-1.95){PC-2};\draw[msgread] (s16)--(qs16);\draw[msgread] (qs16)--node[small,right,text=c-read]{$K_{16}$}(r16);
+\node[small] (dd) at (8.85,-3.05){$\cdots$};\draw[msgread] (s2)--(dd);\draw[msgread] (dd)--(s16);
+\node[small,anchor=south,text=c-read] at (3.42,-3.02){56};\node[small,anchor=west,text=c-mute] at (11.6,-1.95){every round key has 48 bits};
+\end{tikzpicture}\end{adjustbox}%

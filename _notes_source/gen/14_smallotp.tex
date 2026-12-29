@@ -1,0 +1,40 @@
+\begin{steps}{2}
+\step{1. C plays the server and sends a \bad{small} Counter}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\pic at (3.00,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.00,-0.42) {C};
+\pic at (6.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (6.00,-0.42) {S};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (6.00,-0.95){\strut $(A,\ 6,\ 11)$};
+\draw[msg] (0.62,1.24)--(2.38,1.24);
+\node[small,anchor=south] at (1.50,1.26) {``my name is A''};
+\draw[msgbad] (2.38,0.62)--(0.62,0.62);
+\node[small,anchor=south] at (1.50,0.64) {Counter $=\mathbf2$};
+\end{tikzpicture}\end{adjustbox}\capt{The right answer would be 6.}}
+\step{2. A answers honestly}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\pic at (3.00,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.00,-0.42) {C};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-0.95){\strut $p_1=5$};
+\pic at (6.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (6.00,-0.42) {S};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (6.00,-0.95){\strut $(A,\ 6,\ 11)$};
+\draw[msg] (0.62,0.62)--(2.38,0.62);
+\node[small,anchor=south] at (1.50,0.64) {$h^{2-1}(p_0)=p_1=\mathbf5$};
+\end{tikzpicture}\end{adjustbox}\capt{A does not remember which Counter was used last.}}
+\step{3. C goes \textbf{forward} in the chain}{\small $p_{2}=h(5)=0$\\[.6mm]$p_{3}=h(0)=16$\\[.6mm]$p_{4}=h(16)=6$\\[.6mm]$p_{5}=h(6)=\mathbf{9}$\capt{Forward is easy for everybody.}}
+\step{4. C logs in as A}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\pic at (3.00,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.00,-0.42) {C};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-0.95){\strut $p_1,p_2,p_3,p_4,p_5$};
+\pic at (6.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (6.00,-0.42) {S};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (6.00,-0.95){\strut $h(9)=11$: ``hello A''};
+\draw[msgbad] (3.62,0.12)--(5.38,0.12);
+\node[small,anchor=south] at (4.50,0.14) {$pwd=p_5=\mathbf9$};
+\end{tikzpicture}\end{adjustbox}\capt{And later with $p_4$, $p_3$, $p_2$, $p_1$: \bad{five} logins.}}
+\end{steps}%

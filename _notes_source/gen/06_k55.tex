@@ -1,0 +1,12 @@
+\begin{steps}{12}
+\step[raster multicolumn=4]{1. The numbers}{\small $N=11\cdot5=\mathbf{55}$\\[1.2mm]$\varphi(N)=10\cdot4=\mathbf{40}$\\[1.2mm]choose $e=\mathbf7$}
+\step[raster multicolumn=8]{2. $d=7^{-1}\bmod40$ with extended Euclid}{{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}rrrr@{\hspace{6mm}}c@{}rrl@{}}\toprule
+\textbf{$q$} & \textbf{$m$} & \textbf{$b$} & \textbf{$r$} &  & \textbf{$t_1$} & \textbf{$t_2$} & \textbf{$t_3=t_1-q\cdot t_2$}\\
+\midrule
+5 & 40 & 7 & 5 &  & $0$ & $1$ & $0-5\cdot1=-5$\\
+1 & 7 & 5 & 2 &  & $1$ & $-5$ & $1-1\cdot(-5)=6$\\
+2 & 5 & 2 & 1 &  & $-5$ & $6$ & $-5-2\cdot6=-17$\\
+2 & 2 & \good{1} & 0 &  & $6$ & \colorbox{c-goodbg}{$\mathbf{-17}$} & $6-2\cdot(-17)=40$\\
+\bottomrule
+\end{tabular}}\\[1mm]$-17\bmod40=-17+40=\mathbf{23}$.\enspace Check: $7\cdot23=161=4\cdot40+1$ \good{ok}}
+\end{steps}%

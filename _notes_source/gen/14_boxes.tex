@@ -1,0 +1,13 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\draw[draw=c-line,fill=c-soft,rounded corners=1mm] (1.7,-3.05) rectangle (9.4,.55);
+\node[draw=c-now,fill=c-nowbg,rounded corners=.8mm,minimum width=1.3cm,minimum height=2.2cm,font=\bfseries](f) at (3.2,-.75){$f_1$};
+\node[draw=c-now,fill=c-nowbg,rounded corners=.8mm,minimum width=1.3cm,minimum height=1.7cm,font=\bfseries](g) at (7.2,-1.95){$f_2$};
+\foreach \y/\t/\w/\c in {0/$A$/name of the user/c-head,-.5/$passw_A$/password/c-bad,-1/$t1_A$/timestamp/c-head,-1.5/$q1_A$/random number/c-head}{
+  \node[small,anchor=east,text=\c](a) at (1.1,\y){\textbf{\t}};\draw[msgold,draw=\c] (1.15,\y)--(2.55,\y);\node[small,anchor=east,text=c-mute] at (-.2,\y){\w};}
+\foreach \y/\t/\w in {-2.1/$t2_A$/second timestamp,-2.6/$q2_A$/second random number}{
+  \node[small,anchor=east,text=c-head] at (1.1,\y){\textbf{\t}};\draw[msgold,draw=c-head] (1.15,\y)--(6.55,\y);\node[small,anchor=east,text=c-mute] at (-.2,\y){\w};}
+\draw[msg] (3.85,-.35)--(10.3,-.35);\node[tag=c-good,anchor=west] at (10.35,-.35){Protected1};
+\draw[msg] (5.2,-.35)|-(6.55,-1.5);\fill[c-now] (5.2,-.35)circle(.06);
+\draw[msg] (7.85,-1.95)--(10.3,-1.95);\node[tag=c-good,anchor=west] at (10.35,-1.95){Protected2};
+\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{02}{Physical Security}{Locks and how they are opened, cards and codes, biometrics, password files, and attacks on the machine itself.}
+  {Ch02\_2 Locks, Ch02\_3 Authentication, Ch02\_4 Direct attacks, Ch3\_2 Password based authentication, final problem session 1.1.2026 (Q12)}
+\topicnote{\textbf{Attention:} this topic is \emph{not} in this year's list of final topics. But question 12 of the final problem session (1.1.2026) asks about it. So read it once more before the final. The short answers are in the last section.}
+
+\section{Mechanical locks}
+\textbf{Physical security} = everything you can touch that stops people without permission: locks, safes, doors, walls, fences, alarms, guards and guard dogs. Many attacks on data begin with an open door.
+
+\subsection{The pin tumbler lock}
+The most common lock. Look at it from the side, cut open:
+\cfig{02_legend}
+\fig{02_pin}
+\begin{keybox}
+Every pin has \textbf{two parts}: the key pin below and the driver pin above. The place where the plug must slide along the housing is the \textbf{shear line}. The lock opens only if \emph{all} the gaps between the two parts are on this line.
+\end{keybox}
+
+\Needspace{6.5cm}
+\subsection{Other locks}
+\fig{02_locks}
+
+\Needspace{9cm}
+\section{Attacks on locks}
+\subsection{Lockpicking}
+A lock is never made perfectly. Lockpicking uses these small errors:
+
+\fig{02_pick}
+\Needspace{7cm}
+\subsection{Bumping}
+Almost all normal (``Yale'') locks can be opened in this way. Lock pickers say: reliable, repeatable, simple to learn.
+
+\fig{02_bump}
+\begin{keybox}
+\textbf{A surprise:} expensive locks are often \emph{easier} to bump. They are made more exactly, so the pins move more freely.
+\end{keybox}
+\Needspace{4.8cm}
+\subsection{Pick or bypass}
+Both open the door without breaking anything:
+
+\fig{02_bypass}
+
+\Needspace{8cm}
+\section{Authentication with cards and codes}
+Authentication = make sure who somebody is: something you \textbf{have} (card, key), something you \textbf{know} (password), something you \textbf{are} (finger). First: things you \emph{have}.
+
+\fig{02_codes}
+\Needspace{5cm}
+\textbf{What happens when you scan a QR code?}
+
+\fig{02_scan}
+\Needspace{5.5cm}
+\textbf{How safe is it?}\par\vspace{1mm}
+{\centering\small\renewcommand{\arraystretch}{1.25}\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+ & \textbf{Used for} & \textbf{Can it be copied?}\\\midrule
+Barcode, QR code & shops, boarding passes (since 2005), payments, menus & \bad{very easy}: it is only a picture. Convenient, but not secure\\
+Smart card & strong authentication in companies, electronic wallet & \good{extremely hard}: the secret key never leaves the chip\\
+SIM card & the phone shows the network who it is & \good{extremely hard}: it is a smart card\\
+RFID tag & products, car keys, road tolls, \textbf{e-passports} (with the photo of the owner) & works from some cm to several m, the reader does not need to \emph{see} it\\\bottomrule
+\end{tabularx}\par}
+
+\Needspace{8.5cm}
+\subsection{SIM card: how a phone proves who it is}
+Inside a SIM card: \textbf{ICCID} (18 digits, the number of the card), \textbf{IMSI} (country, network and person), and a secret \textbf{key} $K$ of 128 bits. Often also a PIN. GSM uses \textbf{challenge and response}:
+
+\fig{02_gsm}
+\begin{plainbox}
+The key $K$ is never sent. The network asks a new question $R$ every time, and only somebody with $K$ can answer. An old answer is useless, because the next $R$ is different. (Compare: nonces in topic 14.)
+\end{plainbox}
+
+\Needspace{9cm}
+\section{Biometrics: something you are}
+\cfig{02_bioflow}
+\Needspace{4.5cm}
+\textbf{``Similar enough''}, not ``equal''. A small example with 16 bits. We say: match if at least 13 bits are equal.
+
+\fig{02_biocmp}
+\extranote{The bits and the limit 13 are our example.}
+
+\Needspace{4cm}
+\textbf{What makes a good biometric?} Four requirements:
+
+\fig{02_bioreq}
+\Needspace{7cm}
+\textbf{How good are the candidates?} The last slide asks this question. The answers of a well-known paper:\par\vspace{1.5mm}
+{\centering\fig{02_biotab}\par}
+\vspace{1.5mm}
+\extranote{Values from A.~K.~Jain, A.~Ross, S.~Prabhakar, ``An introduction to biometric recognition'', 2004, Table 1.}
+
+\Needspace{9cm}
+\section{Password files}
+The system must check your password. But it does not store the password itself:
+
+\fig{02_pwfile}
+\Needspace{7cm}
+\subsection{Dictionary attack}
+People take easy words. So the attacker tries a list of words, not all possible passwords:
+
+\fig{02_dict}
+\vspace{1mm}
+{\centering\fig{02_words}\par}
+\vspace{1mm}
+{\centering\footnotesize A list with fewer than 100\,000 words covers most easy passwords.\par}
+
+\Needspace{8cm}
+\subsection{Salt}
+The file stores three things for every user: name $U$, salt $S$, and $h(S\,||\,P)$. ($||$ = write one after the other.)
+
+\fig{02_salt}
+\begin{formulabox}[How much more work?]
+\vspace{5mm}
+{\centering$\displaystyle \squigup[.2cm][-14mm][5cm]{2^{B}}{all salts with $B$ bits}\cdot \squigup[.2cm][16mm][5cm]{D}{words in the list}\qquad\qquad 2^{32}\cdot500\,000=2\,147\,483\,648\,000\,000$\par}
+\vspace{1mm}
+So with a salt of 32 bits and 500\,000 words: more than 2 quadrillion hash values. This holds if the attacker cannot find the salt.
+\end{formulabox}
+\extranote{In practice the salt stands in the same file. It still helps: one list does not work for all users any more, every user must be attacked alone.}
+
+\Needspace{9cm}
+\section{Attacks on the computer itself}
+\subsection{The environment}
+\fig{02_env}
+\Needspace{8.5cm}
+\subsection{Listen and look}
+\good{Green} = the defence.
+
+\fig{02_direct}
+\Needspace{5cm}
+\textbf{Faraday cage.} Computers and cables send electromagnetic waves. An attacker can receive them. A cage of metal keeps them inside:
+\cfig{02_faraday}
+\begin{keybox}
+\textbf{Four kinds of radiation, four answers:} light $\to$ room without windows. Sound $\to$ walls that damp the sound. Waves in the cables $\to$ cables grounded and insulated. Waves in the air $\to$ Faraday cage.\par\vspace{1mm}
+\extranote{Example: Wi-Fi with 2.4 GHz has the wavelength $3\cdot10^8/(2.4\cdot10^9)=0.125$ m. So the holes must be much smaller than 12.5 cm.}
+\end{keybox}
+\Needspace{5.5cm}
+\subsection{Guards, visitors, and evidence}
+\fig{02_intr}
+
+\Needspace{9cm}
+\section{Cash machines (ATM)}
+\cfig{02_atm}
+\Needspace{6cm}
+\textbf{Three attacks:}
+
+\fig{02_atmbad}
+
+\examsection
+All of them are from question 12 of the final problem session (1.1.2026).
+\qa{What is physical security? How does a mechanical lock work?}{Q12}{%
+Physical security = physical barriers against unauthorized access (locks, doors, walls, guards). Pin tumbler lock: driver pins and key pins stand in the plug and the housing. Without the right key the driver pins cross the \textbf{shear line} and block the plug. The right key lifts every pin so that all gaps are on the shear line. Then the plug turns. Also: tubular, wafer and combination locks.}
+\qa{Which attacks on mechanical locks do you know?}{Q12}{%
+\textbf{Lockpicking}: a tension tool and a pick set the pins one after the other; it uses mechanical imperfections. \textbf{Bumping}: hit a bump key; for a moment all driver pins jump above the shear line. \textbf{Bypass}: move the bolt without using the lock.}
+\qa{How do electronic locks work?}{Q12}{%
+The user gives a code (PIN), a card or a phone. If it is right, a current drives a motor or an electromagnet and the bolt moves.}
+\qa[7cm]{Explain authentication by bar code, QR code, SIM card, RFID and biometrics.}{Q12}{%
+\textbf{Bar code}: data as lines (1D) or squares (2D); easy to copy. \textbf{QR code}: 2D code with more data and error correction, read by a phone camera. \textbf{SIM card}: smart card with IMSI and a secret 128-bit key; the network sends a random number, the phone sends it back encrypted. \textbf{RFID}: chip with antenna, read by radio. \textbf{Biometrics}: a reader turns finger, eye or voice into a feature vector and compares it with a stored reference vector.}
+\qa{Which physical attacks on computers exist?}{Q12}{%
+Environment (electricity, temperature, water); shoulder surfing; wiretapping; listening to the keyboard; hardware keyloggers; attacks on ATMs: Lebanese loop, skimmer, fake ATM.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item A bar code or QR code is \textbf{not} a proof of identity: everybody can take a photo of it.
+\item Biometrics never compares for ``equal'', only for ``similar enough''.
+\item Salt is not a secret key. It is stored openly next to the hash value.
+\item Wiretapping is \emph{passive} (only listening). A Lebanese loop is active.
+\end{itemize}
+\end{trapbox}
+\begin{keybox}
+\textbf{Slip in the slides.}\enspace Locks, slide 14: lockpicking allows ``an authorized entry''. It must be an \emph{unauthorized} entry.
+\end{keybox}
+
+\begin{sumbox}
+\small\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{Pin tumbler} & all gaps on the shear line $\to$ the plug turns\\
+\textbf{Attacks} & pick (one pin after the other), bump (all pins jump), bypass (only the bolt)\\
+\textbf{Have} & bar code, QR code, smart card, SIM ($E_K(R)$), RFID\\
+\textbf{Are} & universal, distinct, permanent, collectable; feature vector against reference vector\\
+\textbf{Know} & store $h(P)$; better $S,\ h(S||P)$; dictionary attack; search space $2^B\cdot D$\\
+\textbf{Direct attacks} & shoulder surfing, wiretapping, sound of the keys (79\,\%), keylogger; Faraday cage\\
+\textbf{ATM} & Lebanese loop, skimmer, fake ATM\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

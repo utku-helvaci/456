@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{11}{Finite Fields and Polynomials}{How to add, multiply and invert bytes: the mathematics inside AES and elliptic curves.}
+  {Ch08\_1\_2 Groups\_Fields\_Polynomials, Finite Fields\_Examples 1 and 2, homework 1, final problem session 1.1.2026 (Q4), final 2018 (Q8), old problem sessions}
+\topicnote{\textbf{Is this in the final?} It has no line of its own in the exam list. But \textbf{AES} is in the list, and Q4 of the last final problem session asks ``polynomials arithmetic, monic polynomial'' and one calculation. Elliptic curves over GF($2^m$) need it too.}
+
+\section{Groups, rings and fields}
+\begin{plainbox}
+We have a \textbf{set of things} and \textbf{rules for calculating} with them. The more rules are true, the better the name. In a \textbf{field} we can add, subtract, multiply and divide, and we never leave the set.
+\end{plainbox}
+\cfig{11_ladder}
+A \textbf{field} has \emph{all} the rules A1 to M7. A \textbf{group} needs only A1 to A4.
+\cfig{11_examples}
+\begin{keybox}
+\textbf{Finite group} = with a finite number of elements; this number is the \textbf{order}. \textbf{Cyclic group} = all elements are powers $a, a^2, a^3,\dots$ of one element, the \textbf{generator}. Example: the powers of 2 mod 11 (topic 08).\enspace Real numbers with multiplication are a group only \textbf{without 0}, because 0 has no inverse.
+\end{keybox}
+
+\problem[8cm]{Permutations are a group, but not abelian}{Ch08\_1\_2, pages 1--2}
+A \textbf{permutation} is a new order of the numbers. $p\circ r$ means: $p$ says which element of $r$ comes to each place.
+
+\fig{11_perm}
+{\centering\answer{$(2\,1\,3)\circ(1\,3\,2)=(3\,1\,2)$,\enspace $(3\,2\,1)\circ(1\,3\,2)=(2\,3\,1)$,\enspace $(2\,3\,1)^{-1}=(3\,1\,2)$.}\par}
+
+\section{The field GF(p): calculate mod a prime number}
+A \textbf{finite field} (Galois field, GF) has a finite number of elements. This number is always $p^n$ with a prime $p$. The easiest one is \textbf{GF(p)} = the numbers $0,1,\dots,p-1$, and everything is taken mod $p$.
+
+\Needspace{5cm}
+\noindent\begin{minipage}[t]{.44\linewidth}\centering{\footnotesize\bfseries\color{c-head}GF(2): only 0 and 1}\par\vspace{2mm}\fig{11_gf2}
+\par\vspace{2mm}{\footnotesize $1+1=0$: adding is \textbf{XOR}.\\ Multiplying is \textbf{AND}. And $-1=1$.}\end{minipage}\hfill
+\begin{minipage}[t]{.54\linewidth}\centering{\footnotesize\bfseries\color{c-head}GF(7), multiplication: every row has a \good{1}}\par\vspace{2mm}\fig{11_gf7}\end{minipage}
+
+\vspace{1mm}
+\cfig{11_gf7inv}
+\textbf{Dividing} means: multiply by the inverse. In GF(7): $5/3=5\cdot3^{-1}=5\cdot5=25\bmod7=\mathbf4$.
+
+\subsection{The inverse with the extended Euclidean algorithm}
+For large $m$ no table helps. \textbf{$b$ has an inverse mod $m$ only if $\gcd(m,b)=1$.}
+\begin{methodbox}[EXTENDED EUCLID$(m,b)$]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item $(A_1,A_2,A_3)=(1,0,m)$;\quad $(B_1,B_2,B_3)=(0,1,b)$
+\item If $B_3=0$: \bad{no inverse}, $\gcd=A_3$.\qquad If $B_3=1$: \good{$b^{-1}=B_2$}. Stop.
+\item $Q=\lfloor A_3/B_3\rfloor$,\quad $T=A-Q\cdot B$ (for all three numbers)
+\item $A=B$, then $B=T$. Go to step 2.
+\end{enumerate}
+\end{methodbox}
+
+\problem[6cm]{$550^{-1}\bmod1759$}{Table 4.4}
+\cfig{11_inv550}
+{\centering\answer{$550^{-1}\bmod1759=\mathbf{355}$.}\enspace {\footnotesize\color{c-good}\textbf{Check:} $550\cdot355=195250=111\cdot1759+1$}\par}
+
+\problem[7cm]{$20^{-1}\bmod73$ with both tables}{Ch08\_1\_2, pages 15--18}
+\fig{11_inv20}
+{\centering\answer{$20^{-1}\bmod73=\mathbf{11}$.}\enspace {\footnotesize\color{c-good}\textbf{Check:} $20\cdot11=220=3\cdot73+1$}\par}
+
+\problem[7cm]{$123^{-1}\bmod321$}{Finite Fields\_Examples\_1, pages 5--6}
+\cfig{11_inv123}
+In the last line $r=0$, and $b$ is \bad{3}, not 1. So $\gcd(321,123)=3$.\par\vspace{1mm}
+{\centering\answer{$123^{-1}\bmod321$ does \textbf{not exist}, because $\gcd=3\ne1$.}\par}
+
+\section{Polynomials}
+\begin{plainbox}
+A \textbf{polynomial} is a sum of powers of $x$, for example $x^3+x^2+2$. We never put a number for $x$. The powers are only \textbf{places}, like the digits of a number.
+\end{plainbox}
+{\centering\small\begin{tabular}{@{}lll@{}}\toprule
+\textbf{Word} & \textbf{Meaning} & \textbf{Example}\\\midrule
+coefficient & number in front of a power & $5x^2$: the coefficient is 5\\
+degree & highest power & $x^3+x^2+2$: degree 3\\
+\textbf{monic} & the highest power has the coefficient \textbf{1} & $x^3+2x$ is monic, $2x^3+x$ is not\\
+constant & degree 0 & 7\\\bottomrule
+\end{tabular}\par}
+
+\Needspace{4cm}
+\textbf{Three kinds of polynomial arithmetic:}\par\vspace{1mm}
+{\centering\footnotesize\begin{tabular}{@{}lll@{}}\toprule
+ & \textbf{Coefficients} & \textbf{Powers}\\\midrule
+\textbf{1} & ordinary numbers & no limit\\
+\textbf{2} & mod $p$ (in $Z_p$) & no limit\\
+\textbf{3} & mod $p$ & also mod a polynomial $m(x)$ of degree $n$: only degrees $0$ to $n-1$ stay\\\bottomrule
+\end{tabular}\par}
+
+\problem[12cm]{Kind 1: $f(x)=x^3+x^2+2$ and $g(x)=x^2-x+1$}{Figure 4.3}
+\fig{11_ordinary}
+\begin{methodbox}[Exam recipe: long division]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Divide the \now{first} term of what is left by the first term of the divisor. This is the next term of the quotient.
+\item Multiply the whole divisor by it, write it below, and subtract. The first terms cancel.
+\item Go on until the degree is smaller than the degree of the divisor. This is the \good{rest}.
+\end{enumerate}
+\end{methodbox}
+\begin{keybox}
+\textbf{Division needs a field} for the coefficients. $5x^2:3x$ does not work with integers. In $Z_7$ it works: $3^{-1}=5$, so $5\cdot5=25=4$ and $5x^2:3x=\mathbf{4x}$. (If the divisor is monic, we never have to divide coefficients.)
+\end{keybox}
+
+\problem[13cm]{Kind 2 over GF(2): $f(x)=x^7+x^5+x^4+x^3+x+1$ and $g(x)=x^3+x+1$}{Figure 4.4}
+\fig{11_gf2poly}
+
+\problem[14cm]{Kind 3: $(x^2+3x+1)(x^4-2x^3+2)\bmod(x^5+2x+1)$ over $Z_6$}{final session 2026, Q4; also Dec 2019, Jan 2023}
+\fig{11_z6}
+{\centering\answer{\fig{11_z6_ans}}\par}
+\begin{keybox}
+6 is not a prime number, so $Z_6$ is not a field. Here it works, because the divisor $x^5+2x+1$ is \textbf{monic}.
+\end{keybox}
+
+\Needspace{7cm}
+\subsection{Irreducible polynomials}
+\textbf{Irreducible} = cannot be written as a product of two polynomials of smaller degree. Like a \textbf{prime number}.
+\begin{keybox}
+\textbf{Test for degree 2 and 3:} put every number of the field for $x$. If $f(a)=0$, then $(x-a)$ is a factor: reducible. No zero at all: irreducible. \textbf{For degree 4 and more this is not enough}, because there can be two factors of degree 2.
+\end{keybox}
+
+\problem[6cm]{Reducible or irreducible?}{Ch08\_1\_2, page 25; problem sessions 2021 and 2022}
+\fig{11_irr}
+Two more from the notes: $x^4+5x^2+4=(x^2+1)(x^2+4)$ over $Z_7$, and $x^5+x^3+x^2+1=(x^2+1)(x^3+1)$ over $Z_2$. Both are reducible.
+
+\problem[9cm]{gcd of $x^6+x^5+x^4+x^3+x^2+x+1$ and $x^4+x^2+x+1$ over GF(2)}{Ch08\_1\_2, page 26; homework 1, Q1}
+Same idea as with numbers: $\gcd(a,b)=\gcd(b,\;a\bmod b)$.
+
+\fig{11_gcd}
+{\centering\answer{$\gcd=x^3+x^2+1$}\par}
+\textbf{One more to practise} (homework guide): $\gcd(x^6+1,\;x^4+x^3+x^2)=x^2+x+1$.
+\cfig{11_gcd2}
+
+\section{The fields \texorpdfstring{GF(2\textsuperscript{n})}{GF(2ⁿ)}}
+A computer works with bits. With 3 bits we have 8 numbers. But mod 8 is \bad{not a field}: 2 has no inverse, because no $2x$ gives 1.
+\cfig{11_z8}
+\textbf{The way out:} do not calculate mod 8. Take the bits as a \textbf{polynomial} and calculate mod an irreducible polynomial.
+
+\Needspace{4cm}
+\textbf{GF(2\textsuperscript{3}): every element has three names}
+\cfig{11_gf8names}
+The rule $m(x)$ must have degree 3 and be irreducible. There are two: $x^3+x+1$ (we take this one) and $x^3+x^2+1$.
+
+\problem[5cm]{Add in GF(2\textsuperscript{3})}{Table 4.5; Finite Fields\_Examples\_1, page 2}
+Adding = XOR of the bits. No carry, and never too large.
+
+\fig{11_gf8add}
+Every element is its own negative: $3\oplus3=0$, so $-3=3$. \textbf{Subtracting is the same as adding.}
+
+\problem[9cm]{Multiply in GF(2\textsuperscript{3}) with $m(x)=x^3+x+1$}{Table 4.5; Finite Fields\_Examples\_1, pages 1--4}
+\fig{11_gf8mul}
+\Needspace{6cm}
+\textbf{The two tables.} In the multiplication table every row (not 0) has a \good{1}. So every element has an inverse: \textbf{a field}.
+\cfig{11_gf8}
+
+\problem[10cm]{The inverse of 4 in GF(2\textsuperscript{3}) with the extended Euclidean algorithm}{Finite Fields\_Examples\_1, page 11}
+$4=100=x^2$. It works as with numbers. ``$-$'' is ``$+$'' now: $T=A+Q\cdot B$. (We do not need $A_1$ and $B_1$ for the inverse.)
+
+\fig{11_inv4}
+\cfig{11_inv4_tab}
+{\centering\answer{$4^{-1}=x^2+x+1=111=\mathbf7$.}\enspace {\footnotesize\color{c-good}\textbf{Check:} $4\otimes7=x^4+x^3+x^2$, rest 1}\par}
+
+\problem[8.5cm]{Show that $2\otimes5=1$ in GF(2\textsuperscript{3}). Find $5^{-1}$ with Euclid}{problem sessions 2019 and 2022}
+$2=010=x$ and $5=101=x^2+1$, with $m(x)=x^3+x+1$.
+
+\fig{11_inv5}
+\cfig{11_inv5_tab}
+{\centering\answer{$5^{-1}=x=010=\mathbf2$}\par}
+
+\section{\texorpdfstring{GF(2\textsuperscript{8})}{GF(2⁸)}: the field of bytes (used in AES)}
+A byte has 8 bits, so it is a polynomial of degree at most 7:
+\cfig{11_byte}
+{\centering $\hex{45}=0100\,0101=x^6+x^2+1$\par}
+\begin{formulabox}[The rule of AES]
+{\centering\large $m(x)=x^8+x^4+x^3+x+1$\qquad so\qquad $\squig[.45cm][0mm][5.2cm]{x^8=x^4+x^3+x+1}{when $x^8$ appears, write \hex{1B} for it}=\squig[.45cm][8mm][3cm]{\hex{1B}}{0001 1011}$\par}
+\vspace{1mm}
+\end{formulabox}
+
+\problem[4cm]{Add: $\hex{57}\oplus\hex{83}$}{Ch08\_1\_2, page 39}
+\cfig{11_add57}
+{\centering\answer{$\hex{57}\oplus\hex{83}=\hex{D4}$,\enspace $(x^6+x^4+x^2+x+1)+(x^7+x+1)=x^7+x^6+x^4+x^2$.}\par}
+
+\Needspace{7cm}
+\subsection{Multiply by \texorpdfstring{$x$}{x}: shift to the left}
+\fig{11_xtime}
+
+\problem[12cm]{$\hex{26}\otimes\hex{9E}$: with polynomials}{homework 1, Q2; Finite Fields\_Examples\_1}
+$\hex{26}=x^5+x^2+x$\quad and\quad $\hex{9E}=x^7+x^4+x^3+x^2+x$.
+
+\fig{11_mul26a}
+{\centering\answer{$\hex{26}\otimes\hex{9E}=x^5+x^3+x^2+x+1=\textbf{\hex{2F}}$}\par}
+
+\problem[6cm]{The same with shifts}{homework 1, Q2, second way}
+Double \hex{9E} again and again. $\hex{26}=0010\,0110$ needs the columns $x^5$, $x^2$ and $x$.
+\cfig{11_mul26b}
+{\centering $\hex{46}\oplus\hex{4E}\oplus\hex{27}=\hex{08}\oplus\hex{27}=\good{\hex{2F}}$\par}
+
+\Needspace{4cm}
+\textbf{Useful table:} high powers after $\bmod\,m(x)$. Each one is the double of the one before.
+\cfig{11_reduce}
+
+\problem[12cm]{$\hex{5A}\otimes\hex{7B}$}{midterm 2022, Q4 (25 points)}
+$\hex{5A}=x^6+x^4+x^3+x$\quad and\quad $\hex{7B}=x^6+x^5+x^4+x^3+x+1$.
+
+\fig{11_mul5a}
+{\centering\answer{$\hex{5A}\otimes\hex{7B}=x^4+x^3+x+1=\textbf{\hex{1B}}$}\par}
+
+\problem[13cm]{The inverse of $x^6+x^2+1=\hex{45}$}{homework 1, Q3; final 2018, Q8; Finite Fields\_Examples\_2}
+\fig{11_inv45}
+\cfig{11_inv45_tab}
+{\centering\answer{$(x^6+x^2+1)^{-1}=x^5+x^4+1=\hex{31}$}\par}
+\Needspace{6cm}
+\textbf{Check:} $(x^6+x^2+1)(x^5+x^4+1)=\fig{11_inv45_prod}$. The rest must be 1:
+\cfig{11_inv45_check}
+
+\problem[14cm]{The inverse of $x^7+x+1=\hex{83}$}{Table 4.7; Finite Fields\_Examples\_1, pages 7--10}
+\fig{11_inv83}
+\cfig{11_inv83_tab}
+{\centering\answer{$(x^7+x+1)^{-1}=x^7=\hex{80}$}\par}
+\begin{keybox}
+\textbf{Slip in Table 4.7} (iteration 2): it prints $B_2=x^2+1$. The right value is $x^4+x^3+x+1$ (the handwritten solution has it right).
+\end{keybox}
+
+\examsection
+\qa{What is a group? What is a field? What are identity element, additive inverse, multiplicative inverse? What are the associative, the commutative and the distributive law?}{problem sessions 2019 and 2022}{%
+\textbf{Group:} a set with one operation: closed, associative, with an identity element, and every element has an inverse. \textbf{Field:} a set with $+$ and $\cdot$ where we can add, subtract, multiply and divide (not by 0).\\
+\textbf{Identity element:} changes nothing. For $+$ it is 0, for $\cdot$ it is 1. \textbf{Additive inverse:} $a+(-a)=0$. \textbf{Multiplicative inverse:} $a\cdot a^{-1}=1$.\\
+\textbf{Associative:} $(a+b)+c=a+(b+c)$ and $(ab)c=a(bc)$. \textbf{Commutative:} $a+b=b+a$ and $ab=ba$. \textbf{Distributive:} $a(b+c)=ab+ac$.}
+\qa{What is $Z_n$? Is $(Z_{10},+,\cdot)$ a field? Is $(Z_7,+,\cdot)$ a field?}{problem sessions 2019 and 2022}{%
+$Z_n=\{0,1,\dots,n-1\}$, and we calculate mod $n$. $Z_{10}$ is \bad{not} a field: 10 is not a prime number. 2, 4, 5, 6 and 8 have no inverse. For 2 there is never a 1:\par
+\vspace{1mm}{\centering\fig{11_z10}\par}\vspace{2mm}
+$Z_7$ \good{is} a field: 7 is a prime number. Every element except 0 has an inverse:\par
+\vspace{1mm}{\centering\fig{11_z7inv}\par}}
+\qa{What is GF($p$)? What is GF($p^n$)?}{problem sessions 2019 and 2022}{%
+GF($p$): the $p$ numbers $0,\dots,p-1$ with $+$ and $\cdot$ mod the prime $p$. GF($p^n$): the $p^n$ polynomials of degree smaller than $n$ with coefficients mod $p$. We calculate mod an \textbf{irreducible polynomial} of degree $n$. AES uses GF($2^8$). Example with $2\otimes5=1$: Problem 11.13.}
+\qa{Polynomial arithmetic, monic polynomial. Find $(x^2+3x+1)(x^4-2x^3+2)\bmod(x^5+2x+1)$ over $Z_6$.}{final session 2026, Q4}{%
+\textbf{Three kinds:} ordinary polynomials; coefficients mod $p$; coefficients mod $p$ and polynomials mod $m(x)$. \textbf{Monic} = the coefficient of the highest power is 1. Calculation: Problem 11.7. Result $x^4+4x^3+3x+1$.}
+\qa{In GF($2^3$) with $x^3+x+1$: prove that the inverse of 4 is 7.}{Finite Fields\_Examples\_1; problem session Nov 2021}{%
+$4\otimes7=x^2(x^2+x+1)=x^4+x^3+x^2$. Divide by $x^3+x+1$: quotient $x+1$, rest \textbf{1}. So $4\otimes7=1$.}
+\qa{Use the extended Euclidean algorithm to calculate $(x^6+x^2+1)^{-1}$ in GF($2^8$) with $m(x)=x^8+x^4+x^3+x+1$. Check by multiplication.}{final 2018, Q8; homework 1}{%
+Problem 11.18. Result $x^5+x^4+1$.}
+\qa{In GF($2^8$) with $m(x)=x^8+x^4+x^3+x+1$ calculate \{5a\}$\cdot$\{7b\}. Show your calculations.}{midterm 2022, Q4}{%
+Problem 11.17. Product $x^{12}+x^{11}+x^9+x^6+x^4+x^3+x^2+x$, divide by $m(x)$: quotient $x^4+x^3+x+1$, rest $x^4+x^3+x+1=\hex{1B}$.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item In GF(2) there is no 2 and no minus: $x^3+x^3=0$ and $-x=x$.
+\item $\oplus$ never needs $m(x)$. Only $\otimes$ can become too large.
+\item Euclid stops at $B_3=1$. The inverse is $B_2$, not $B_3$.
+\item gcd = the last rest that is \textbf{not} 0.
+\item Work mod 6 (or mod $p$) in \emph{every} line: $-1$ is 5.
+\item Leave free places for missing powers when you divide.
+\end{itemize}
+\end{trapbox}
+\begin{keybox}
+\textbf{More slips in the handout.} Page 17: ``$\gcd(73,20)=B_2=11$''. Right: $\gcd=B_3=1$ and the inverse is $B_2=11$. Page 30: a rest that is not 0 after one division does not prove ``irreducible''; example $x^4+x^3+x^2=x^2(x^2+x+1)$.
+\end{keybox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{Group, ring, field} & A1--A4; + second operation; + every $a\ne0$ has an inverse\\
+\textbf{GF(p)} & $0\dots p-1$ mod the prime $p$;\enspace $a/b=a\cdot b^{-1}$\\
+\textbf{Inverse} & extended Euclid: $T=A-Q\cdot B$; stop at $B_3=1$, answer $B_2$\\
+\textbf{GF(2)} & $+$ is XOR, $\cdot$ is AND, minus = plus\\
+\textbf{GF($2^3$)} & mod $x^3+x+1$;\enspace $4^{-1}=7$, $2^{-1}=5$, $3^{-1}=6$\\
+\textbf{GF($2^8$)} & mod $x^8+x^4+x^3+x+1$;\enspace times $x$ = shift left, if a 1 falls out $\oplus\hex{1B}$\\
+\textbf{Irreducible} & like a prime number. Monic: highest coefficient 1\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

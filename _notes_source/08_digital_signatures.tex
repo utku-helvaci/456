@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{08}{Digital Signatures, Certificates, TLS}{Sign with the private key. Everybody can check with the public key.}
+  {1\_Digital Signatures, 2\_Certificates, 3\_Kerberos (for reading), Digital Signatures\_Examples, final problem session 1.1.2026 (Q1--Q3), midterm session 27.10.2025 (Q24--Q26), old CMSE353 papers}
+
+\section{What is a digital signature?}
+Every user has two keys: a \bad{private} key (secret) and a \rd{public} key (everybody may know it). What one key locks, only the other one opens.
+\cfig{08_twouses}
+\textbf{A signature gives three things. It does \bad{not} hide the message.}
+
+\noindent
+\side{.32}{Who wrote it?}{\begin{tikzpicture}\pic at (0,0){doc};\pic at (1.2,-.02){key=c-bad};\pic at (2.4,0){person};\end{tikzpicture}\capt{Only C has the private key $R_C$. So the message is from C (\textbf{authorship}).}}\hfill
+\side{.32}{C cannot say ``It was not me''}{\begin{tikzpicture}\pic at (0,0){person};\node[tag=c-bad,anchor=west](t) at (.7,.1){``I did not sign!''};\draw[c-bad,line width=1.4pt] (.75,-.2)--(3.1,.4);\end{tikzpicture}\capt{\textbf{Nonrepudiation} (repudiate = deny). Like a signed check.}}\hfill
+\side{.32}{Not changed}{\begin{tikzpicture}\pic at (0,0){doc};\draw[msgbad] (.45,0)--(1.25,0);\pic at (1.8,0){doc=c-bad};\node[small,text=c-bad,anchor=west] at (2.25,0){check fails};\end{tikzpicture}\capt{One changed letter and the signature does not fit any more (\textbf{integrity}).}}
+
+\section{How it works: sign the hash}
+Public-key encryption is slow. So C does not encrypt the whole message $M$. C encrypts only its short hash $f(M)$, also called \textbf{message digest}.
+\cfig{08_overview}
+\begin{formulabox}[Signature with RSA]
+\vspace{1mm}
+{\centering\large $\squig[.45cm][-10mm][3cm]{S}{the signature}=E_{R_C}[\,\squig[.45cm][8mm][4cm]{f(M)}{hash of the message}\,]=\squig[.45cm][20mm][3.6cm]{h(M)^{\text{private}}\bmod N}{sent together with $M$}$\qquad\qquad
+$\squig[.45cm][0mm][4.6cm]{S^{\text{public}}\bmod N\;\stackrel{?}{=}\;h(M)}{the receiver compares two numbers}$\par}
+\vspace{2mm}
+\end{formulabox}
+
+\begin{methodbox}[Exam recipe: sign and check with RSA]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item $N=p\cdot q$ and $\varphi(N)=(p-1)(q-1)$. Choose one key with $\gcd(\text{key},\varphi(N))=1$.
+\item Find the partner with the extended Euclidean algorithm: private $\cdot$ public $\bmod\,\varphi(N)=1$.
+\item Hash the message: $h(M)$.
+\item \textbf{Sign:} $S=h(M)^{\text{private}}\bmod N$. Square and multiply. Send $M$ and $S$.
+\item \textbf{Check:} compute $S^{\text{public}}\bmod N$ and the hash of the received message. Equal: valid.
+\end{enumerate}
+\end{methodbox}
+\begin{keybox}
+\textbf{Which letter is private, $e$ or $d$?} The class examples use both ways. That is no problem: the two keys are partners. Write clearly in the exam which one is private. Only one rule counts: \textbf{sign with the private key}, check with the public key.
+\end{keybox}
+
+\problem[13cm]{Sign $M=16$ with $N=55$, $h(x)=x\bmod11$}{Digital Signatures\_Examples, page 1; final 2018, Q11}
+\fig{08_sig1}
+\textbf{The receiver compares.} $M=16$ and $S=15$ arrive:
+
+\fig{08_compare1}
+{\centering\answer{The signature of $M=16$ is $\mathbf{S=15}$. The check gives $5=h(16)$: valid.}\par}
+
+\problem[13cm]{Sign $M=4$ with $N=65$, $h(x)=(3x+7)\bmod11$}{Digital Signatures\_Examples, page 6}
+Here the class form of Euclid with $A=(A_1,A_2,A_3)$ and $B=(B_1,B_2,B_3)$ is used. Stop when $B_3=1$. Then $B_2$ is the partner.
+
+\fig{08_sig2}
+{\centering\answer{The signature of $M=4$ is $\mathbf{S=8}$. The check gives $8=h(4)$: valid.}\par}
+\begin{keybox}\textbf{A trick:} $8^2=64\equiv-1\pmod{65}$. So $8^4=(-1)^2=1$, and all higher squares are 1 too.\end{keybox}
+
+\problem[13cm]{Sign $M=28$ with $p=17$, $q=19$, $h(x)=x\bmod5$}{problem session 2.1.2023, Q4}
+\fig{08_sig3}
+{\centering\answer{The signature of $M=28$ is $\mathbf{S=243}$. The check gives $3=h(28)$: valid.}\par}
+
+\section{What must the hash function be able to do?}
+\noindent
+\side{.49}{Attack 1: put the signature on another message}{\begin{tikzpicture}
+\node[tag=c-read](m) at (0,.5){$M$: pay 10};\node[tag=c-bad](n) at (0,-.5){$M'$: pay 1000};\node[tag=c-good](h) at (3.2,0){same hash};\node[tag=c-now](s) at (5.6,0){signature};
+\draw[msgread] (m)--(h);\draw[msgbad] (n)--(h);\draw[msg] (h)--(s);\end{tikzpicture}\capt{If $f(M)=f(M')$, the old signature fits to $M'$.}}\hfill
+\side{.49}{Attack 2: send the same message again (replay)}{\begin{tikzpicture}
+\pic at (0,0){person};\pic at (2.7,0){evil};\pic at (5.4,0){bank};\draw[msg] (.5,.15)--node[tiny,above]{$M,S$}(2.2,.15);\draw[msgbad] (3.2,.25)--node[tiny,above]{$M,S$}(4.9,.25);\draw[msgbad] (3.2,-.05)--(4.9,-.05);\draw[msgbad] (3.2,-.25)--node[tiny,below]{again and again}(4.9,-.25);\end{tikzpicture}\capt{``Pay 10'' is valid every time.}}
+
+\vspace{1mm}
+\noindent
+\side{.49}{\good{Defence 1}}{\footnotesize The hash is \textbf{one way}: from $y$ nobody finds an $x$ with $f(x)=y$.\\(a) all hash values are equally likely\\(b) if one bit of $M$ changes, every bit of the hash changes with chance 50\%}\hfill
+\side{.49}{\good{Defence 2}}{\footnotesize Write a \textbf{timestamp} into $M$ (or a unique \textbf{sequence number}).\\The receiver keeps a list and rejects a time stamp that was there before.\\Nobody can change it, because $M$ is signed.}
+
+\section{Certificates: whose public key is it?}
+Anybody can say ``this is the key of the bank''. A \textbf{certificate} proves it.
+\cfig{08_fakekey}
+\begin{plainbox}
+A certificate is an \textbf{identity card for a public key}. It says ``this key belongs to this name''. A trusted office signs it: the \textbf{certification authority (CA)}.
+\end{plainbox}
+
+\Needspace{7cm}
+\textbf{How does a server S get its certificate?}
+\cfig{08_getcert}
+
+\Needspace{9cm}
+\textbf{What is inside? The X.509 certificate}
+\cfig{08_x509}
+
+\Needspace{6cm}
+\textbf{Three conditions to verify a certificate.} All three must be true:
+\cfig{08_threechecks}
+\begin{keybox}
+\textbf{Where does the verifier get the public key of the CA?} It is already \textbf{inside the browser} (or the operating system). The makers of the browser put the public keys of well-known CAs into it. The browser does not talk to the CA during SSL.
+\end{keybox}
+
+\problem[6cm]{Read a real certificate}{2\_Certificates, page 5}
+\emph{Who has issued the certificate, when, and to whom? What encryption method is used by the subject?}\par\vspace{1mm}
+\noindent\begin{minipage}[c]{.55\linewidth}\begin{tikzpicture}
+\draw[draw=c-head,fill=white,line width=.8pt,rounded corners=.8mm] (0,0) rectangle (9.3,3.1);\fill[c-head!12] (.02,2.6) rectangle (9.28,3.08);
+\node[small,anchor=west] at (.2,2.85){\textbf{Certificate}};
+\foreach \y/\a/\b in {2.2/Issued to/*.emu.edu.tr,1.7/Issued by/Sectigo RSA Domain Validation,1.3//Secure Server CA,.8/Algorithm of the subject's key/PKCS \#1 RSA Encryption,.35/Date of issue/not visible in the picture}{\node[small,anchor=west,text=c-mute] at (.2,\y){\a};\node[small,anchor=west] at (4.45,\y){\b};}
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{.42\linewidth}\small\raggedright
+\textbf{Issuer:} Sectigo RSA Domain Validation Secure Server CA\\
+\textbf{Subject:} *.emu.edu.tr\quad(* = every name that ends in emu.edu.tr)\\
+\textbf{Encryption method:} PKCS \#1 RSA\\
+\textbf{Date:} not visible
+\end{minipage}
+
+\section{SSL: a safe line to a server}
+You see \texttt{https://} in the browser: this is SSL. Two goals: C is sure that it talks to the right server, and both get a secret \textbf{session key}.
+
+\fig{08_ssl}
+\begin{keybox}
+\textbf{Why does C make the session key, not S?} At this moment C can already send secrets to S (with the public key in the certificate). S cannot send secrets to C, because C has no key pair.\\
+\textbf{How does S know who C is?} C has no certificate. After step 3, C sends a \textbf{password} through the safe line.
+\end{keybox}
+
+\problem[13cm]{Send the session key $K=12$ with $N=55$}{Digital Signatures\_Examples, page 3}
+\emph{How does C send a session key safely to S? From where does C get the public key of S, and how does C check it?}
+
+\fig{08_session}
+{\centering\answer{C sends $K'=\mathbf{23}$. S computes $23^7\bmod55=\mathbf{12}=K$.}\par}
+
+\section{TLS = SSL + Diffie--Hellman + DSA}
+\textbf{TLS} (Transport Layer Security) comes after SSL. It uses certificates in the same way. What is new:
+\begin{itemize}
+\item \textbf{Diffie--Hellman (DH)}: both sides \emph{build} the session key together. The key itself is never sent.
+\item \textbf{DSA}: a signature algorithm. It signs the DH numbers, so nobody can sit in the middle.
+\end{itemize}
+
+\subsection{First: what is a primitive root?}
+Take powers $\alpha^1,\alpha^2,\alpha^3,\dots\pmod q$. If they reach \textbf{every} number from 1 to $q-1$, then $\alpha$ is a \textbf{primitive root} of the prime $q$. Example $q=11$:
+
+\noindent\side{.48}{\good{2 is a primitive root of 11}}{\fig{08_root2}\capt{Start at 1, always times 2. All 10 numbers are visited.}}\hfill
+\side{.48}{\bad{3 is not}}{\fig{08_root3}\capt{Always times 3. After 5 steps we are back at 1.}}
+\cfig{08_root_table}
+
+\subsection{Diffie--Hellman key exchange}
+Two people make a common secret, and everybody may listen.
+
+\fig{08_dh}
+\begin{formulabox}[Diffie--Hellman]
+{\centering\large $Y_A=\alpha^{X_A}\bmod q$\qquad $Y_B=\alpha^{X_B}\bmod q$\qquad $K=(Y_B)^{X_A}=(Y_A)^{X_B}=\alpha^{X_A X_B}\bmod q$\par}
+\end{formulabox}
+\begin{keybox}
+\textbf{Why is it safe?} A listener knows $q,\alpha,Y_A,Y_B$. To get $X_A$ the listener must solve $\alpha^{x}\bmod q=Y_A$: the \textbf{discrete logarithm}. For small numbers it is possible to try all $x$. For very large numbers it is not.
+\end{keybox}
+
+\problem[13cm]{$q=353$, $\alpha=3$, $X_A=97$, $X_B=233$}{1\_Digital Signatures, page 14}
+\fig{08_dh353}
+{\centering\answer{$Y_A=40$,\enspace $Y_B=248$,\enspace $K=\mathbf{160}$ on both sides.}\par}
+\textbf{The attacker's way here:} compute $3^1,3^2,3^3,\dots\bmod353$ until 40 comes. That happens at $3^{97}$, so $X_A=97$.
+
+\problem[10cm]{A small example for the exam: $q=11$, $\alpha=2$}{own example, with the primitive root of the notes}
+Question 2 of the final session says ``Give an example''. This one is short enough to write from memory.
+
+\fig{08_dh11}
+{\centering\answer{\fig{08_dh11_ans} on both sides.}\par}
+
+\subsection{Man in the middle}
+DH alone does not say \emph{who} sent $Y_A$. Darth sits between Alice and Bob:
+
+\fig{08_mitm}
+\begin{exambox}[The solution]
+DH is open to this attack because it does \textbf{not authenticate} the two sides. Use \textbf{digital signatures and certificates}: each side signs its $Y$. Darth cannot sign as Alice: only Alice has Alice's private key. TLS does exactly this.
+\end{exambox}
+
+\subsection{DSA: Digital Signature Algorithm}
+DSA can only sign. It cannot encrypt. The signature is a \textbf{pair} $(r,s)$.
+\cfig{08_dsaflow}
+\begin{formulabox}[DSA]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{5mm}}L@{}}
+\textbf{Public numbers} & prime $q$;\enspace prime $p$ (512 to 1024 bits) with $q\mid(p-1)$;\enspace $g=h^{(p-1)/q}\bmod p$ with $g>1$\\
+\textbf{Keys} & private: random $x$ from 1 to $q-1$;\quad public: $y=g^x\bmod p$\\
+\textbf{Sign} & new random $k$ from 1 to $q-1$\\
+ & $r=(g^k\bmod p)\bmod q$;\qquad $s=k^{-1}\,(H(M)+x\,r)\bmod q$\\
+\textbf{Check} & $w=s^{-1}\bmod q$;\qquad $u_1=H(M)\,w\bmod q$;\qquad $u_2=r\,w\bmod q$\\
+ & $v=(g^{u_1}\,y^{u_2}\bmod p)\bmod q$\qquad \good{valid if $v=r$}\\
+\end{tabularx}
+\end{formulabox}
+($q\mid(p-1)$ is read: $q$ divides $p-1$. $k^{-1}$ is the inverse modulo $q$: $k\cdot k^{-1}\bmod q=1$.)
+
+\problem[12cm]{DSA with $p=11$, $q=5$, $h=3$, $x=3$, $k=2$, $H(M)=4$}{1\_Digital Signatures, page 18}
+\fig{08_dsa}
+{\centering\answer{Signature $(r,s)=(4,3)$. Check: $v=4=r$, valid.}\par}
+
+\problem[12cm]{DSA to practise: $p=23$, $q=11$, $h=2$, $x=6$, $k=3$, $H(M)=9$}{own example}
+\fig{08_dsa2}
+{\centering\answer{\fig{08_dsa2_ans}, valid.}\par}
+
+\Needspace{5cm}
+\textbf{Why does the check work?} Start from the formula of $s$:
+
+\cfig{08_whydsa}
+
+\section{Kerberos: tickets \readlabel}
+The handout 3\_Kerberos has the title ``for reading''. Here is the idea in four pictures. Kerberos uses only \textbf{symmetric} keys and a trusted third party.
+
+\fig{08_kerb}
+\Needspace{6cm}
+\textbf{Three attacks, and why they fail:}\par\vspace{1mm}
+{\footnotesize\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+ & \textbf{The intruder I\dots} & \textbf{Defence}\\\midrule
+\textbf{1} & copies ticket and authenticator and sends them again (\textbf{replay}) & The authenticator is used only \textbf{once}. S keeps a list of the live ones and rejects a copy.\\
+\textbf{2} & catches M3 and puts in another request & The request is encrypted with $K_{sess}$. I does not know it.\\
+\textbf{3} & catches M1 and changes $(C,S)$ to $(C,I)$ & M2 contains the name of the server. C sees I and not S, and stops.\\\bottomrule
+\end{tabularx}}
+
+\vspace{2mm}
+\textbf{Single sign-on.} You type the password only once. The \textbf{authentication server AS} gives you a \emph{ticket-granting ticket}. With it you get a ticket for each server from the \textbf{ticket-granting server TGS}.\par
+\textbf{Nonce} = a number that is used only once. P1 sends a nonce, and P2 must send it back inside the encrypted answer. So P1 knows that the answer is fresh and not an old copy.
+
+\examsection
+\qa{What is a certificate? What is it used for? What three conditions are used to verify a certificate? Who issues it? What is a CA? How is the public key of the CA delivered to a verifier?}{final session 2026, Q1 and midterm session, Q24}{%
+A \textbf{certificate} is a document, signed by a CA, that connects a name with a \textbf{public key}. It is used to be sure that a public key really belongs to its owner (for example in SSL/TLS).\par
+\textbf{Three conditions:} (1) the \textbf{signature} of the CA is correct (checked with the public key of the CA), (2) today is inside the \textbf{validity period}, (3) the certificate is \textbf{not in the revocation list (CRL)} of the CA.\par
+It is issued by a \textbf{CA = certification authority}, a trusted third party. The public key of the CA comes \textbf{with the browser} or the operating system.}
+\qa{How does TLS extend SSL? What is Diffie--Hellman key exchange? How does it work? Give an example.}{final session 2026, Q2 and midterm session, Q25}{%
+TLS uses, in addition to SSL, the \textbf{Diffie--Hellman} key exchange and the signature algorithm \textbf{DSA}. DH lets two users make a common secret key over an open line.\par
+Public: prime $q$ and its primitive root $\alpha$. A chooses a secret $X_A$ and sends $Y_A=\alpha^{X_A}\bmod q$. B chooses a secret $X_B$ and sends $Y_B=\alpha^{X_B}\bmod q$. Both compute $K=Y_B^{X_A}=Y_A^{X_B}\bmod q$.\par
+Example: Problem 8.6 or 8.7. Weak point: man in the middle, solved by signatures and certificates.}
+\qa{What is DSA? What is it used for in TLS? How does it work? Give an example.}{final session 2026, Q3 and midterm session, Q26}{%
+DSA = \textbf{Digital Signature Algorithm}. In TLS it \textbf{signs} the DH public keys, so that the two sides are authenticated and a man in the middle fails. How: write the four lines of the DSA box (numbers, keys, sign, check $v=r$). Example: Problem 8.8.}
+\qa{What is the public key used for, and what is the private key used for?}{problem session 2.1.2023, Q3}{%
+\textbf{Public key:} encrypt a secret for the owner, and check a signature. \textbf{Private key:} decrypt what came, and make a signature.}
+\qa{How does a client authenticate a server in SSL? How does a server authenticate a client?}{problem session 2.1.2023, Q5}{%
+\textbf{Client checks server:} the session key was sent with the public key from the certificate. Only the right server can open it and answer with this session key. \textbf{Server checks client:} user name and password arrive, encrypted with the session key.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item Sign = \textbf{private} key of the \textbf{sender}. Secret message = \textbf{public} key of the \textbf{receiver}. Do not mix them.
+\item Sign the \textbf{hash}, not the message.
+\item A negative result of Euclid ($-13$): add $\varphi(N)$. Work with $\varphi(N)$ for the keys, but with $N$ for the powers.
+\item DSA: $r$ and $s$ are taken mod $q$, but $g^k$ and $y^{u_2}$ first mod $p$.
+\item DH makes a key. It does not encrypt a message and it does not say who the other side is.
+\end{itemize}
+\end{trapbox}
+\begin{keybox}
+\textbf{Slips in the handouts.} Digital Signatures, page 4: ``if each message has a -.'' The missing words are \emph{unique sequence number} (they are in the older version). Examples, page 1: ``$h(x)=16\bmod11$'' must be $h(x)=x\bmod11$.
+\end{keybox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{Signature} & $S=h(M)^{\text{private}}\bmod N$;\quad check $S^{\text{public}}\bmod N=h(M)$\\
+\textbf{Gives} & authorship, nonrepudiation, integrity. Not secrecy\\
+\textbf{Certificate} & name + public key + signature of the CA (X.509)\\
+\textbf{Three checks} & signature, dates, not in the CRL\\
+\textbf{SSL} & certificate $\to$ check $\to$ session key with the public key of S\\
+\textbf{TLS} & SSL + Diffie--Hellman + DSA\\
+\textbf{DH} & $K=\alpha^{X_AX_B}\bmod q$; attack: man in the middle\\
+\textbf{DSA} & pair $(r,s)$; valid if $v=r$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

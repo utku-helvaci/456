@@ -1,0 +1,7 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\pic at (0,0){evil};\node[who,text=c-bad,anchor=north] at (0,-.42){attacker};\draw[msgbad] (4.0,.0)--node[small,above]{personal data}(.7,.0);
+\pic at (4.7,0){db};\node[who,anchor=north] at (4.7,-.42){company\\(data controller)};
+\draw[msg] (5.3,.15)--(10.2,.75);\draw[msg] (5.3,-.15)--(10.2,-.75);\node[small,anchor=west] at (6.6,0){must tell both, as soon as possible};
+\pic at (10.8,.8){person};\node[small,anchor=west] at (11.25,.8){the persons in the data};\pic at (10.8,-.75){bank};\node[small,anchor=west] at (11.35,-.75){Personal Data Protection Board};
+\node[tag=c-bad,anchor=north] at (0,-.95){TCK 135--140};\node[tag=c-now,anchor=north] at (4.7,-1.35){Law 6698, Art. 12(5)};\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,19 @@
+\begin{steps}{2}
+\step{$f(x)+g(x)$ and $f(x)-g(x)$ are the same}{\small $x^{7}+x^{5}+x^{4}$\capt{$x^3+x^3=0$, $x+x=0$, $1+1=0$.}}
+\step{$f(x):g(x)$}{{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}r@{\ }rrrrrrrr@{\hspace{3mm}}l@{}}
+ & \textcolor{c-now}{$\mathbf{x^{7}}$} &  & $+x^{5}$ & $+x^{4}$ & $+x^{3}$ &  & $+x$ & $+1$ & \\
+$\oplus$ & \textcolor{c-now}{$\mathbf{x^{7}}$} &  & $+x^{5}$ & $+x^{4}$ &  &  &  &  & \rd{$\mathbf{x^{4}}\cdot g(x)$}\\
+\cmidrule(lr){2-9}
+ &  &  &  &  & \textcolor{c-now}{$\mathbf{x^{3}}$} &  & $+x$ & $+1$ & \\
+$\oplus$ &  &  &  &  & \textcolor{c-now}{$\mathbf{x^{3}}$} &  & $+x$ & $+1$ & \rd{$\mathbf{1}\cdot g(x)$}\\
+\cmidrule(lr){2-9}
+ &  &  &  &  &  &  &  & \good{0} & \good{rest 0}\\
+\end{tabular}}\capt{Quotient $\mathbf{x^{4}+1}$, rest 0. So $g(x)$ divides $f(x)$.}}
+\step[raster multicolumn=2]{$f(x)\cdot g(x)$}{{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}rrrrrrrrrrr@{\hspace{3mm}}l@{}}
+$x^{10}$ &  & $+x^{8}$ & $+x^{7}$ & $+x^{6}$ &  & $+x^{4}$ & $+x^{3}$ &  &  &  & \rd{$\mathbf{x^{3}}\cdot f(x)$}\\
+ &  & $x^{8}$ &  & $+x^{6}$ & $+x^{5}$ & $+x^{4}$ &  & $+x^{2}$ & $+x$ &  & \rd{$\mathbf{x}\cdot f(x)$}\\
+ &  &  & $x^{7}$ &  & $+x^{5}$ & $+x^{4}$ & $+x^{3}$ &  & $+x$ & $+1$ & \rd{$\mathbf{1}\cdot f(x)$}\\
+\cmidrule(lr){1-11}
+\textcolor{c-good}{$\mathbf{x^{10}}$} &  &  &  &  &  & \textcolor{c-good}{$\mathbf{+x^{4}}$} &  & \textcolor{c-good}{$\mathbf{+x^{2}}$} &  & \textcolor{c-good}{$\mathbf{+1}$} & \good{sum}\\
+\end{tabular}}\capt{A column with two equal terms gives 0.}}
+\end{steps}%

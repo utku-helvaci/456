@@ -1,0 +1,6 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\pic at (0,0){person};\node[who,anchor=north] at (0,-.42){user};\draw[msg] (.55,0)--node[small,above]{starts}(1.75,0);
+\draw[draw=c-good,fill=c-goodbg!50,line width=.8pt,rounded corners=1mm] (1.9,.05) rectangle (7.9,1.05);\node[small] at (4.9,.55){\textbf{in front:} a beautiful file viewer};
+\draw[draw=c-bad,fill=c-badbg!60,line width=.8pt,rounded corners=1mm] (1.9,-1.05) rectangle (7.9,-.05);\node[small] at (4.9,-.55){\textbf{hidden:} runs with \textbf{all rights of the user}};
+\foreach \y/\t in {.55/reads the secret documents and sends them away,-.2/writes signed e-mails in the name of the user,-.95/uses the stored password of the online bank}{\node[tag=c-bad,anchor=west](n) at (9.3,\y){\t};\draw[msgbad] (7.95,-.55)--(n.west);}\end{tikzpicture}\end{adjustbox}%

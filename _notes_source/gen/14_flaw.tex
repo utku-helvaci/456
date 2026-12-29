@@ -1,0 +1,77 @@
+\begin{steps}{2}
+\step{0. Earlier: C recorded an old login of A}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\pic at (3.00,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.00,-0.42) {C};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-0.95){\strut copy of the old message};
+\pic at (6.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (6.00,-0.42) {B};
+\draw[msgold] (0.62,0.62)--(5.38,0.62);
+\node[small,anchor=south] at (3.00,0.64) {A$\{0,\,I_A,\,B,\dots\}$};
+\end{tikzpicture}\end{adjustbox}\capt{$I_A$ = nonce of A. The timestamps are 0, so B cannot see that a message is old.}}
+\step{1. C sends the old message to B}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\pic at (3.00,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.00,-0.42) {C};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-0.95){\strut old copy};
+\pic at (6.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (6.00,-0.42) {B};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (6.00,-0.95){\strut ``A wants to talk''};
+\draw[msgbad] (3.62,0.62)--(5.38,0.62);
+\node[small,anchor=south] at (4.50,0.64) {A$\{0,I_A,B,\dots\}$};
+\end{tikzpicture}\end{adjustbox}}
+\step{2. B answers with a new nonce $I_B'$}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\pic at (3.00,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.00,-0.42) {C};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-0.95){\strut needs A$\{I_B'\}$ now};
+\pic at (6.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (6.00,-0.42) {B};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (6.00,-0.95){\strut waits for A$\{I_B'\}$};
+\draw[msg] (5.38,0.62)--(3.62,0.62);
+\node[small,anchor=south] at (4.50,0.64) {B$\{0,I_A,B,\mathbf{I_B'}\dots\}$};
+\end{tikzpicture}\end{adjustbox}\capt{C cannot sign as A. So C needs the help of the real A.}}
+\step{3. A starts to talk to C (a normal login)}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut wants to talk to C};
+\pic at (3.00,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.00,-0.42) {C};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-0.95){\strut has $I_B'$ from B};
+\pic at (6.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (6.00,-0.42) {B};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (6.00,-0.95){\strut waits for A$\{I_B'\}$};
+\draw[msg] (0.62,0.62)--(2.38,0.62);
+\node[small,anchor=south] at (1.50,0.64) {A$\{0,I_A',C,\dots\}$};
+\end{tikzpicture}\end{adjustbox}}
+\step{4. C answers A with the nonce \textbf{of B}}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut must sign $I_B'$};
+\pic at (3.00,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.00,-0.42) {C};
+\pic at (6.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (6.00,-0.42) {B};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (6.00,-0.95){\strut waits for A$\{I_B'\}$};
+\draw[msgbad] (2.38,0.62)--(0.62,0.62);
+\node[small,anchor=south] at (1.50,0.64) {C$\{0,I_A',C,\mathbf{I_B'}\dots\}$};
+\end{tikzpicture}\end{adjustbox}\capt{For A this is a normal nonce of C.}}
+\step{5. A signs, and C passes it on to B}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut talks to C};
+\pic at (3.00,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.00,-0.42) {C};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-0.95){\strut \textbf{is ``A'' for B}};
+\pic at (6.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (6.00,-0.42) {B};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (6.00,-0.95){\strut ``this is really A''};
+\draw[msg] (0.62,0.12)--(2.38,0.12);
+\node[small,anchor=south] at (1.50,0.14) {A$\{I_B'\}$};
+\draw[msgbad] (3.62,0.12)--(5.38,0.12);
+\node[small,anchor=south] at (4.50,0.14) {A$\{I_B'\}$};
+\end{tikzpicture}\end{adjustbox}}
+\end{steps}%

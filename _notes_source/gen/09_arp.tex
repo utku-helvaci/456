@@ -1,0 +1,34 @@
+\begin{steps}{2}
+\step{1. A wants to send to 192.168.1.105}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[line width=1.6pt,draw=c-mute!60] (-.4,0)--(6.9,0);
+\draw[wire] (0,0)--(0,.38);\pic at (0,.78){pc=c-head};\node[tiny,text=c-head] at (0,1.38){192.168.1.132};
+\draw[wire] (3.2,0)--(3.2,.38);\pic at (3.2,.78){pc=c-dim};\node[tiny,text=c-dim] at (3.2,1.38){192.168.1.110};
+\draw[wire] (6.4,0)--(6.4,.38);\pic at (6.4,.78){pc=c-head};\node[tiny,text=c-head] at (6.4,1.38){192.168.1.105};
+\node[tag=c-now] at (3.2,-.55){IP address: known.\enspace MAC address: \bad{?}};
+\path (-1.1,-.95) rectangle (7.5,1.55);
+\end{tikzpicture}\end{adjustbox}\capt{The frame needs a MAC address.}}
+\step{2. ARP \textbf{request}: broadcast, to all}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[line width=1.6pt,draw=c-mute!60] (-.4,0)--(6.9,0);
+\draw[wire] (0,0)--(0,.38);\pic at (0,.78){pc=c-head};\node[tiny,text=c-head] at (0,1.38){192.168.1.132};
+\draw[wire] (3.2,0)--(3.2,.38);\pic at (3.2,.78){pc=c-head};\node[tiny,text=c-head] at (3.2,1.38){192.168.1.110};
+\draw[wire] (6.4,0)--(6.4,.38);\pic at (6.4,.78){pc=c-head};\node[tiny,text=c-head] at (6.4,1.38){192.168.1.105};
+\draw[msg] (.15,-.2)--(3.1,-.2);\draw[msg] (3.3,-.2)--(6.3,-.2);\node[tag=c-now] at (3.2,-.68){``Who has 192.168.1.105? Tell 192.168.1.132''};
+\path (-1.1,-.95) rectangle (7.5,1.55);
+\end{tikzpicture}\end{adjustbox}\capt{Every machine of the LAN gets it.}}
+\step{3. ARP \textbf{reply}: unicast, only to A}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[line width=1.6pt,draw=c-mute!60] (-.4,0)--(6.9,0);
+\draw[wire] (0,0)--(0,.38);\pic at (0,.78){pc=c-head};\node[tiny,text=c-head] at (0,1.38){192.168.1.132};
+\draw[wire] (3.2,0)--(3.2,.38);\pic at (3.2,.78){pc=c-dim};\node[tiny,text=c-dim] at (3.2,1.38){192.168.1.110};
+\draw[wire] (6.4,0)--(6.4,.38);\pic at (6.4,.78){pc=c-head};\node[tiny,text=c-head] at (6.4,1.38){192.168.1.105};
+\draw[msgok] (6.3,-.2)--(.15,-.2);\node[tag=c-good] at (3.2,-.68){``192.168.1.105 is at 00:16:B7:29:E4:7D''};
+\path (-1.1,-.95) rectangle (7.5,1.55);
+\end{tikzpicture}\end{adjustbox}\capt{The others say nothing.}}
+\step{4. A writes it into its \textbf{ARP cache}}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[line width=1.6pt,draw=c-mute!60] (-.4,0)--(6.9,0);
+\draw[wire] (0,0)--(0,.38);\pic at (0,.78){pc=c-head};\node[tiny,text=c-head] at (0,1.38){192.168.1.132};
+\draw[wire] (3.2,0)--(3.2,.38);\pic at (3.2,.78){pc=c-dim};\node[tiny,text=c-dim] at (3.2,1.38){192.168.1.110};
+\draw[wire] (6.4,0)--(6.4,.38);\pic at (6.4,.78){pc=c-head};\node[tiny,text=c-head] at (6.4,1.38){192.168.1.105};
+\draw[msgread] (.15,-.2)--(6.3,-.2);\node[tag=c-read] at (3.2,-.68){192.168.1.105 $\to$ 00:16:B7:29:E4:7D};
+\path (-1.1,-.95) rectangle (7.5,1.55);
+\end{tikzpicture}\end{adjustbox}\capt{Now the frame can go. Next time no question is needed.}}
+\end{steps}%

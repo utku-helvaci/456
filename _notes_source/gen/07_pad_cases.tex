@@ -1,0 +1,74 @@
+\begin{steps}{2}
+\step{$L=24$ bits}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-read,fill=c-readbg] (0,0) rectangle (0.169,.42);
+\draw[draw=c-now,fill=c-nowbg] (0.169,0) rectangle (6.300,.42);
+\draw[draw=c-good,fill=c-goodbg] (6.300,0) rectangle (7.200,.42);
+\draw[draw=c-ink,line width=1pt] (0.000,-.08)--(0.000,.50);
+\draw[draw=c-ink,line width=1pt] (7.200,-.08)--(7.200,.50);
+\node[small,anchor=south] at (0.250,.46){$24$};
+\node[small] at (3.234,.21){\textbf{872}};
+\node[small] at (6.750,.21){128};
+\path (0,-.12) rectangle (7.2,.86);
+\end{tikzpicture}\end{adjustbox}\capt{$p=896-24=\mathbf{872}$\\ total $1024$ bits = \textbf{1 block}}}
+\step{$L=895$ bits}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-read,fill=c-readbg] (0,0) rectangle (6.293,.42);
+\draw[draw=c-now,fill=c-nowbg] (6.293,0) rectangle (6.300,.42);
+\draw[draw=c-good,fill=c-goodbg] (6.300,0) rectangle (7.200,.42);
+\draw[draw=c-ink,line width=1pt] (0.000,-.08)--(0.000,.50);
+\draw[draw=c-ink,line width=1pt] (7.200,-.08)--(7.200,.50);
+\node[small] at (3.146,.21){$895$};
+\node[small,anchor=south] at (6.296,.46){\textbf{1}};
+\node[small] at (6.750,.21){128};
+\path (0,-.12) rectangle (7.2,.86);
+\end{tikzpicture}\end{adjustbox}\capt{$p=896-895=\mathbf{1}$\\ total $1024$ bits = \textbf{1 block}}}
+\step{$L=896$ bits}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-read,fill=c-readbg] (0,0) rectangle (3.150,.42);
+\draw[draw=c-now,fill=c-nowbg] (3.150,0) rectangle (6.750,.42);
+\draw[draw=c-good,fill=c-goodbg] (6.750,0) rectangle (7.200,.42);
+\draw[draw=c-ink,line width=1pt] (0.000,-.08)--(0.000,.50);
+\draw[draw=c-ink,line width=1pt] (3.600,-.08)--(3.600,.50);
+\draw[draw=c-ink,line width=1pt] (7.200,-.08)--(7.200,.50);
+\node[small] at (1.575,.21){$896$};
+\node[small] at (4.950,.21){\textbf{1024}};
+\node[small,anchor=south] at (6.975,.46){128};
+\path (0,-.12) rectangle (7.2,.86);
+\end{tikzpicture}\end{adjustbox}\capt{$896-896=0$: not possible, $+1024$: $p=\mathbf{1024}$\\ total $2048$ bits = \textbf{2 blocks}}}
+\step{$L=1000$ bits}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-read,fill=c-readbg] (0,0) rectangle (3.516,.42);
+\draw[draw=c-now,fill=c-nowbg] (3.516,0) rectangle (6.750,.42);
+\draw[draw=c-good,fill=c-goodbg] (6.750,0) rectangle (7.200,.42);
+\draw[draw=c-ink,line width=1pt] (0.000,-.08)--(0.000,.50);
+\draw[draw=c-ink,line width=1pt] (3.600,-.08)--(3.600,.50);
+\draw[draw=c-ink,line width=1pt] (7.200,-.08)--(7.200,.50);
+\node[small] at (1.758,.21){$1000$};
+\node[small] at (5.133,.21){\textbf{920}};
+\node[small,anchor=south] at (6.975,.46){128};
+\path (0,-.12) rectangle (7.2,.86);
+\end{tikzpicture}\end{adjustbox}\capt{$896-1000=-104$: not possible, $+1024$: $p=\mathbf{920}$\\ total $2048$ bits = \textbf{2 blocks}}}
+\step{$L=1024$ bits}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-read,fill=c-readbg] (0,0) rectangle (3.600,.42);
+\draw[draw=c-now,fill=c-nowbg] (3.600,0) rectangle (6.750,.42);
+\draw[draw=c-good,fill=c-goodbg] (6.750,0) rectangle (7.200,.42);
+\draw[draw=c-ink,line width=1pt] (0.000,-.08)--(0.000,.50);
+\draw[draw=c-ink,line width=1pt] (3.600,-.08)--(3.600,.50);
+\draw[draw=c-ink,line width=1pt] (7.200,-.08)--(7.200,.50);
+\node[small] at (1.800,.21){$1024$};
+\node[small] at (5.175,.21){\textbf{896}};
+\node[small,anchor=south] at (6.975,.46){128};
+\path (0,-.12) rectangle (7.2,.86);
+\end{tikzpicture}\end{adjustbox}\capt{$1024\bmod1024=0$,\enspace $p=896-0=\mathbf{896}$\\ total $2048$ bits = \textbf{2 blocks}}}
+\step{$L=3000$ bits}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-read,fill=c-readbg] (0,0) rectangle (5.273,.42);
+\draw[draw=c-now,fill=c-nowbg] (5.273,0) rectangle (6.975,.42);
+\draw[draw=c-good,fill=c-goodbg] (6.975,0) rectangle (7.200,.42);
+\draw[draw=c-ink,line width=1pt] (0.000,-.08)--(0.000,.50);
+\draw[draw=c-ink,line width=1pt] (1.800,-.08)--(1.800,.50);
+\draw[draw=c-ink,line width=1pt] (3.600,-.08)--(3.600,.50);
+\draw[draw=c-ink,line width=1pt] (5.400,-.08)--(5.400,.50);
+\draw[draw=c-ink,line width=1pt] (7.200,-.08)--(7.200,.50);
+\node[small] at (2.637,.21){$3000$};
+\node[small] at (6.124,.21){\textbf{968}};
+\node[small,anchor=south] at (7.088,.46){128};
+\path (0,-.12) rectangle (7.2,.86);
+\end{tikzpicture}\end{adjustbox}\capt{$3000\bmod1024=952$,\enspace $896-952=-56$: not possible, $+1024$: $p=\mathbf{968}$\\ total $4096$ bits = \textbf{4 blocks}}}
+\end{steps}%

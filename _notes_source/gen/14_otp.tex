@@ -1,0 +1,17 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[line width=.6pt,draw=c-line] (0.00,-.42)--(0.00,-5.52);
+\pic at (0.00,0.42) {person=c-head};
+\node[who,text=c-head,anchor=north,fill=white] at (0.00,0.02) {client C};
+\draw[line width=.6pt,draw=c-line] (8.00,-.42)--(8.00,-5.52);
+\pic at (8.00,0.42) {server=c-head};
+\node[who,text=c-head,anchor=north,fill=white] at (8.00,0.02) {server S};
+\node[tag=c-bad,fill=c-bad!9] at (0.00,-0.67) {password $p_0$ in the head of C};
+\draw[msg] (0.06,-1.61)--(7.94,-1.61);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (4.00,-1.59) {1.\enspace my name: $C\_ID$};
+\draw[msg] (7.94,-2.47)--(0.06,-2.47);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (4.00,-2.45) {2.\enspace Counter\qquad (for example 6)};
+\draw[msg] (0.06,-3.33)--(7.94,-3.33);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (4.00,-3.31) {3.\enspace $C\_ID$,\enspace $pwd=h^{\,Counter-1}(p_0)$};
+\node[tag=c-read,fill=c-read!9] at (8.00,-4.11) {4.\enspace $h(pwd)$ = stored password? \good{Yes: C is authenticated.}};
+\node[tag=c-now,fill=c-now!9] at (8.00,-4.97) {new record: (Counter $-1$,\enspace $pwd$,\enspace $C\_ID$)};
+\end{tikzpicture}\end{adjustbox}%

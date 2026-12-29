@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{03}{Classical Encryption}{Old ciphers with paper and pencil: replace letters, multiply letters, move letters, hide letters.}
+  {Ch08\_0 (Stallings, chapter 3, with handwritten examples), midterm problem session 27.10.2025 (Q3), midterms 2018 and 2019, finals 2018 and 2019}
+
+\section{The words and the picture}
+\cfig{03_model}
+\begin{keybox}
+\textbf{Two requirements:} (1) a strong algorithm, (2) sender and receiver get the key in a \emph{secure} way and keep it secret. The algorithm itself is \textbf{not} secret: we always assume that the attacker knows E and D.
+\end{keybox}
+\Needspace{5cm}
+\textbf{Three questions describe every cipher:}
+
+\fig{03_three}
+
+\Needspace{9cm}
+\subsection{How ciphers are attacked}
+\textbf{Brute force}: try every key until the text makes sense. On average \textbf{half} of the keys are enough: $X$ keys, $X/2$ tries.\\
+\textbf{Cryptanalysis}: think. Use weak points of the algorithm and what you know about the text. What does the attacker have? The algorithm is always known. ``Own'' = chosen by the attacker, encrypted or decrypted with the secret key.\par\vspace{1.5mm}
+{\centering\fig{03_attacks}\par}
+
+\Needspace{5.5cm}
+\subsection{When is a cipher secure?}
+\fig{03_secure}
+\Needspace{6.5cm}
+\textbf{How long does brute force take?} (half of the keys)\par\vspace{1.5mm}
+{\centering\fig{03_time}\par}
+\vspace{1mm}
+So 56 bits (DES) are too short today. But 26 letters in any order have \emph{more} keys than DES, and still this cipher is easy to break: see section 3.
+
+\Needspace{9cm}
+\section{Caesar cipher}
+Every letter moves $k$ places. Caesar used $k=3$. After z comes a again.
+\cfig{03_wheel}
+\begin{formulabox}[Caesar with numbers: a = 0, b = 1, \dots, z = 25]
+\centering$C=(p+k)\bmod26\qquad\qquad p=(C-k)\bmod26$
+\end{formulabox}
+
+\problem[9cm]{Encrypt PLAIN with the Caesar cipher. Then decrypt it}{Ch08\_0, p.~6; final 2018, Q2}
+\begin{center}\begin{tabular}{@{}c@{\hspace{1.2cm}}c@{}}
+\fig{03_plain} & \fig{03_plainback}\\[1mm]
+\small encrypt: $+3$ & \small decrypt: $-3$
+\end{tabular}\end{center}
+{\centering\answer{\texttt{PLAIN} $\to$ \texttt{SODLQ} $\to$ \texttt{PLAIN}}\par}
+
+\Needspace{5cm}
+\textbf{How secure is it?} There are only \textbf{25 keys}. Try them all with \texttt{SODLQ}. Only one line is a word:
+\cfig{03_brute}
+
+\Needspace{9cm}
+\section{Substitution with any order of letters}
+Let the lower line be \emph{any} order of the 26 letters. Now there are $26!=26\cdot25\cdots2\cdot1>4\cdot10^{26}$ keys. Brute force is not possible. But every e still becomes the \emph{same} letter. So we can \textbf{count}.
+
+\problem[8cm]{The text UZQSOVUOHXMOPV\dots{} is encrypted with a substitution. Which letters are e and t?}{Ch08\_0, p.~8}
+\fig{03_freq}
+S, U, O, M, H are also frequent: probably letters from \{a, h, i, n, o, r, s\}. A, B, G, Y, I, J are rare: probably from \{b, j, k, q, v, x, z\}. We can also count pairs (th, he, in, \dots) and triples (the, and, \dots).
+
+\steprow{And now the rest \extralabel{this part is not in the handout}}
+\fig{03_guess}
+{\centering\fig{03_part}\par}
+\vspace{1mm}
+{\small The whole text: ``it was disclosed yesterday that several informal but direct contacts have been made with political representatives of the viet cong in moscow''.\par}
+
+\Needspace{8cm}
+\subsection{A key that you can remember: the key phrase}
+Nobody can remember 26 mixed letters. So take a \textbf{word or a sentence}:
+\begin{methodbox}[Make the table]
+\textbf{1.}\enspace Write the letters of the key phrase, one after the other. Leave out every letter that you already have.\\
+\textbf{2.}\enspace Then write all missing letters in the order of the alphabet.\\
+\textbf{3.}\enspace Encrypt: find the letter in the \emph{upper} row, write the letter \emph{below}. Decrypt: the other way.
+\end{methodbox}
+Example with the key word ``zebras'':\quad \texttt{flee at once} $\to$ \texttt{SIAA ZQ LKBA}
+\cfig{03_zebras}
+
+\problem[10.5cm]{Encrypt ``Pierre''. Key phrase: ``Pierre discusses weeks with an artificial intelligence and ends his life''}{Ch08\_0, p.~20}
+\now{Orange}: new letter, take it. \muted{Gray}: we have it already.\par\vspace{1mm}
+{\centering\fig{03_pierre_ph}\par}
+\vspace{1mm}
+{\centering\fig{03_pierre_tab}\par}
+\vspace{1.5mm}
+{\centering\fig{03_pierre_enc}\par}
+\vspace{1mm}
+{\centering\answer{\texttt{pierre} $\to$ \texttt{lwdbbd}. Back: find l, w, d, b, b, d in the lower row and read the letter above.}\par}
+
+\problem[8cm]{Encrypt ``November''. Key phrase: ``What are the computer virus phases for execution''}{handwritten example, Ch08\_0, p.~19}
+{\centering\fig{03_nov_ph}\par}
+\vspace{1mm}
+{\centering\fig{03_nov_tab}\par}
+\vspace{1.5mm}
+{\centering\fig{03_nov_enc}\par}
+\vspace{1mm}
+{\centering\answer{\texttt{november} $\to$ \texttt{sfkrihrb}}\par}
+
+\problem[8cm]{Encrypt ``Software Security''. Key phrase: ``MPs to vote on May's Brexit deal on 11 December''}{midterm 2018, Q2}
+Take only the \emph{letters}. The number 11 and the sign ' are left out.\par\vspace{1mm}
+{\centering\fig{03_soft_ph}\par}
+\vspace{1mm}
+{\centering\fig{03_soft_tab}\par}
+\vspace{1.5mm}
+{\centering\fig{03_soft_enc}\par}
+\vspace{1mm}
+{\centering\answer{\texttt{software security} $\to$ \texttt{gdvhqmfo gosjfahw}}\par}
+
+\problem[13cm]{Decipher SIDKHKDM AF HCRKIABIE SHIMC KD LFEAILA}{midterm problem session 27.10.2025, Q3}
+The key phrase is the first sentence of the spy book ``The Other Side of Silence'': \emph{The snow lay thick on the steps and the snowflakes driven by the wind looked black in the highlights of the cars.}\par\vspace{1mm}
+{\centering\fig{03_snow_ph}\par}
+\vspace{1mm}
+\textbf{Attention, here the phrase is the \emph{plaintext} row:} the letter t is written as A, h as B, e as C, and so on.
+\cfig{03_snow_tab}
+{\centering\fig{03_snow_dec}\par}
+\vspace{1mm}
+{\centering\answer{``basilisk to leviathan, blake is contact''}\par}
+\vspace{1mm}
+\begin{keybox}
+\textbf{How do I know which row is the phrase?} Try the first word in both ways. The other way gives ``dkombmov'': not a word.
+\end{keybox}
+
+\Needspace{10cm}
+\section{Hill cipher\enspace\readlabel[reading assignment, but asked 4 times]}
+Encrypt \textbf{blocks} of letters: write a block as a column of numbers $P$ and multiply it with the key, a square table $K$:
+\begin{formulabox}[The formulas]
+\centering$C=K\cdot P\bmod n\qquad\qquad P=K^{-1}\cdot C\bmod n$\par\vspace{1mm}
+{\small $n$ = number of symbols: 26, or more if space, comma and other signs are allowed}
+\end{formulabox}
+\cfig{03_rowcol}
+The key is allowed only if it has an \textbf{inverse}: $\det K\neq0$ and $\gcd(\det K,n)=1$.
+
+\Needspace{4.5cm}
+\begin{formulabox}[Inverse of a $2\times2$ key]
+\centering$\det K=ad-bc\qquad\qquad\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=(\det K)^{-1}\cdot\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\bmod n$\par\vspace{1mm}
+{\small Swap $a$ and $d$, change the signs of $b$ and $c$, multiply with the inverse of the determinant (topic 4).}
+\end{formulabox}
+
+\problem[7cm]{Find the inverse of a $2\times2$ matrix mod 26}{Ch08\_0, p.~9--10}
+{\centering$A=\begin{pmatrix}5&8\\17&3\end{pmatrix}$\par}
+
+\fig{03_inv2}
+
+\problem[14cm]{Encrypt ``paymoremoney'' with a $3\times3$ key, then decrypt}{Ch08\_0, p.~12}
+$K=\begin{pmatrix}17&17&5\\21&18&21\\2&2&19\end{pmatrix}$. Three letters in every block. The first block:
+
+\fig{03_pay1}
+\steprow{All four blocks in the same way}
+\fig{03_pay4}
+{\centering\answer{\texttt{paymoremoney} $\to$ \texttt{LNSHDLEWMTRW}}\par}
+\steprow{Decrypt: first the inverse key}
+\fig{03_pay3inv}
+{\centering\fig{03_pay3dec}\par}
+
+\problem[11cm]{``friday'' becomes PQCFKU. Find the $2\times2$ key}{Ch08\_0, p.~13: known plaintext attack}
+The Hill cipher hides the frequency of the letters. But if the attacker knows some plaintext, the key is lost:
+
+\fig{03_friday}
+\textbf{Check with all three blocks:}
+
+\fig{03_fridaychk}
+{\centering\answer{$K=\begin{pmatrix}7&8\\19&3\end{pmatrix}$}\par}
+
+\problem[6cm]{Encrypt p = ``key'' with the $3\times3$ key of Problem 3.8}{final 2019, Q2}
+\fig{03_f2019}
+{\centering\answer{\texttt{key} $\to$ \texttt{ugq}}\par}
+
+\problem[12cm]{Alphabet with space (27 symbols): encrypt ``PLA'' and decrypt it}{final 2018, Q3}
+$K=\begin{pmatrix}1&2\\3&4\end{pmatrix}$. Space = 26, so $n=27$. The key takes blocks of 2 symbols, so write a space at the end: ``PL'', ``A\textvisiblespace''.
+
+\fig{03_f2018}
+\fig{03_f2018b}
+{\centering\answer{\texttt{PLA}\textvisiblespace{} $\to$ \texttt{KIZX}}\par}
+
+\problem[11cm]{Encrypt the first block of ``Hello, World!'' and decrypt it}{midterm 2018, Q3}
+Keep space, comma and exclamation mark: space = 26, comma = 27, ! = 28, so $n=29$. We choose the key $\begin{pmatrix}1&2\\3&4\end{pmatrix}$.
+
+\fig{03_m2018}
+{\centering\answer{\texttt{he} $\to$ \texttt{pi}}\par}
+
+\problem[11cm]{Encrypt the first block of ``Good morning, guys!'' and decrypt it}{midterm 2019, Q3}
+Space = 26, comma = 27, ! = 28, . = 29, so $n=30$. Why another key? With $\det=-2$ we get $\gcd(28,30)=2$: \bad{no inverse}. So take $\begin{pmatrix}1&2\\3&5\end{pmatrix}$ with $\det=-1$.
+
+\fig{03_m2019}
+{\centering\answer{\texttt{go} $\to$ \texttt{e!}}\par}
+
+\Needspace{10cm}
+\section{One-time pad: the unbreakable cipher}
+\begin{methodbox}[Three rules]
+The key is \textbf{random}.\quad The key is \textbf{as long as the message}.\quad Use every key \textbf{only once}.
+\end{methodbox}
+\fig{03_otp1}
+
+\problem[8cm]{One ciphertext, two keys}{Ch08\_0, p.~14}
+{\centering\fig{03_otp}\par}
+\vspace{1mm}
+Both plaintexts make sense: ``mr mustard with the candlestick in the hall'' and ``miss scarlet with the knife in the library''. For \emph{every} text of 43 letters there is a key. So the attacker can never know which one is right.\par\vspace{1mm}
+{\centering\answer{The ciphertext gives no information about the plaintext: unconditionally secure.}\par}
+\vspace{1mm}
+\begin{keybox}
+\textbf{Why do we not always use it?} (1) Millions of really random letters are hard to make. (2) Sender and receiver need a key as long as all their messages: how to send it securely? So it is used only for short, very secret messages.
+\end{keybox}
+
+\Needspace{9cm}
+\section{Transposition: the letters move}
+\problem[7cm]{Rail fence with depth 2: ``meet me after the toga party''}{Ch08\_0, p.~16}
+Write the letters down and up like a fence. Then read row by row.
+\cfig{03_rail}
+{\centering\answer{\fig{03_railout}}\par}
+
+\problem[9.5cm]{Columns with the key 4\,3\,1\,2\,5\,6\,7: ``attack postponed until two am''}{Ch08\_0, p.~16}
+The key says in which order the columns are read.
+
+\fig{03_col}
+{\centering\answer{\fig{03_colout}}\par}
+\vspace{1mm}
+\begin{keybox}
+\textbf{Decrypt:} 28 letters, 7 columns, so 4 letters in every column. Write the first 4 letters into column ``1'', the next 4 into column ``2'', \dots{} Then read the rows.\par\vspace{1mm}
+\textbf{How do we recognize a transposition?} The letters have the same frequencies as normal English. \textbf{Make it stronger:} do it two times.
+\end{keybox}
+
+\Needspace{9cm}
+\section{Steganography: hide that there is a message}
+Cryptography makes a message \emph{unreadable}. Steganography makes it \emph{invisible}.
+
+\fig{03_steg}
+\problem[6cm]{Find the hidden message}{handwritten example, Ch08\_0, p.~18}
+Hint: take the \textbf{second letter} of every word.\par\vspace{1.5mm}
+{\raggedright\fig{03_apparent}\par}
+\vspace{1.5mm}
+{\centering\answer{``Pershing sails from NY June I'' (I = 1)}\par}
+
+\problem[9cm]{Hide the letter A in a file, with the least significant bits}{handwritten example, Ch08\_0, p.~18}
+A = 65 = \texttt{01000001}. Write one bit of it into the \textbf{last bit} of every byte. \now{Orange}: this bit changed. \good{Green}: it was right already.\par\vspace{1.5mm}
+{\centering\fig{03_lsb}\par}
+\vspace{1.5mm}
+{\centering\answer{Only 4 of 64 bits changed. Read the last bits: 0\,1\,0\,0\,0\,0\,0\,1 = A.}\par}
+\Needspace{3cm}
+\textbf{Why does nobody notice?} A pixel has 24 bits: 8 for red, 8 for green, 8 for blue. The last bit changes the colour by 1 of 256:
+\cfig{03_pixel}
+\begin{keybox}
+\textbf{Bad:} many bytes are needed for a few hidden bits, and when somebody knows the trick, it is worthless. So \textbf{encrypt first, then hide}. \textbf{Good:} nobody sees that two people have a secret.
+\end{keybox}
+
+\examsection
+\qa{Why is the Caesar cipher not secure?}{final 2018, Q2}{There are only 25 keys. Try all of them; one gives a readable text. $C=(p+k)\bmod26$, $p=(C-k)\bmod26$.}
+\qa{What conditions must the key of a Hill cipher satisfy? What modulo is used?}{midterms 2018 and 2019, Q3}{%
+$n$ = number of symbols. $\det K\neq0\bmod n$ and $\gcd(\det K,n)=1$. Then $(\det K)^{-1}\bmod n$ exists, and so $K^{-1}$ exists. Show it: calculate $K\cdot K^{-1}\bmod n$ and get the unit matrix.}
+\qa{How do you get a substitution table from a key phrase?}{midterm 2018, Q2; problem session 6.11.2023, Q5}{Write the letters of the phrase without repetition, then the missing letters in alphabetical order. Number of possible tables: $26!>4\cdot10^{26}$.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item Forgetting the wrap: $y+3$ is \emph{b}, not a number over 25.
+\item Hill: multiply \emph{row of $K$ times column $P$}. For the inverse key swap $a$ and $d$ and change the \emph{signs} of $b$ and $c$, not the other way round.
+\item Using mod 26 although space and signs are symbols too. Count the symbols first.
+\item Columns: the key digit says \emph{when} the column is read, not where it goes.
+\item One-time pad with the same key two times is no one-time pad any more.
+\end{itemize}
+\end{trapbox}
+\begin{keybox}
+\textbf{Slips in the handout (all checked by program).}\enspace p.~14: the two one-time pad keys have wrong letters: key 1, letter 12 must be \textbf{u} (not t); key 2, letters 1, 3, 36 must be \textbf{p}, \textbf{t}, \textbf{g} (not m, u, q). With the printed keys the result is \fig{03_hwrong}. p.~16: the rail fence result is printed with one A too many (\texttt{\dots TEOAAAT}); right: \texttt{\dots TEOAAT}. Midterm session Q3: ``basalisk'' $\to$ ``basilisk''. p.~18, handwritten: ``of by-packet'' must be ``on by-products'' (we need the letter n).
+\end{keybox}
+
+\begin{sumbox}
+\small\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{Caesar} & $C=(p+k)\bmod26$, 25 keys, brute force\\
+\textbf{Any substitution} & $26!$ keys, but the letter frequencies stay: count\\
+\textbf{Key phrase} & letters of the phrase without repetition, then the rest of the alphabet\\
+\textbf{Hill} & $C=KP$, $P=K^{-1}C\bmod n$; $\gcd(\det K,n)=1$; broken by known plaintext\\
+\textbf{One-time pad} & random key, as long as the message, used once: unbreakable\\
+\textbf{Transposition} & rail fence; columns with a key; same letters, other places\\
+\textbf{Steganography} & hide the message: second letters, invisible ink, last bit of every byte\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

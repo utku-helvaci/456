@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{10}{Network Security 2: DNS and Wi-Fi}{DNS is the phone book of the Internet. What if somebody writes a false number into it?}
+  {Ch06\_1 Networks\_DNS, Ch06\_3 WirelessNetworks, Ch06\_2 Firewalls (for reading), final problem session 1.1.2026 (Q9)}
+
+\section{DNS: from a name to an IP address}
+\textbf{DNS} (domain name system) is an application-layer protocol. It finds the IP address for a name.
+
+\fig{10_idea}
+DNS is a big \emph{distributed} database: many servers, each knows a part. The entries are called \textbf{resource records}:
+
+{\centering\small\begin{tabular}{@{}lll@{}}\toprule
+\textbf{Record} & \textbf{Meaning} & \textbf{Question it answers}\\\midrule
+\now{A} (address) & IP address of a name & which number has www.example.com?\\
+\now{MX} (mail exchange) & mail server of a domain & where do I send e-mail for example.com?\\
+\now{NS} (name server) & authoritative server of a domain & who knows more about example.com?\\\bottomrule
+\end{tabular}\par}
+
+\Needspace{8cm}
+\subsection{The tree of names}
+Read a name from \textbf{right to left}:
+\cfig{10_read}
+\vspace{1mm}
+\cfig{10_tree}
+\begin{itemize}
+\item \textbf{Generic TLDs:} .com, .net, .edu, .org.\enspace \textbf{Country-code TLDs:} .de, .it, .au, .pt.
+\item \textbf{ICANN} manages the root and the general TLDs. Since 1999 more than 500 \emph{registrars} sell names.
+\item \textbf{Zone} = the part of the tree that one authoritative server is responsible for.
+\end{itemize}
+
+\Needspace{9cm}
+\subsection{Name resolution: how the answer is found}
+\fig{10_resolve}
+\begin{keybox}
+\textbf{Authoritative name server} = the server that is responsible for a domain. The \textbf{master} has the original table, \textbf{slaves} have copies. So DNS still works when one server fails.\\
+\textbf{Dynamic resolution:} a big provider has many servers. The first 3 bytes of your IP address tell where you are, and you get the \emph{nearest} server.
+\end{keybox}
+
+\Needspace{6cm}
+\textbf{Two ways to ask:}
+
+\fig{10_recit}
+
+\Needspace{6cm}
+\subsection{DNS caching}
+Without a cache, the root would get every question of the world. So everybody keeps the answers for some time.
+
+\fig{10_cache}
+Windows shows the cache with \texttt{ipconfig /displaydns}. DNS questions usually use \textbf{UDP}, port 53.
+
+\section{Attacks on DNS}
+\subsection{Pharming and phishing}
+\fig{10_pharming}
+\begin{plainbox}
+\textbf{Pharming} = you type the right name, but DNS sends you to the attacker's server.\\
+\textbf{Phishing} = a false page that looks like the real one, to steal passwords and card numbers.\\
+Here both work together: pharming brings you to the phishing page.
+\end{plainbox}
+
+\Needspace{8cm}
+\subsection{DNS cache poisoning (DNS spoofing)}
+The attacker does not attack \emph{you}. Eve attacks the \textbf{DNS server of the ISP}. Then all its users are caught.
+
+\fig{10_poison}
+\Needspace{4cm}
+\textbf{What must be in the false answer?}
+\cfig{10_forged}
+{\footnotesize\extralabel{extra}\enspace\color{c-mute}The ID has 16 bits. So one guess is right with chance $1/2^{16}=1/65536$. Eve sends thousands of answers. They must arrive before the answer of the real server.\par}
+
+\begin{exambox}[Why is it possible? (write this)]
+\begin{itemize}
+\item DNS uses \textbf{UDP}: no connection, so the source address is easy to fake.
+\item DNS answers are \textbf{not verified}: nobody signs them.
+\item The false answer stays in the cache until the \textbf{TTL} is over.
+\end{itemize}
+\end{exambox}
+
+\Needspace{5cm}
+{\centering\footnotesize\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}clL@{}}\toprule
+ & \textbf{Prevention} & \textbf{How it helps}\\\midrule
+1 & random query IDs & Eve must guess the number\\
+2 & always check the ID & an answer with a wrong ID is thrown away\\
+3 & random port for each question & Eve must also guess the port\\
+4 & \textbf{DNSSEC} & answers are signed, a false one is recognized\\\bottomrule
+\end{tabularx}\par}
+
+\Needspace{7cm}
+\subsection{DNSSEC: signed answers}
+Every answer has a \textbf{digital signature}. Then three things are sure: the answer is really from this server (\textbf{authenticity}), nobody changed it (\textbf{integrity}), and also ``this name does not exist'' is true (\textbf{denial of existence}).
+
+\cfig{10_dnssec}
+Read from right to left: the client knows the key of .com (the \textbf{trust anchor}). .com says that the key of example.com is right. example.com says that the key of book.example.com is right. So the answer 1.1.1.1 is right. This is a \textbf{chain of trust}, like with certificates.\par
+{\footnotesize Names of the records: \textbf{RRSIG} = signature, \textbf{DNSKEY} = public key, \textbf{DS} = ``the key of my child is right''. Weak point: client \emph{and} server must support DNSSEC, and it is not used everywhere yet.\par}
+
+\section{Wireless networks}
+No cable: the data goes through the air as \textbf{radio waves}. Sizes: \textbf{PAN} (personal), \textbf{LAN} (local), \textbf{MAN} (city).
+
+\fig{10_wtypes}
+The rules are in the standards \textbf{IEEE 802.11}. The access point repacks every packet:
+\cfig{10_reframe}
+
+\Needspace{8cm}
+\subsection{How a client joins}
+These \textbf{management frames} go between client and access point:
+\cfig{10_wframes}
+If a client loses the access point (for example, it moves), it sends a \textbf{reassociation request} and gets a \textbf{reassociation response}.
+
+\Needspace{6cm}
+\subsection{Why is Wi-Fi more dangerous than a cable?}
+\fig{10_wdanger}
+\textbf{MAC filtering does not help much:} the attacker reads an allowed MAC address from the air and uses it (\textbf{MAC spoofing}). If the user did not log out, the attacker can take over the open session.
+
+\Needspace{8cm}
+\subsection{From WEP to WPA3}
+\textbf{WEP} = wired equivalent privacy.\enspace \textbf{WPA} = Wi-Fi protected access.\par\vspace{1mm}
+{\centering\fig{10_wtable}\par}
+\vspace{1mm}
+{\footnotesize\textbf{Forward secrecy}: who learns the password later still cannot read old recorded traffic. \textbf{SAE} = simultaneous authentication of equals.\par}
+
+\Needspace{5cm}
+\textbf{All of them protect only the way through the air:}
+\cfig{10_onlyap}
+Companies also watch their Wi-Fi with \textbf{WIDS} (wireless intrusion \emph{detection} system) or \textbf{WIPS} (\emph{prevention}: it also acts).
+
+\section{Firewalls, tunnels, intrusion detection \readlabel}
+The slides Ch06\_2 have the title ``for reading''. Here they are in short.
+
+\subsection{Firewalls}
+A \textbf{firewall} stands between the trusted network and the Internet and checks every packet with rules (\textbf{policies}): protocol, IP addresses, ports.
+
+\fig{10_fw}
+{\centering\footnotesize\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+ & \textbf{Blacklist (default allow)} & \textbf{Whitelist (default deny)}\\\midrule
+Rule & everything may pass, except what is on the list & nothing may pass, except what is on the list\\
+Good & comfortable, nothing breaks & \good{safer}\\
+Bad & you must know all bad traffic & you must allow every new service by hand\\\bottomrule
+\end{tabularx}\par}
+
+\Needspace{8cm}
+\textbf{Stateless or stateful?}
+
+\fig{10_state}
+A third kind works on the \textbf{application layer} (like a proxy): it understands the content and can block web pages or viruses.
+
+\Needspace{6cm}
+\subsection{Tunnels}
+A \textbf{tunnel} encrypts everything between two points, without changing the programs.
+\cfig{10_tunnel}
+
+\Needspace{6cm}
+\textbf{SSH} (secure shell): a safe line to work on a far computer. It replaces telnet and FTP, which send everything in clear text.
+\cfig{10_ssh}
+
+\Needspace{6cm}
+\textbf{IPsec} protects IP packets themselves. It has two modes:
+\cfig{10_ipsec}
+\textbf{AH} (authentication header): authenticates, does not encrypt. \textbf{ESP} (encapsulating security payload): encrypts, and can also authenticate.
+
+\Needspace{4cm}
+\textbf{VPN} (virtual private network): a private network over a public one.
+
+\fig{10_vpn}
+
+\Needspace{6cm}
+\subsection{Intrusion detection systems (IDS)}
+\cfig{10_ids}
+\textbf{Who is an intruder?} \textbf{Masquerader}: uses the account of another person. \textbf{Misfeasor}: a real user who does things that are not allowed. \textbf{Clandestine user}: hides everything, for example deletes log files. An IDS also finds port scans, DoS, malware, ARP spoofing and DNS cache poisoning.
+
+\Needspace{4cm}
+\textbf{Two ways to find them.} \textbf{Rule-based}: compares with the signature of known attacks. \textbf{Statistical}: learns the normal profile of a user, and alarms when something is very different.
+
+\Needspace{5cm}
+\textbf{Four possible results:}
+\cfig{10_outcomes}
+
+\problem[6cm]{Base-rate fallacy: an IDS that is 99\% right}{own numbers for slide 30}
+There are 1\,000\,000 events, and only 100 of them are attacks. The IDS decides right in 99\% of the cases.
+\cfig{10_base}
+{\centering\answer{\fig{10_base_ans}.}\par}
+``99\% right'' sounds good. But real attacks are rare, so the false alarms win.\par
+{\footnotesize\textbf{Fields of one IDS record (Denning, 1987):} subject (who), object (on what), action, exception condition, resource usage, time stamp.\par}
+
+\examsection
+\qa{Wireless security, DNS, DNS caching, DNS cache spoofing}{final session 2026, Q9}{%
+\textbf{Wireless security:} everybody near can receive the radio waves. Dangers: sniffing, session hijacking with a false access point, strangers in the network, MAC spoofing. Protection: WEP (1997, broken), WPA (2003), WPA2 (2004, AES), WPA3 (2018). They protect only up to the access point, so use SSL/TLS, SSH or VPN too.\par
+\textbf{DNS} finds the IP address for a domain name. The server of the ISP asks the root, then the TLD server (com), then the authoritative server (example.com).\par
+\textbf{DNS caching:} servers and computers store the answers until the TTL is over. This makes DNS fast and keeps the root server free.\par
+\textbf{DNS cache spoofing (poisoning):} the attacker asks the ISP server for a name and sends a forged answer at once: with the spoofed source address of the name server and a guessed query ID. If the ID is right, the false address is cached, and all users go to the attacker's server (pharming). \textbf{Prevention:} random IDs, check the ID, random ports, DNSSEC.}
+\qa{What is the difference between ARP spoofing and DNS cache poisoning?}{both words are in the final session, Q8 and Q9}{%
+\textbf{ARP spoofing:} false pair (IP address, \textbf{MAC address}) in the ARP cache of a machine in the \textbf{same LAN}. \textbf{DNS cache poisoning:} false pair (name, \textbf{IP address}) in the cache of a \textbf{DNS server}; the victims can be anywhere. Both work because the answers are not authenticated.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item DNS: name $\to$ IP address. ARP: IP address $\to$ MAC address.
+\item The root does not know the answer. It only says whom to ask next.
+\item Pharming $\ne$ phishing. Pharming = wrong way. Phishing = false page.
+\item WPA2 does not encrypt the way from the access point to the server.
+\item False \emph{positive} = alarm without an attack. False \emph{negative} = attack without an alarm.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{DNS} & name $\to$ IP; records A, MX, NS; UDP port 53\\
+\textbf{Resolution} & client $\to$ ISP server $\to$ root $\to$ com $\to$ example.com\\
+\textbf{Cache} & answer is kept for the TTL\\
+\textbf{Poisoning} & own question + forged answer (spoofed source, guessed ID) $\to$ false entry\\
+\textbf{DNSSEC} & signed answers, chain of trust: RRSIG, DNSKEY, DS\\
+\textbf{Wi-Fi} & WEP (RC4, broken) $\to$ WPA $\to$ WPA2 (AES) $\to$ WPA3 (SAE); only up to the access point\\
+\textbf{Firewall} & accept, drop, reject; stateless, stateful, application layer\\
+\textbf{IPsec} & transport mode (data), tunnel mode (whole packet); AH, ESP\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

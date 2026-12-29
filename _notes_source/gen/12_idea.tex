@@ -1,0 +1,9 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0) {doc};\node[who,anchor=north] at (0,-.45){plaintext};\node[tiny,anchor=north] at (0,-.85){16 bytes = 128 bits};
+\node[draw=c-head,fill=c-head!8,line width=1pt,rounded corners=1mm,minimum width=2.6cm,minimum height=1.1cm,font=\bfseries] (A) at (4.1,0){AES};
+\pic at (8.2,0) {lock=c-good};\node[who,anchor=north] at (8.2,-.45){ciphertext};\node[tiny,anchor=north] at (8.2,-.85){16 bytes = 128 bits};
+\node[draw=c-head,fill=c-head!8,line width=1pt,rounded corners=1mm,minimum width=2.6cm,minimum height=1.1cm,font=\bfseries] (D) at (12.3,0){AES backwards};
+\pic at (16.2,0) {doc};\node[who,anchor=north] at (16.2,-.45){plaintext};
+\pic at (4.1,1.5) {key};\pic at (12.3,1.5) {key};\node[tiny,anchor=west] at (4.65,1.5){secret key};\node[tiny,anchor=west] at (12.85,1.5){\textbf{the same} key};
+\draw[msg] (.6,0)--(A);\draw[msg] (A)--(7.7,0);\draw[msg] (8.7,0)--(D);\draw[msg] (D)--(15.7,0);\draw[msg] (4.1,1.2)--(A);\draw[msg] (12.3,1.2)--(D);
+\end{tikzpicture}\end{adjustbox}%

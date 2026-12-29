@@ -1,0 +1,11 @@
+\begin{steps}{3}
+\step{1. A document with a macro}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){mail};\draw[msg] (.5,0)--(1.1,0);\pic at (1.5,0){doc};\node[tag=c-bad,anchor=west] at (1.85,0){macro};
+\end{tikzpicture}\end{adjustbox}\capt{Macro = a small program inside a document, written in \textbf{Visual Basic for Applications} (VBA).}}
+\step{2. The user opens it}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person};\draw[msg] (.45,0)--(1.1,0);\pic at (1.5,0){doc=c-bad};\node[tag=c-now,anchor=west] at (1.9,0){\texttt{Document\_Open}};
+\end{tikzpicture}\end{adjustbox}\capt{This \textbf{event} starts the macro.}}
+\step{3. The macro infects others}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){doc=c-bad};\draw[msgbad] (.4,.05)--(1.1,.05);\pic at (1.5,0){doc=c-bad};\pic at (1.8,-.1){doc=c-bad};\draw[msgbad] (2.2,0)--(2.9,0);\pic at (3.4,0){mail};
+\end{tikzpicture}\end{adjustbox}\capt{Other documents, the template, and then other users by e-mail.}}
+\end{steps}%

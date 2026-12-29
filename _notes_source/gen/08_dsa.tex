@@ -1,0 +1,8 @@
+\begin{steps}{3}
+\step{1. Public numbers}{\small $p=11$,\enspace $q=5$\\5 divides $11-1=10$ \good{ok}\\[1mm]$g=h^{(p-1)/q}\bmod p$\\$=3^{2}\bmod11=\mathbf{9}$}
+\step{2. The keys}{\small private: $x=3$\quad(1 to $q-1$)\\[1mm]public: $y=g^x\bmod p$\\$=9^3\bmod11=729\bmod11=\mathbf{3}$\capt{$66\cdot11=726$, rest 3}}
+\step{3. Sign: number $r$}{\small random secret $k=2$, hash $H(M)=4$\\[1mm]$r=(g^k\bmod p)\bmod q$\\$=(9^2\bmod11)\bmod5$\\$=(81\bmod11)\bmod5$\\$=4\bmod5=\mathbf{4}$}
+\step{4. Sign: number $s$}{\small $k^{-1}=2^{-1}\bmod5=3$\quad($2\cdot3=6=5+1$)\\[1mm]$s=k^{-1}\,(H(M)+x\,r)\bmod q$\\$=3\,(4+3\cdot4)\bmod5$\\$=48\bmod5=\mathbf{3}$\capt{Send $M$ and the signature $(r,s)=(4,3)$.}}
+\step{5. Check: $w$, $u_1$, $u_2$}{\small $w=s^{-1}\bmod q=3^{-1}\bmod5=\mathbf2$\\[1mm]$u_1=H(M)\,w\bmod q=8\bmod5=\mathbf3$\\[1mm]$u_2=r\,w\bmod q=8\bmod5=\mathbf3$}
+\step{6. Check: $v$}{\small $v=(g^{u_1}\,y^{u_2}\bmod p)\bmod q$\\$=(9^3\cdot3^3\bmod11)\bmod5$\\$=(3\cdot5\bmod11)\bmod5$\\$=4\bmod5=\mathbf4$\\[1mm]\good{$v=r$: the signature is valid}}
+\end{steps}%

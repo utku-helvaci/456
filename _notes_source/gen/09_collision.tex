@@ -1,0 +1,58 @@
+\begin{steps}{4}
+\step{1. One common bus}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[line width=2pt,draw=c-mute!60] (-.6,0)--(4.0,0);
+\draw[wire] (0.0,0)--(0.0,.40);\pic at (0.0,.80){pc=c-now};
+\node[tiny] at (0.0,1.40){A};
+\draw[msg] (0.0,.38)--(0.0,.05);
+\draw[wire] (1.13,0)--(1.13,.40);\pic at (1.13,.80){pc=c-head};
+\node[tiny] at (1.13,1.40){B};
+\draw[wire] (2.26,0)--(2.26,.40);\pic at (2.26,.80){pc=c-head};
+\node[tiny] at (2.26,1.40){C};
+\draw[wire] (3.3899999999999997,0)--(3.3899999999999997,.40);\pic at (3.3899999999999997,.80){phone=c-head};
+\node[tiny] at (3.3899999999999997,1.40){D};
+\draw[msg] (0.1,-.22)--(3.4,-.22);
+\path (-.6,-.45) rectangle (4.0,1.5);
+\end{tikzpicture}\end{adjustbox}\capt{A sends a frame. All machines on the cable hear it.}}
+\step{2. A and D send together}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[line width=2pt,draw=c-mute!60] (-.6,0)--(4.0,0);
+\draw[wire] (0.0,0)--(0.0,.40);\pic at (0.0,.80){pc=c-now};
+\node[tiny] at (0.0,1.40){A};
+\draw[msg] (0.0,.38)--(0.0,.05);
+\draw[wire] (1.13,0)--(1.13,.40);\pic at (1.13,.80){pc=c-head};
+\node[tiny] at (1.13,1.40){B};
+\draw[wire] (2.26,0)--(2.26,.40);\pic at (2.26,.80){pc=c-head};
+\node[tiny] at (2.26,1.40){C};
+\draw[wire] (3.3899999999999997,0)--(3.3899999999999997,.40);\pic at (3.3899999999999997,.80){phone=c-now};
+\node[tiny] at (3.3899999999999997,1.40){D};
+\draw[msg] (3.3899999999999997,.38)--(3.3899999999999997,.05);
+\draw[msg] (0.1,-.22)--(1.2000000000000002,-.22);
+\draw[msg] (3.3,-.22)--(2.1999999999999997,-.22);
+\path (-.6,-.45) rectangle (4.0,1.5);
+\end{tikzpicture}\end{adjustbox}\capt{Both start at the same moment.}}
+\step{3. Collision}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[line width=2pt,draw=c-mute!60] (-.6,0)--(4.0,0);
+\draw[wire] (0.0,0)--(0.0,.40);\pic at (0.0,.80){pc=c-head};
+\node[tiny] at (0.0,1.40){A};
+\draw[wire] (1.13,0)--(1.13,.40);\pic at (1.13,.80){pc=c-head};
+\node[tiny] at (1.13,1.40){B};
+\draw[wire] (2.26,0)--(2.26,.40);\pic at (2.26,.80){pc=c-head};
+\node[tiny] at (2.26,1.40){C};
+\draw[wire] (3.3899999999999997,0)--(3.3899999999999997,.40);\pic at (3.3899999999999997,.80){phone=c-head};
+\node[tiny] at (3.3899999999999997,1.40){D};
+\node[star,star points=9,star point ratio=.55,draw=c-bad,fill=c-badbg,inner sep=1pt,font=\bfseries\scriptsize,text=c-bad] at (1.7,-.02){clash};
+\path (-.6,-.45) rectangle (4.0,1.5);
+\end{tikzpicture}\end{adjustbox}\capt{The frames are mixed. Both are thrown away.}}
+\step{4. Wait a random time}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[line width=2pt,draw=c-mute!60] (-.6,0)--(4.0,0);
+\draw[wire] (0.0,0)--(0.0,.40);\pic at (0.0,.80){pc=c-head};
+\node[tiny] at (0.0,1.40){102 \textmu s};
+\draw[wire] (1.13,0)--(1.13,.40);\pic at (1.13,.80){pc=c-now};
+\node[tiny] at (1.13,1.40){\now{24 \textmu s}};
+\draw[msg] (1.13,.38)--(1.13,.05);
+\draw[wire] (2.26,0)--(2.26,.40);\pic at (2.26,.80){pc=c-head};
+\node[tiny] at (2.26,1.40){43 \textmu s};
+\draw[wire] (3.3899999999999997,0)--(3.3899999999999997,.40);\pic at (3.3899999999999997,.80){phone=c-head};
+\node[tiny] at (3.3899999999999997,1.40){77 \textmu s};
+\path (-.6,-.45) rectangle (4.0,1.5);
+\end{tikzpicture}\end{adjustbox}\capt{Everybody rolls a dice. The shortest time sends first.}}
+\end{steps}%

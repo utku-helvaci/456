@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{04}{Modular Arithmetic}{Calculating with rests: big powers, greatest common divisor, inverses. RSA, DSA and elliptic curves need all of it.}
+  {Ch08\_1\_1 (with handwritten examples), midterm problem session 27.10.2025 (Q6, Q16--Q21), problem session November 2021, midterm 2018 (Q6), final 2018 (Q5--Q7), final 2019 (Q4)}
+
+\section{What is \texorpdfstring{$a\bmod n$}{a mod n}?}
+Divide $a$ by $n$. What is left is $a\bmod n$. The number $n$ is called the \textbf{modulus}. The rest is also called the \textbf{residue}.
+\begin{formulabox}[Division with rest]
+\centering$a\;=\;\squig[.25cm][-15mm][3.6cm]{q}{how many full rows: $q=\lfloor a/n\rfloor$, rounded \emph{down}}\cdot n\;+\;\squig[.25cm][15mm][3.2cm]{r}{the rest $r=a\bmod n$}\qquad\qquad\qquad 0\le r<n$
+\end{formulabox}
+\fig{04_mod}
+\Needspace{6cm}
+\textbf{The examples of the handout.} The rest is \emph{never} negative:
+\cfig{04_modtab}
+\begin{keybox}
+\textbf{Quick way for a negative number:} add $n$ until it is not negative any more. $-11\bmod7$: $-11+7=-4$, $-4+7=\mathbf3$.
+\end{keybox}
+
+\Needspace{9cm}
+\section{Congruent: the same rest}
+$a\equiv b\pmod n$ is read ``$a$ is congruent to $b$ modulo $n$''. It means: \textbf{same rest}. Or: the difference $a-b$ is a multiple of $n$.
+
+\textbf{Same colour = same rest mod 4:}
+\cfig{04_classes}
+All numbers with one colour are a \textbf{residue class}, for example $[1]=\{\dots,-7,-3,1,5,9,\dots\}$. We calculate with the smallest ones, in the orange frame: $Z_4=\{0,1,2,3\}$.
+\cfig{04_congr}
+\begin{keybox}
+\textbf{$b\,|\,a$ is read ``$b$ divides $a$'':} no rest. $13\,|\,182$, $-5\,|\,30$, $17\,|\,289$, $17\,|\,0$. The divisors of 24: 1, 2, 3, 4, 6, 8, 12, 24.\par\vspace{1mm}
+\textbf{Rules:} $a\,|\,1$ gives $a=\pm1$.\enspace $a\,|\,b$ and $b\,|\,a$ gives $a=\pm b$.\enspace Every $b\ne0$ divides 0.\enspace $11\,|\,66$ and $66\,|\,198$ gives $11\,|\,198$.\enspace $7\,|\,14$ and $7\,|\,63$ gives $7\,|\,(3\cdot14+2\cdot63)=168=7\cdot24$.
+\end{keybox}
+
+\Needspace{8cm}
+\section{Calculate with the rests}
+For $+$, $-$ and $\times$ you can take the rest \emph{before} or \emph{after}. The answer is the same. So the numbers stay small. $11\bmod8=3$ and $15\bmod8=7$:
+
+\fig{04_ops}
+\steprow{All sums and all products mod 8}
+{\centering\fig{04_add8}\hspace{8mm}\fig{04_mul8}\hspace{8mm}\fig{04_inv8}\par}
+\vspace{1mm}
+\begin{keybox}
+$-w$ is the number that gives 0 when we \emph{add} it (green 0): $2+6=8\to0$. $w^{-1}$ is the number that gives 1 when we \emph{multiply} (green 1): $3\cdot3=9\to1$. The numbers 2, 4, 6 have no green 1 in their line: \textbf{no inverse}.
+\end{keybox}
+
+\Needspace{8.5cm}
+\subsection{Why do some numbers have no inverse?}
+\fig{04_times}
+\begin{trapbox}[Careful with dividing]
+$6\cdot3=18\equiv2$ and $6\cdot7=42\equiv2\pmod8$. But $3\not\equiv7$! From $a\cdot b\equiv a\cdot c$ follows $b\equiv c$ \textbf{only if} $\gcd(a,n)=1$.\\
+With plus it always works: $5+23\equiv5+7\pmod8$ gives $23\equiv7\pmod8$.
+\end{trapbox}
+
+\Needspace{10cm}
+\section{Big powers: square and multiply}
+$11^7\bmod13$: we do not multiply seven times. We \emph{square}, and take the rest after every step:
+\cfig{04_pow7}
+Now write the exponent as a sum of these numbers: $7=4+2+1$ (binary $111_2$). Multiply:
+\[11^7=11^4\cdot11^2\cdot11^1\equiv3\cdot4\cdot11=132=10\cdot13+\mathbf2\qquad\text{so}\qquad11^7\bmod13=\mathbf2\]
+\begin{methodbox}[Square and multiply]
+\textbf{1.}\enspace Write the exponent as a sum of 1, 2, 4, 8, 16, 32, \dots\\
+\textbf{2.}\enspace Square again and again. Take the rest every time.\\
+\textbf{3.}\enspace Multiply only the powers that are in the sum (green). Take the rest after every multiplication.
+\end{methodbox}
+
+\problem[9cm]{Calculate $5^{40}\bmod7$ and $17^{35}\bmod19$}{exercises, Ch08\_1\_1, p.~5}
+\fig{04_pow_a}
+
+\problem[11cm]{Calculate $31^{31}\bmod54$ and $21^{37}\bmod25$}{handwritten, p.~6; final 2018, Q6; midterm session, Q17}
+\fig{04_pow_b}
+
+\Needspace{8cm}
+\section{Prime numbers}
+A \textbf{prime number} is a number $p>1$ that only 1 and $p$ divide (and $-1$, $-p$): 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, \dots
+
+\textbf{Divisors come in pairs.} For 36: $1\cdot36$, $2\cdot18$, $3\cdot12$, $4\cdot9$, $6\cdot6$.
+\cfig{04_pairs}
+Every pair has a small number, at most $\sqrt n$. So test only up to $\sqrt n$. If you find no small one, there is no large one.
+
+\problem[9.5cm]{How can we check if $n$ is a prime number? Write pseudocode}{midterm problem session, Q18}
+\extranote{The handout has no answer for this question.}
+\begin{code}
+\cl{0}{PRIME($n$)}{}
+\cl{1}{\kw{if} $n<2$ \kw{return} ``not prime''}{}
+\cl{1}{\kw{for} $d=2,3,4,\dots$ \kw{while} $d\cdot d\le n$}{only up to $\sqrt n$}
+\cl{2}{\kw{if} $n\bmod d=0$ \kw{return} ``not prime''}{we found a divisor}
+\cl{1}{\kw{return} ``prime''}{}
+\end{code}
+\fig{04_primetest}
+
+\Needspace{8cm}
+\section{Greatest common divisor}
+$\gcd(a,b)$ is the largest number that divides $a$ \emph{and} $b$. For small numbers: write both lists. \colorbox{k2}{Common} divisors, and the \colorbox{c-nowbg}{\now{greatest}}:
+\cfig{04_divs}
+\begin{keybox}
+The sign does not matter: $\gcd(60,24)=\gcd(60,-24)=12$, $\gcd(-21,49)=7$. Everything divides 0: $\gcd(0,20)=20$, in general $\gcd(a,0)=|a|$. \textbf{Relatively prime} means $\gcd(a,b)=1$: 8 and 15 have only the common divisor 1.
+\end{keybox}
+
+\Needspace{10cm}
+\subsection{Euclid's algorithm}
+\begin{formulabox}[The rule of Euclid]
+\centering$\gcd(a,b)=\gcd(b,\;a\bmod b)\qquad\qquad\gcd(a,0)=a$
+\end{formulabox}
+\textbf{See it:} cut the largest possible squares from a rectangle $21\times12$, again and again. The last square fits everywhere:
+
+\begin{center}\begin{tabular}{@{}c@{\hspace{1.2cm}}c@{}}
+$\vcenter{\hbox{\fig{04_squares}}}$ & $\vcenter{\hbox{\fig{04_euclid21}}}$
+\end{tabular}\end{center}
+The \rd{blue} number goes to the front, the \now{orange} rest goes to the second place. When the rest is 0, the blue number is the answer.
+\begin{keybox}
+\textbf{Why is it right?} $a=k\cdot b+r$, so $r=a-k\cdot b$. A number that divides $a$ and $b$ also divides $r$. And a number that divides $b$ and $r$ also divides $a$. So both pairs have the \emph{same} common divisors. The rests get smaller and smaller, so it always ends.
+\end{keybox}
+\Needspace{5.5cm}
+\begin{center}\begin{tabular}{@{}l@{\hspace{1cm}}l@{}}
+\begin{minipage}[t]{7.6cm}\textbf{With goto}
+\begin{code}
+\cl{0}{EUCLID($a,b$)}{}
+\cl{0}{$A:=a$;\enspace $B:=b$}{}
+\cl{0}{\kw{if} $B=0$ \kw{return} $A$}{}
+\cl{0}{$R:=A\bmod B$}{}
+\cl{0}{$A:=B$;\enspace $B:=R$}{}
+\cl{0}{\kw{goto} 3}{}
+\end{code}
+\end{minipage} &
+\begin{minipage}[t]{8cm}\textbf{Recursive}
+\begin{code}
+\cl{0}{EUCLID($a,b$)}{}
+\cl{0}{\kw{if} $b=0$ \kw{return} $a$}{}
+\cl{0}{\kw{else} \kw{return} EUCLID($b,\,a\bmod b$)}{}
+\end{code}
+\end{minipage}
+\end{tabular}\end{center}
+
+\problem[8.5cm]{Find $\gcd(1970,1066)$}{Ch08\_1\_1, p.~13}
+\cfig{04_euclid_big}
+{\centering\answer{$\gcd(1970,1066)=2$}\par}
+
+\problem[11cm]{Six more, among them $\gcd(12345,678)$ and $\gcd(123,34)$}{p.~15--16; final 2018, Q7; midterm session, Q20; session Nov.\ 2021}
+\fig{04_euclid_a}
+\fig{04_euclid_b}
+
+\Needspace{8cm}
+\section{The inverse \texorpdfstring{$b^{-1}\bmod m$}{b⁻¹ mod m}}
+We cannot write $1/5$ mod 7. We look for a number that does the same job:
+\begin{formulabox}[Multiplicative inverse]
+\centering$b\cdot b^{-1}\equiv1\pmod m\qquad\qquad$ it exists only if $\gcd(b,m)=1$
+\end{formulabox}
+
+\problem[6cm]{Find $5^{-1}\bmod7$, $5^{-1}\bmod8$ and $6^{-1}\bmod8$}{midterm problem session, Q16}
+Small numbers: try all of them.
+
+\fig{04_inv_small}
+
+\Needspace{8cm}
+\subsection{Extended Euclid: the idea}
+Run Euclid with 73 and 20. But write every rest with the two starting numbers:
+\cfig{04_combi}
+The last line is $\;-3\cdot73+11\cdot20=1$. Mod 73 the first part is 0. So $11\cdot20\equiv1$, and $\mathbf{20^{-1}\bmod73=11}$.
+\begin{code}
+\cl{0}{EXTENDED EUCLID($m,b$)}{the class algorithm}
+\cl{0}{$(A_1,A_2,A_3):=(1,0,m)$;\enspace $(B_1,B_2,B_3):=(0,1,b)$}{the lines ``$1\cdot m+0\cdot b=m$'' and ``$0\cdot m+1\cdot b=b$''}
+\cl{0}{\kw{if} $B_3=0$ \kw{return} $A_3=\gcd(m,b)$; no inverse}{}
+\cl{0}{\kw{if} $B_3=1$ \kw{return} $B_3=\gcd(m,b)$; $B_2=b^{-1}\bmod m$}{if $B_2<0$, add $m$}
+\cl{0}{$Q:=\lfloor A_3/B_3\rfloor$}{}
+\cl{0}{$(T_1,T_2,T_3):=(A_1-QB_1,\;A_2-QB_2,\;A_3-QB_3)$}{always $\;T_1\cdot m+T_2\cdot b=T_3$}
+\cl{0}{$(A_1,A_2,A_3):=(B_1,B_2,B_3)$}{}
+\cl{0}{$(B_1,B_2,B_3):=(T_1,T_2,T_3)$}{}
+\cl{0}{\kw{goto} 3}{}
+\end{code}
+
+\problem[13cm]{$20^{-1}\bmod73$ with every round of the algorithm}{handwritten example, p.~19--21}
+Start: $A=(1,0,73)$, $B=(0,1,20)$.
+
+\fig{04_inv20}
+Now $B_3=1$: stop. $\gcd(73,20)=B_3=1$ and the inverse is $B_2=11$.\par\vspace{1mm}
+{\centering\answer{$20^{-1}\bmod73=11$}\par}
+\checked{$20\cdot11=220=3\cdot73+1$}
+
+\Needspace{6cm}
+\subsection{The same work in one table}
+\begin{methodbox}[How to fill the table]
+Start with $t_1=0$, $t_2=1$. In every line: $q$ and $r$ from $m=q\cdot b+r$, then $t_3=t_1-q\cdot t_2$.\\
+Next line: everything moves one place to the left. $b$ becomes $m$, $r$ becomes $b$, $t_2$ becomes $t_1$, $t_3$ becomes $t_2$.\\
+\textbf{Stop at $b=1$.} The answer is $t_2$. If it is negative, add the first $m$.
+\end{methodbox}
+
+\problem[9.5cm]{Find $34^{-1}\bmod123$ with the extended Euclidean algorithm}{midterm problem session, Q21}
+\fig{04_inv34}
+{\centering\answer{$34^{-1}\bmod123=-47+123=76$}\par}
+\checked{$34\cdot76=2584=21\cdot123+1$}
+
+\problem[6cm]{Find $11^{-1}\bmod122$}{final 2019, Q4}
+\fig{04_inv11}
+{\centering\answer{$11^{-1}\bmod122=-11+122=111$}\par}
+\checked{$11\cdot111=1221=10\cdot122+1$}
+
+\problem[8.5cm]{Find $131^{-1}\bmod200$. Check the result with the definition}{midterm 2018, Q6}
+\fig{04_inv131}
+{\centering\answer{$131^{-1}\bmod200=-29+200=171$}\par}
+\checked{$131\cdot171=22401=112\cdot200+1$.\enspace Or easier: $131\cdot(-29)=-3799=-19\cdot200+1$}
+
+\problem[7.5cm]{Find $550^{-1}\bmod1759$}{Table 4.4, Ch08\_1\_1, p.~18}
+\fig{04_inv550}
+{\centering\answer{$550^{-1}\bmod1759=355$}\par}
+\checked{$550\cdot355=195250=111\cdot1759+1$}
+
+\Needspace{9cm}
+\section{Permutations: a new order}
+A \textbf{permutation} puts the elements into another order. Nothing gets lost, nothing comes two times. $n$ elements have $n!$ orders. For three elements $3!=3\cdot2\cdot1=6$: 123, 132, 213, 231, 312, 321. DES (topic 5) works with permutations of bits.
+
+\problem[11cm]{Find the inverse of the permutation $p=(1,3,5,2,4)$}{final 2018, Q5}
+$p$ says from which place we take: first place 1, then place 3, then 5, 2, 4. The inverse $p^{-1}$ undoes this. Exchange number and place, then sort by the number:
+\cfig{04_perm_5}
+\Needspace{4.5cm}
+\textbf{Check:} $p\cdot p^{-1}$ must be the \textbf{identity} $(1,2,3,4,5)$. For example the second place: $p$ says 3, so take place 3 of $p^{-1}$, and that is 2.
+\cfig{04_perm_5b}
+{\centering\answer{$p^{-1}=(1,4,2,5,3)$}\par}
+
+\problem[12cm]{$P=(159742638)$. Find $P(578632149)$, then $P^{-1}$, then go back}{Ch08\_1\_1, p.~25; midterm session, Q6}
+\textbf{Use $P$.} The numbers in $P$ say \emph{from which place} we take. First 1: take place 1. Then 5: take place 5. Then 9: take place 9.
+\cfig{04_perm_apply}
+\Needspace{5cm}
+\textbf{Find $P^{-1}$:} exchange number and place. Then sort by the number.
+\cfig{04_perm_inv}
+\Needspace{5cm}
+\textbf{Go back:} use $P^{-1}$ on the result. We get $x$ again.
+\cfig{04_perm_back}
+{\centering\answer{$P(578632149)=(539167284)$,\enspace $P^{-1}=(168527493)$}\par}
+
+\problem[6cm]{Two permutations of ten numbers}{example, p.~24; exercise, p.~25}
+\begin{center}\begin{tabular}{@{}c@{\hspace{1.4cm}}c@{}}
+\small\textbf{Example} & \small\textbf{Exercise}\\[1mm]
+\fig{04_perm_ten} & \fig{04_perm_ex}
+\end{tabular}\end{center}
+Read it like this: number 1 stands at place 8 in $P$. So $P^{-1}$ starts with 8. In both cases $P\cdot P^{-1}=\{1,2,3,\dots,10\}$, the \textbf{identity}: everything stands at its own place again.\par\vspace{1mm}
+{\small Two small ones from p.~24: $\{1,4,3,2\}^{-1}=\{1,4,3,2\}$ (its own inverse) and $\{2,3,4,5,1\}^{-1}=\{5,1,2,3,4\}$.\par}
+
+\examsection
+\qa{Write the formula that defines a multiplicative inverse in $Z_n$}{midterm 2018, Q6}{%
+$a\cdot a^{-1}\equiv1\pmod n$, with $a^{-1}\in\{1,\dots,n-1\}$. It exists if and only if $\gcd(a,n)=1$.}
+\qa{What is $\gcd(a,b)$? How is it calculated?}{midterm problem session, Q19}{%
+The largest integer that divides both $a$ and $b$. Euclid: $\gcd(a,b)=\gcd(b,a\bmod b)$. Repeat until the second number is 0. The first number is the gcd.}
+\qa{What is relative primality? How do you decide it?}{midterm problem session, Q20}{%
+$a$ and $b$ are relatively prime if their only common positive divisor is 1. Calculate $\gcd(a,b)$ with Euclid and look if it is 1. Example: $\gcd(123,34)=1$: yes.}
+\qa{What is a prime number?}{midterm problem session, Q18}{%
+An integer $p>1$ whose only divisors are $\pm1$ and $\pm p$. Check: divide by $2,3,\dots$ up to $\sqrt p$. No rest 0 means prime.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item A negative rest. $-11\bmod7=3$, not $-4$. $131^{-1}\bmod200=171$, not $-29$.
+\item Taking the exponent mod $n$. Only the \emph{base} and the results are taken mod $n$.
+\item Extended Euclid: a minus sign lost in $t_1-q\cdot t_2$. With $t_2=-3$ and $q=1$ we get $1-1\cdot(-3)=4$.
+\item No check at the end. Multiply $b\cdot b^{-1}$: it costs one line and shows every mistake.
+\item Permutation: the number says \emph{from where} we take, not \emph{to where} we put.
+\end{itemize}
+\end{trapbox}
+\begin{keybox}
+\textbf{Slips in the class material (all checked by program).}\enspace Ch08\_1\_1, p.~4: ``$-11\bmod8=-5\bmod8$'' must be $5\bmod8$ (both are 5). p.~5: ``$-4\bmod8=-4$'' must be 4, because a rest is never negative. p.~21: ``$\gcd(73,20)=B2=11$'' must be $B_3=1$; 11 is the inverse. p.~25 and problem session Q6: the result ``(57863249)'' has only 8 numbers; right is $(578632149)$. Problem session Q17: ``2137 mod 25'' means $21^{37}\bmod25$.
+\end{keybox}
+
+\begin{sumbox}
+\small\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{mod} & $a=q\cdot n+r$, $0\le r<n$; negative: add $n$\\
+\textbf{congruent} & $a\equiv b\pmod n$: same rest, $n\,|\,(a-b)$\\
+\textbf{power} & exponent as a sum of 1, 2, 4, 8, \dots; square, then multiply\\
+\textbf{prime} & test divisors only up to $\sqrt n$\\
+\textbf{gcd} & $\gcd(a,b)=\gcd(b,a\bmod b)$, until 0\\
+\textbf{inverse} & $b\cdot b^{-1}\equiv1\pmod m$; only if $\gcd(b,m)=1$; $t_3=t_1-q\cdot t_2$, stop at $b=1$\\
+\textbf{permutation} & $P$ says from which place we take; $P^{-1}$: exchange number and place\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

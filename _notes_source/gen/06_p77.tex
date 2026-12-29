@@ -1,0 +1,23 @@
+\begin{steps}{12}
+\step[raster multicolumn=4]{1. The numbers}{\small $N=11\cdot7=\mathbf{77}$\\[1.2mm]$\varphi(N)=10\cdot6=\mathbf{60}$\\[1.2mm]choose $e=\mathbf{7}$:\\$\gcd(7,60)=1$ \good{ok}}
+\step[raster multicolumn=8]{2. $d=7^{-1}\bmod60$ with extended Euclid}{{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}c@{\hspace{5mm}}rrr@{\hspace{5mm}}c@{}rrr@{}}\toprule
+\textbf{$Q$} & \textbf{$A_1$} & \textbf{$A_2$} & \textbf{$A_3$} &  & \textbf{$B_1$} & \textbf{$B_2$} & \textbf{$B_3$}\\
+\midrule
+ & $1$ & $0$ & $60$ &  & $0$ & $1$ & $7$\\
+8 & $0$ & $1$ & $7$ &  & $1$ & $-8$ & $4$\\
+1 & $1$ & $-8$ & $4$ &  & $-1$ & $9$ & $3$\\
+1 & $-1$ & $9$ & $3$ &  & $2$ & \colorbox{c-goodbg}{$\mathbf{-17}$} & $\mathbf{1}$\\
+\bottomrule
+\end{tabular}}\\[1mm]$-17\bmod 60=-17+60=\mathbf{43}$.\enspace Check: $7\cdot43=301=5\cdot60+1$ \good{ok}\\[.8mm]\rd{public key $\mathbf{(7,77)}$},\enspace \bad{private key $\mathbf{(43,77)}$}}
+\step[raster multicolumn=6]{3. Encrypt $M=2$ with the \rd{public} key}{{\footnotesize $7=4+2+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$2^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{2}$}\\
+$2^{2}$ & $=$ & $2^2$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{4}$}\\
+$2^{4}$ & $=$ & $4^2$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{16}$}\\
+\end{tabular}}\\[.8mm]$2\cdot4=8$\\$8\cdot16=128\to51$\\[.8mm]$2^{7}\bmod 77=$ \colorbox{c-goodbg}{$\mathbf{51}$}}}
+\step[raster multicolumn=6]{4. Decrypt $C=51$ with the \bad{private} key}{{\footnotesize $43=32+8+2+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$51^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{51}$}\\
+$51^{2}$ & $=$ & $51^2=2601$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{60}$}\\
+$51^{4}$ & $=$ & $60^2=3600$ & $\to$ & $58$\\
+$51^{8}$ & $=$ & $58^2=3364$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{53}$}\\
+$51^{16}$ & $=$ & $53^2=2809$ & $\to$ & $37$\\
+$51^{32}$ & $=$ & $37^2=1369$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{60}$}\\
+\end{tabular}}\\[.8mm]$51\cdot60=3060\to57$\\$57\cdot53=3021\to18$\\$18\cdot60=1080\to2$\\[.8mm]$51^{43}\bmod 77=$ \colorbox{c-goodbg}{$\mathbf{2}$}}}
+\end{steps}%

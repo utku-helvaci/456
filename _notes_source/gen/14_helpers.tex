@@ -1,0 +1,14 @@
+\begin{steps}{4}
+\step{Timestamp $t$}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic[scale=1.3] at (0,0){clock};\node[tag=c-now,anchor=west] at (.6,0){valid until 10:05};
+\end{tikzpicture}\end{adjustbox}\capt{Says how long the message is good. Stops \textbf{late} messages. Needs equal clocks.}}
+\step{Nonce $r$ (random number)}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tag=c-now] at (0,0){7051};\node[tag=c-line] at (1.35,0){2288};\node[tag=c-line] at (2.7,0){9134};
+\end{tikzpicture}\end{adjustbox}\capt{\textbf{N}umber used \textbf{once}. B remembers it. The same number again: \textbf{replay}!}}
+\step{One-way function}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tag=c-good](x) at (0,0){$x$};\node[tag=c-good](y) at (2.4,0){$F(x)$};\draw[msgok] ([yshift=.9mm]x.east)--node[tiny,above]{easy}([yshift=.9mm]y.west);\draw[msgbad,dashed] ([yshift=-.9mm]y.west)--node[tiny,below]{not possible}([yshift=-.9mm]x.east);
+\end{tikzpicture}\end{adjustbox}\capt{A hash function. It hides the password.}}
+\step{Signature A$\{\dots\}$}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){doc};\draw[msg] (.4,0)--(1.1,0);\pic at (1.6,0){key=c-bad};\draw[msg] (2.15,0)--(2.75,0);\pic at (3.25,0){cert};
+\end{tikzpicture}\end{adjustbox}\capt{Made with the \bad{private} key of A. Nobody else can make it.}}
+\end{steps}%

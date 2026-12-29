@@ -1,0 +1,32 @@
+\begin{steps}{2}
+\step{1. Initialization: the chain (always mod 19)}{\small $p_0=2$\\[.5mm]{\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}l@{\;=\;}l@{\;=\;}l@{\;}c@{\;}r@{}}$p_{1}$ & $h(2)$ & $(3\cdot2+4)^{2}=10^{2}=100$ & $\to$ & $\mathbf{5}$\\
+$p_{2}$ & $h(5)$ & $(3\cdot5+4)^{2}=19^{2}\equiv0^{2}$ & $\to$ & $\mathbf{0}$\\
+$p_{3}$ & $h(0)$ & $(3\cdot0+4)^{2}=4^{2}=16$ & $\to$ & $\mathbf{16}$\\
+$p_{4}$ & $h(16)$ & $(3\cdot16+4)^{2}=52^{2}\equiv14^{2}=196$ & $\to$ & $\mathbf{6}$\\
+$p_{5}$ & $h(6)$ & $(3\cdot6+4)^{2}=22^{2}\equiv3^{2}=9$ & $\to$ & \colorbox{c-nowbg}{$\mathbf{9}$}\\
+$p_{6}$ & $h(9)$ & $(3\cdot9+4)^{2}=31^{2}\equiv12^{2}=144$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{11}$}\\
+\end{tabular}}}
+\step{2. The record at the server}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $p_0=2$ (secret)};
+\pic at (5.20,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.20,-0.42) {S};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.20,-0.95){\strut $(\,A,\ 6,\ 11\,)$};
+\draw[msg] (0.62,0.12)--(4.58,0.12);
+\node[small,anchor=south] at (2.60,0.14) {safely: $N=6$, $p_{6}=11$};
+\end{tikzpicture}\end{adjustbox}\capt{(client ID, Counter, password). For example given personally.}}
+\step{3. First login: the password}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut computes the chain up to $p_{5}$};
+\pic at (5.20,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.20,-0.42) {S};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.20,-0.95){\strut $(A,6,11)$};
+\draw[msg] (4.58,0.74)--(0.62,0.74);
+\node[small,anchor=south] at (2.60,0.76) {Counter $=6$};
+\draw[msg] (0.62,0.12)--(4.58,0.12);
+\node[small,anchor=south] at (2.60,0.14) {$pwd=h^{6-1}(p_0)=p_{5}=\mathbf{9}$};
+\end{tikzpicture}\end{adjustbox}}
+\step{4. The server checks and updates}{\small $h(9)=(3\cdot9+4)^{2}=31^{2}\bmod19=\mathbf{11}$\\[1mm]This is the stored password 11. \good{A is authenticated.}\\[2mm]New record: \colorbox{c-nowbg}{$(\,A,\ 5,\ 9\,)$}}
+\end{steps}%

@@ -1,0 +1,15 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\node[who] at (2.2,1.55){Sender C};\node[who] at (12.0,1.55){Receiver};
+\draw[draw=c-line,fill=c-soft,rounded corners=1mm] (-1.0,-2.0) rectangle (5.6,1.25);\draw[draw=c-line,fill=c-soft,rounded corners=1mm] (8.2,-2.0) rectangle (16.35,1.25);
+\node[tag=c-read,fill=white](m) at (0,.6){message $M$};\node[flow](f) at (0,-.45){hash $f$};\node[tag=c-good,fill=white](h) at (0,-1.45){$f(M)$};
+\node[draw=c-bad,fill=c-badbg,rounded corners=.8mm,align=center,font=\footnotesize,inner sep=1.4mm](e) at (3.0,-1.45){encrypt with\\private key $R_C$};
+\draw[msgold,draw=c-head] (m)--(f);\draw[msgold,draw=c-head] (f)--(h);\draw[msgold,draw=c-head] (h)--(e);
+\node[tag=c-read,fill=white](m2) at (7.0,.6){$M$};\node[tag=c-now,fill=c-nowbg](s) at (7.0,-1.45){$S$};
+\draw[msgread] (m)--(m2);\draw[msg] (e)--(s);
+\node[flow](f2) at (9.6,.6){hash $f$};\node[tag=c-good,fill=white](h2) at (12.0,.6){$f(M)$};
+\node[draw=c-read,fill=c-readbg,rounded corners=.8mm,align=center,font=\footnotesize,inner sep=1.4mm](d) at (9.75,-1.45){decrypt with\\public key $P_C$};\node[tag=c-good,fill=white](h3) at (12.3,-1.45){$f(M)$};
+\draw[msgread] (m2)--(f2);\draw[msgold,draw=c-head] (f2)--(h2);\draw[msg] (s)--(d);\draw[msgold,draw=c-head] (d)--(h3);
+\node[draw=c-good,fill=white,diamond,aspect=1.6,font=\footnotesize,inner sep=1pt](q) at (13.6,-.42){equal?};\draw[msgold,draw=c-good] (h2)-|(q);\draw[msgold,draw=c-good] (h3)-|(q);
+\node[small,text=c-good,anchor=west] at (14.6,-.12){\textbf{yes}: valid};\node[small,text=c-bad,anchor=west] at (14.6,-.72){\textbf{no}: reject};
+\node[lab] at (7.0,1.2){sent};\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,28 @@
+\begin{steps}{2}
+\step{Without the fix: A$\{I_B'\}$}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\pic at (3.00,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.00,-0.42) {C};
+\pic at (6.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (6.00,-0.42) {B};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (6.00,-0.95){\strut fits: \bad{fooled}};
+\draw[msg] (0.62,0.12)--(2.38,0.12);
+\node[small,anchor=south] at (1.50,0.14) {A$\{I_B'\}$};
+\draw[msgbad] (3.62,0.12)--(5.38,0.12);
+\node[small,anchor=south] at (4.50,0.14) {A$\{I_B'\}$};
+\end{tikzpicture}\end{adjustbox}\capt{Nobody can see for \textbf{whom} A signed it.}}
+\step{With the fix: the name of the partner inside}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\pic at (3.00,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.00,-0.42) {C};
+\pic at (6.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (6.00,-0.42) {B};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (6.00,-0.95){\strut ``C''? Not me: \good{reject}};
+\draw[msg] (0.62,0.12)--(2.38,0.12);
+\node[small,anchor=south] at (1.50,0.14) {A$\{I_B',\mathbf{C}\}$};
+\draw[msgbad] (3.62,0.12)--(5.38,0.12);
+\node[small,anchor=south] at (4.50,0.14) {A$\{I_B',\mathbf{C}\}$};
+\end{tikzpicture}\end{adjustbox}\capt{A signs for C, because A talks to C. B wants to see A$\{I_B',B\}$.}}
+\end{steps}%

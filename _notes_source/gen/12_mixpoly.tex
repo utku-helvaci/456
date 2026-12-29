@@ -1,0 +1,14 @@
+\begin{steps}{2}
+\step{$\hex{02}\cdot\hex{87}=x\,(x^7+x^2+x+1)$}{$=x^8+x^3+x^2+x$. Too long, divide by $m(x)$:\\[1mm]{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}r@{\ }rrrrrrrrr@{\hspace{3mm}}l@{}}
+ & \textcolor{c-now}{$\mathbf{x^{8}}$} &  &  &  &  & $+x^{3}$ & $+x^{2}$ & $+x$ &  & \\
+$\oplus$ & \textcolor{c-now}{$\mathbf{x^{8}}$} &  &  &  & $+x^{4}$ & $+x^{3}$ &  & $+x$ & $+1$ & \rd{$\mathbf{1}\cdot m(x)$}\\
+\cmidrule(lr){2-10}
+ &  &  &  &  & \textcolor{c-good}{$\mathbf{x^{4}}$} &  & \textcolor{c-good}{$\mathbf{+x^{2}}$} &  & \textcolor{c-good}{$\mathbf{+1}$} & \good{rest}\\
+\end{tabular}}\capt{$x^4+x^2+1=0001\,0101=\hex{15}$}}
+\step{$\hex{03}\cdot\hex{6E}=(x+1)(x^6+x^5+x^3+x^2+x)$}{{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}rrrrrrrr@{\hspace{3mm}}l@{}}
+$x^{7}$ & $+x^{6}$ &  & $+x^{4}$ & $+x^{3}$ & $+x^{2}$ &  &  & \rd{$\mathbf{x}\cdot (x^6+x^5+x^3+x^2+x)$}\\
+ & $x^{6}$ & $+x^{5}$ &  & $+x^{3}$ & $+x^{2}$ & $+x$ &  & \rd{$\mathbf{1}\cdot (x^6+x^5+x^3+x^2+x)$}\\
+\cmidrule(lr){1-8}
+\textcolor{c-good}{$\mathbf{x^{7}}$} &  & \textcolor{c-good}{$\mathbf{+x^{5}}$} & \textcolor{c-good}{$\mathbf{+x^{4}}$} &  &  & \textcolor{c-good}{$\mathbf{+x}$} &  & \good{sum}\\
+\end{tabular}}\capt{$x^7+x^5+x^4+x=1011\,0010=\hex{B2}$. Degree 7: no division needed.}}
+\end{steps}%

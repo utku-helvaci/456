@@ -1,0 +1,22 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tag=c-head,minimum width=2.0cm,minimum height=4.6cm,fill=c-soft](mi) at (0,-1.6){$M_i$\\[1mm]1024 bits\\[3mm]\textbf{message}\\\textbf{schedule}\\[1mm]makes\\80 words};
+\node[tag=c-read,minimum width=4.6cm](h) at (7,1.05){$H_{i-1}$ = \texttt{a b c d e f g h}};
+\node[draw=c-head,fill=c-head,text=white,font=\bfseries\footnotesize,minimum width=4.6cm,minimum height=.55cm,rounded corners=.6mm](r0) at (7,0){round 0};
+\draw[msg] (1.12,0)--node[small,above]{$W_{0}$}(4.6,0);
+\draw[msgread] (12.3,0)--node[small,above]{$K_{0}$}(9.4,0);
+\node[draw=c-head,fill=c-head,text=white,font=\bfseries\footnotesize,minimum width=4.6cm,minimum height=.55cm,rounded corners=.6mm](r1) at (7,-1.05){round 1};
+\draw[msg] (1.12,-1.05)--node[small,above]{$W_{1}$}(4.6,-1.05);
+\draw[msgread] (12.3,-1.05)--node[small,above]{$K_{1}$}(9.4,-1.05);
+\node[draw=c-head,fill=c-head,text=white,font=\bfseries\footnotesize,minimum width=4.6cm,minimum height=.55cm,rounded corners=.6mm](rt) at (7,-2.55){round $t$};
+\draw[msg] (1.12,-2.55)--node[small,above]{$W_{t}$}(4.6,-2.55);
+\draw[msgread] (12.3,-2.55)--node[small,above]{$K_{t}$}(9.4,-2.55);
+\node[draw=c-head,fill=c-head,text=white,font=\bfseries\footnotesize,minimum width=4.6cm,minimum height=.55cm,rounded corners=.6mm](r79) at (7,-3.6){round 79};
+\draw[msg] (1.12,-3.6)--node[small,above]{$W_{79}$}(4.6,-3.6);
+\draw[msgread] (12.3,-3.6)--node[small,above]{$K_{79}$}(9.4,-3.6);
+\draw[msgold,draw=c-head] (h)--(r0);\draw[msgold,draw=c-head] (r0)--(r1);\draw[msgold,draw=c-head,dashed] (r1)--(rt);\draw[msgold,draw=c-head,dashed] (rt)--(r79);
+\node[circle,draw=c-good,fill=c-goodbg,inner sep=1.5pt,font=\small](p) at (7,-4.45){$+$};\draw[msgold,draw=c-head] (r79)--(p);
+\draw[msgok] (h.east)--(10.4,1.05)--(10.4,.62) (10.4,.62)--(10.4,-4.45)--(p.east);
+\node[tag=c-good](o) at (7,-5.25){$H_i$};\draw[msgok] (p)--(o);
+\node[lab,anchor=west] at (12.45,-1.6){80 fixed\\numbers};
+\node[lab,anchor=west] at (10.5,-4.9){add the input\\of round 0 again};
+\end{tikzpicture}\end{adjustbox}%

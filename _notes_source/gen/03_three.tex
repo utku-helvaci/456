@@ -1,0 +1,11 @@
+\begin{steps}{3}
+\step{1. Which operation?}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tag=c-line](a) at (0,.35){cab};\node[tag=c-now](b) at (1.9,.35){fde};\draw[msg] (a)--(b);\node[tag=c-line](c) at (0,-.35){cab};\node[tag=c-now](d) at (1.9,-.35){abc};\draw[msg] (c)--(d);
+\end{tikzpicture}\end{adjustbox}\capt{\textbf{Substitution}: replace letters. \textbf{Transposition}: same letters, other places. Nothing may get lost.}}
+\step{2. How many keys?}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,.3){key};\node[small,anchor=west] at (.5,.3){one key: symmetric, secret-key};\pic at (0,-.35){key};\pic at (.0,-.6){key=c-good};\node[small,anchor=west] at (.5,-.45){two keys: asymmetric, public-key};
+\end{tikzpicture}\end{adjustbox}\capt{This topic: always \textbf{one} secret key.}}
+\step{3. How much at a time?}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\foreach\i in{0,1,2,3}{\draw[draw=c-mute,fill=k1] (\i*.62,.18) rectangle (\i*.62+.56,.52);}\foreach\i in{0,...,7}{\draw[draw=c-mute,fill=k4] (\i*.31,-.52) rectangle (\i*.31+.25,-.22);}\node[small,anchor=west] at (2.6,.35){block};\node[small,anchor=west] at (2.6,-.37){stream};
+\end{tikzpicture}\end{adjustbox}\capt{\textbf{Block cipher}: 64 bits or more. \textbf{Stream cipher}: one byte (8 bits) after the other.}}
+\end{steps}%

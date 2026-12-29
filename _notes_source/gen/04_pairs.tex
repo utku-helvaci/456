@@ -1,0 +1,16 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[gT] (d0) at (0.00,0){1};
+\node[gT] (d1) at (1.15,0){2};
+\node[gT] (d2) at (2.30,0){3};
+\node[gT] (d3) at (3.45,0){4};
+\node[gN] (d4) at (4.60,0){6};
+\node[gW] (d5) at (5.75,0){9};
+\node[gW] (d6) at (6.90,0){12};
+\node[gW] (d7) at (8.05,0){18};
+\node[gW] (d8) at (9.20,0){36};
+\draw[c-read,line width=.8pt] (d0) to[bend left=34] (d8);
+\draw[c-read,line width=.8pt] (d1) to[bend left=34] (d7);
+\draw[c-read,line width=.8pt] (d2) to[bend left=34] (d6);
+\draw[c-read,line width=.8pt] (d3) to[bend left=34] (d5);
+\node[small,text=c-now,anchor=north] at (4.60,-.36){$\sqrt{36}=6$};\node[small,text=c-good,anchor=north] at (1.7,-.36){small ones};\node[small,text=c-mute,anchor=north] at (7.5,-.36){their partners};
+\end{tikzpicture}\end{adjustbox}%

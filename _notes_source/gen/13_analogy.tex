@@ -1,0 +1,10 @@
+{\footnotesize\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}lll@{}}\toprule
+ & \textbf{Numbers (RSA, Diffie--Hellman)} & \textbf{Elliptic curves}\\
+\midrule
+the objects & numbers $1,\dots,p-1$ & \textbf{points} $(x,y)$ on a curve, and $O$\\
+one step & \textbf{multiply} two numbers & \textbf{add} two points\\
+many steps & power $a^k=a\cdot a\cdots a$ & multiple $kP=P+P+\dots+P$\\
+easy & $k\to a^k$ & $k\to kP$\\
+\bad{hard} & $a^k\to k$ (discrete logarithm) & $kP\to k$ (discrete logarithm for elliptic curves)\\
+\bottomrule
+\end{tabular}}%

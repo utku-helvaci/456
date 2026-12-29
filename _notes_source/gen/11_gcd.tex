@@ -1,0 +1,20 @@
+\begin{steps}{2}
+\step{1. Divide $a(x)$ by $b(x)$}{{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}r@{\ }rrrrrrr@{\hspace{3mm}}l@{}}
+ & \textcolor{c-now}{$\mathbf{x^{6}}$} & $+x^{5}$ & $+x^{4}$ & $+x^{3}$ & $+x^{2}$ & $+x$ & $+1$ & \\
+$\oplus$ & \textcolor{c-now}{$\mathbf{x^{6}}$} &  & $+x^{4}$ & $+x^{3}$ & $+x^{2}$ &  &  & \rd{$\mathbf{x^{2}}\cdot b(x)$}\\
+\cmidrule(lr){2-8}
+ &  & \textcolor{c-now}{$\mathbf{x^{5}}$} &  &  &  & $+x$ & $+1$ & \\
+$\oplus$ &  & \textcolor{c-now}{$\mathbf{x^{5}}$} &  & $+x^{3}$ & $+x^{2}$ & $+x$ &  & \rd{$\mathbf{x}\cdot b(x)$}\\
+\cmidrule(lr){2-8}
+ &  &  &  & \textcolor{c-good}{$\mathbf{x^{3}}$} & \textcolor{c-good}{$\mathbf{+x^{2}}$} &  & \textcolor{c-good}{$\mathbf{+1}$} & \good{rest $r$}\\
+\end{tabular}}}
+\step{2. Divide $b(x)$ by the rest $r(x)$}{{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}r@{\ }rrrrr@{\hspace{3mm}}l@{}}
+ & \textcolor{c-now}{$\mathbf{x^{4}}$} &  & $+x^{2}$ & $+x$ & $+1$ & \\
+$\oplus$ & \textcolor{c-now}{$\mathbf{x^{4}}$} & $+x^{3}$ &  & $+x$ &  & \rd{$\mathbf{x}\cdot r(x)$}\\
+\cmidrule(lr){2-6}
+ &  & \textcolor{c-now}{$\mathbf{x^{3}}$} & $+x^{2}$ &  & $+1$ & \\
+$\oplus$ &  & \textcolor{c-now}{$\mathbf{x^{3}}$} & $+x^{2}$ &  & $+1$ & \rd{$\mathbf{1}\cdot r(x)$}\\
+\cmidrule(lr){2-6}
+ &  &  &  &  & \good{0} & \good{rest 0}\\
+\end{tabular}}\capt{Rest 0: stop. The gcd is the \textbf{last rest that was not 0}.}}
+\end{steps}%

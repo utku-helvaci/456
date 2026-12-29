@@ -1,0 +1,35 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tiny,text=c-mute] at (0.12,.18){0};
+\node[tiny,text=c-mute] at (3.80,.18){8};
+\node[tiny,text=c-mute] at (7.48,.18){16};
+\node[tiny,text=c-mute] at (11.16,.18){24};
+\node[tiny,text=c-mute] at (14.60,.18){31};
+\draw[draw=c-mute,fill=c-nowbg,line width=.6pt] (0.00,0.00) rectangle (7.36,-0.52);
+\node[font=\footnotesize,inner sep=0pt] at (3.68,-0.26){\textbf{Source port}};
+\draw[draw=c-mute,fill=c-nowbg,line width=.6pt] (7.36,0.00) rectangle (14.72,-0.52);
+\node[font=\footnotesize,inner sep=0pt] at (11.04,-0.26){\textbf{Destination port}};
+\node[tiny,text=c-mute,anchor=east] at (-.08,-0.26){0};
+\draw[draw=c-mute,fill=c-goodbg,line width=.6pt] (0.00,-0.52) rectangle (14.72,-1.04);
+\node[font=\footnotesize,inner sep=0pt] at (7.36,-0.78){\textbf{Sequence number}};
+\node[tiny,text=c-mute,anchor=east] at (-.08,-0.78){32};
+\draw[draw=c-mute,fill=c-readbg,line width=.6pt] (0.00,-1.04) rectangle (14.72,-1.56);
+\node[font=\footnotesize,inner sep=0pt] at (7.36,-1.30){\textbf{Acknowledgement number}};
+\node[tiny,text=c-mute,anchor=east] at (-.08,-1.30){64};
+\draw[draw=c-mute,fill=white,line width=.6pt] (0.00,-1.56) rectangle (1.84,-2.08);
+\node[font=\footnotesize,inner sep=0pt] at (0.92,-1.82){Offset};
+\draw[draw=c-mute,fill=white,line width=.6pt] (1.84,-1.56) rectangle (3.68,-2.08);
+\node[font=\footnotesize,inner sep=0pt] at (2.76,-1.82){Reserved};
+\draw[draw=c-mute,fill=white,line width=.6pt] (3.68,-1.56) rectangle (7.36,-2.08);
+\node[font=\footnotesize,inner sep=0pt] at (5.52,-1.82){\textbf{Flags} (SYN\dots{})};
+\draw[draw=c-mute,fill=white,line width=.6pt] (7.36,-1.56) rectangle (14.72,-2.08);
+\node[font=\footnotesize,inner sep=0pt] at (11.04,-1.82){Window size};
+\node[tiny,text=c-mute,anchor=east] at (-.08,-1.82){96};
+\draw[draw=c-mute,fill=white,line width=.6pt] (0.00,-2.08) rectangle (7.36,-2.60);
+\node[font=\footnotesize,inner sep=0pt] at (3.68,-2.34){Checksum};
+\draw[draw=c-mute,fill=white,line width=.6pt] (7.36,-2.08) rectangle (14.72,-2.60);
+\node[font=\footnotesize,inner sep=0pt] at (11.04,-2.34){Urgent pointer};
+\node[tiny,text=c-mute,anchor=east] at (-.08,-2.34){128};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (0.00,-2.60) rectangle (14.72,-3.12);
+\node[font=\footnotesize,inner sep=0pt] at (7.36,-2.86){Payload};
+\node[tiny,text=c-mute,anchor=east] at (-.08,-2.86){160};
+\end{tikzpicture}\end{adjustbox}%

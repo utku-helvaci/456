@@ -1,0 +1,19 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\begin{scope}[local bounding box=l]
+\draw[line width=.6pt,draw=c-line] (0.00,-.42)--(0.00,-2.92);
+\pic at (0.00,0.42) {pc=c-head};
+\node[who,text=c-head,anchor=north,fill=white] at (0.00,0.02) {Client};
+\draw[line width=.6pt,draw=c-line] (6.40,-.42)--(6.40,-2.92);
+\pic at (6.40,0.42) {server=c-head};
+\node[who,text=c-head,anchor=north,fill=white] at (6.40,0.02) {Server};
+\draw[msg] (0.06,-0.75)--(6.34,-0.75);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (3.20,-0.73) {\textbf{SYN}\quad seq $=x$};
+\draw[msgok] (6.34,-1.60)--(0.06,-1.60);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (3.20,-1.58) {\textbf{SYN-ACK}\quad seq $=y$,\enspace ack $=x+1$};
+\draw[msgread] (0.06,-2.45)--(6.34,-2.45);
+\node[small,anchor=south,fill=white,fill opacity=.0,text opacity=1] at (3.20,-2.43) {\textbf{ACK}\quad seq $=x+1$,\enspace ack $=y+1$};
+\end{scope}
+\node[small,anchor=west] at (8.1,-0.75){``Hello. My numbers start at $x$.''};
+\node[small,anchor=west] at (8.1,-1.6){``I got $x$. My numbers start at $y$.''};
+\node[small,anchor=west] at (8.1,-2.45){``I got $y$. We are connected.''};
+\end{tikzpicture}\end{adjustbox}%

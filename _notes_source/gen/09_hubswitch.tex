@@ -1,0 +1,26 @@
+\begin{steps}{2}
+\step{Hub: A sends to C, \bad{everybody} gets it}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){hub};
+\pic at (-2.0,0.75){pc=c-head};\node[who,text=c-head] at (-2.62,0.85){A};
+\draw[msg] (-1.5,0.75)--(-0.5,0.12);
+\pic at (2.0,0.75){pc=c-head};\node[who,text=c-head] at (2.62,0.85){B};
+\draw[msgbad] (0.5,0.12)--(1.5,0.75);
+\pic at (2.0,-0.95){pc=c-head};\node[who,text=c-head] at (2.62,-0.85){C};
+\draw[msgok] (0.5,-0.12)--(1.5,-0.95);
+\pic at (-2.0,-0.95){pc=c-head};\node[who,text=c-head] at (-2.62,-0.85){D};
+\draw[msgbad] (-0.5,-0.12)--(-1.5,-0.95);
+\path (-2.8,-1.45) rectangle (2.8,1.2);
+\end{tikzpicture}\end{adjustbox}\capt{A hub copies every frame to all machines. It is one network segment. Collisions are possible, and everybody can listen.}}
+\step{Switch: A sends to C, \good{only C} gets it}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){switch};
+\pic at (-2.0,0.75){pc=c-head};\node[who,text=c-head] at (-2.62,0.85){A};
+\draw[msg] (-1.5,0.75)--(-0.5,0.12);
+\pic at (2.0,0.75){pc=c-dim};\node[who,text=c-dim] at (2.62,0.85){B};
+\draw[wire] (0.5,0.12)--(1.5,0.75);
+\pic at (2.0,-0.95){pc=c-head};\node[who,text=c-head] at (2.62,-0.85){C};
+\draw[msgok] (0.5,-0.12)--(1.5,-0.95);
+\pic at (-2.0,-0.95){pc=c-dim};\node[who,text=c-dim] at (-2.62,-0.85){D};
+\draw[wire] (-0.5,-0.12)--(-1.5,-0.95);
+\path (-2.8,-1.45) rectangle (2.8,1.2);
+\end{tikzpicture}\end{adjustbox}\capt{A switch looks at the MAC address. Fewer collisions, more speed, less eavesdropping.}}
+\end{steps}%

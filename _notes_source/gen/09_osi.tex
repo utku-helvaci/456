@@ -1,0 +1,36 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[who] at (1.4,.3){OSI: 7 layers};\node[who] at (7.0,.3){Internet (TCP/IP): 5 layers};\node[who] at (10.4,.3){unit};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (0.00,-0.46) rectangle (2.80,0.00);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (1.40,-0.23) {7\enspace Application};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (0.00,-0.92) rectangle (2.80,-0.46);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (1.40,-0.69) {6\enspace Presentation};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (0.00,-1.38) rectangle (2.80,-0.92);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (1.40,-1.15) {5\enspace Session};
+\draw[draw=c-mute,fill=k1,line width=.6pt] (0.00,-1.84) rectangle (2.80,-1.38);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (1.40,-1.61) {4\enspace Transport};
+\draw[draw=c-mute,fill=k5,line width=.6pt] (0.00,-2.30) rectangle (2.80,-1.84);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (1.40,-2.07) {3\enspace Network};
+\draw[draw=c-mute,fill=k4,line width=.6pt] (0.00,-2.76) rectangle (2.80,-2.30);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (1.40,-2.53) {2\enspace Data link};
+\draw[draw=c-mute,fill=c-gray!45,line width=.6pt] (0.00,-3.22) rectangle (2.80,-2.76);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (1.40,-2.99) {1\enspace Physical};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (5.6,0.00) rectangle (8.4,-1.38);\node[small] at (7.0,-0.69){5\enspace Application};
+\draw[draw=c-mute,fill=k1,line width=.6pt] (5.6,-1.38) rectangle (8.4,-1.84);\node[small] at (7.0,-1.61){4\enspace Transport};
+\draw[draw=c-mute,fill=k5,line width=.6pt] (5.6,-1.84) rectangle (8.4,-2.30);\node[small] at (7.0,-2.07){3\enspace Network};
+\draw[draw=c-mute,fill=k4,line width=.6pt] (5.6,-2.30) rectangle (8.4,-2.76);\node[small] at (7.0,-2.53){2\enspace Link};
+\draw[draw=c-mute,fill=c-gray!45,line width=.6pt] (5.6,-2.76) rectangle (8.4,-3.22);\node[small] at (7.0,-2.99){1\enspace Physical};
+\draw[wire] (2.85,-0.23)--(5.55,-0.23);
+\draw[wire] (2.85,-0.69)--(5.55,-0.69);
+\draw[wire] (2.85,-1.15)--(5.55,-1.15);
+\draw[wire] (2.85,-1.61)--(5.55,-1.61);
+\draw[wire] (2.85,-2.07)--(5.55,-2.07);
+\draw[wire] (2.85,-2.53)--(5.55,-2.53);
+\draw[wire] (2.85,-2.99)--(5.55,-2.99);
+\node[small,anchor=west] at (9.8,-0.23){data};
+\node[small,anchor=west] at (9.8,-0.69){data};
+\node[small,anchor=west] at (9.8,-1.15){data};
+\node[small,anchor=west] at (9.8,-1.61){segments};
+\node[small,anchor=west] at (9.8,-2.07){packets};
+\node[small,anchor=west] at (9.8,-2.53){frames};
+\node[small,anchor=west] at (9.8,-2.99){bits};
+\end{tikzpicture}\end{adjustbox}%

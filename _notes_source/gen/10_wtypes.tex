@@ -1,0 +1,23 @@
+\begin{steps}{2}
+\step{Infrastructure (the usual one)}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0.75) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,0.35) {};
+\pic at (0.00,-0.75) {phone=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-1.15) {client};
+\pic at (2.6,0){ap};\node[who] at (2.6,-.55){access point};\draw[wire,line width=1.4pt] (3.0,-.05)--(4.6,-.05);\node[tiny] at (3.8,.15){cable};\pic at (5.1,-.05){switch};\node[who] at (5.1,-.5){wired LAN};\draw[wire] (5.6,-.05)--(6.4,-.05);\pic at (7.1,-.05){cloud};
+\draw[c-now,line width=.8pt,shift={(0.35,0.55)},rotate=-20] (-35:0.35) arc (-35:35:0.35);
+\draw[c-now,line width=.8pt,shift={(0.35,0.55)},rotate=-20] (-35:0.5) arc (-35:35:0.5);
+\draw[c-now,line width=.8pt,shift={(0.35,0.55)},rotate=-20] (-35:0.65) arc (-35:35:0.65);
+\draw[c-now,line width=.8pt,shift={(0.2,-0.6)},rotate=20] (-35:0.35) arc (-35:35:0.35);
+\draw[c-now,line width=.8pt,shift={(0.2,-0.6)},rotate=20] (-35:0.5) arc (-35:35:0.5);
+\draw[c-now,line width=.8pt,shift={(0.2,-0.6)},rotate=20] (-35:0.65) arc (-35:35:0.65);
+\end{tikzpicture}\end{adjustbox}\capt{All radio traffic goes over the access point.}}
+\step{Peer-to-peer (ad hoc)}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,.75){pc};\pic at (3.2,.75){pc};\pic at (0,-.75){pc};\pic at (3.2,-.75){phone};
+\draw[msg,dashed,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (.5,.75)--(2.7,.75);
+\draw[msg,dashed,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (.5,-.75)--(2.85,-.75);
+\draw[msg,dashed,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (0,.35)--(0,-.28);
+\draw[msg,dashed,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (3.2,.35)--(3.2,-.35);
+\draw[msg,dashed,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (.45,.5)--(2.85,-.5);
+\end{tikzpicture}\end{adjustbox}\capt{The machines talk directly.}}
+\end{steps}%

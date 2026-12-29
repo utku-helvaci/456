@@ -1,0 +1,26 @@
+\begin{steps}{2}
+\step{Lock with the \rd{public} key of the receiver}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Bob};
+\node[draw=c-read,fill=c-readbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut \rd{$PU_A$}: public key of Alice};
+\pic at (3.40,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.40,-0.42) {Eve};
+\pic at (6.80,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (6.80,-0.42) {Alice};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (6.80,-0.95){\strut \bad{$PR_A$}: private key};
+\draw[msg] (0.62,0.62)--(6.18,0.62);
+\node[small,anchor=south] at (3.40,0.64) {$Y=E(PU_A,X)$};
+\end{tikzpicture}\end{adjustbox}\capt{Only Alice can open it: \good{confidentiality} (nobody else can read it). But everybody can send this: Alice does not know who wrote it.}}
+\step{Lock with your own \bad{private} key}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Bob};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut \bad{$PR_B$}: private key};
+\pic at (3.40,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.40,-0.42) {Eve};
+\pic at (6.80,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (6.80,-0.42) {Alice};
+\node[draw=c-read,fill=c-readbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (6.80,-0.95){\strut \rd{$PU_B$}: public key of Bob};
+\draw[msg] (0.62,0.62)--(6.18,0.62);
+\node[small,anchor=south] at (3.40,0.64) {$Y=E(PR_B,X)$};
+\end{tikzpicture}\end{adjustbox}\capt{Everybody can open it: \bad{no} confidentiality. But only Bob can have made it: \good{authentication}, \good{digital signature} (topic 8).}}
+\end{steps}%

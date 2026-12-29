@@ -1,0 +1,7 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[who] at (2.1,1.25){it is an attack};\node[who] at (6.4,1.25){it is no attack};\node[who,anchor=east] at (-.15,.5){alarm};\node[who,anchor=east] at (-.15,-.6){no alarm};
+\draw[draw=c-good,fill=c-good!12,line width=.8pt] (0,0) rectangle (4.2,1.0);\node[small] at (2.1,0.5){\textbf{true positive}\\right};
+\draw[draw=c-bad,fill=c-bad!12,line width=.8pt] (4.3,0) rectangle (8.5,1.0);\node[small] at (6.4,0.5){\textbf{false positive}\\a false alarm};
+\draw[draw=c-bad,fill=c-bad!12,line width=.8pt] (0,-1.1) rectangle (4.2,-0.10000000000000009);\node[small] at (2.1,-0.6000000000000001){\textbf{false negative}\\the attack was missed};
+\draw[draw=c-good,fill=c-good!12,line width=.8pt] (4.3,-1.1) rectangle (8.5,-0.10000000000000009);\node[small] at (6.4,-0.6000000000000001){\textbf{true negative}\\right};
+\end{tikzpicture}\end{adjustbox}%

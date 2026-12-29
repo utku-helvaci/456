@@ -1,0 +1,10 @@
+{\footnotesize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}@{}l>{\centering\arraybackslash}p{1.9cm}>{\centering\arraybackslash}p{3.6cm}>{\centering\arraybackslash}p{3.4cm}>{\centering\arraybackslash}p{3.4cm}@{}@{}}\toprule
+\textbf{Attack} & \textbf{ciphertext} & \textbf{some pairs (plaintext, ciphertext)} & \textbf{ciphertext of an own plaintext} & \textbf{plaintext of an own ciphertext}\\
+\midrule
+Ciphertext only & \good{yes} & \leavevmode\muted{--} & \leavevmode\muted{--} & \leavevmode\muted{--}\\
+Known plaintext & \good{yes} & \good{yes} & \leavevmode\muted{--} & \leavevmode\muted{--}\\
+Chosen plaintext & \good{yes} & \leavevmode\muted{--} & \good{yes} & \leavevmode\muted{--}\\
+Chosen ciphertext & \good{yes} & \leavevmode\muted{--} & \leavevmode\muted{--} & \good{yes}\\
+Chosen text & \good{yes} & \leavevmode\muted{--} & \good{yes} & \good{yes}\\
+\bottomrule
+\end{tabular}}%

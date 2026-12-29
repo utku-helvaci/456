@@ -1,0 +1,25 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-bad,line width=1pt,rounded corners=1mm,fill=white] (-.12,-.44) rectangle (10.92,.92);
+\node[small,anchor=south west,text=c-bad] at (-.1,.40) {A\{\dots\} = signed with the \textbf{private} key of A};
+\draw[draw=c-line,fill=k5] (0.00,-.31) rectangle (1.90,.33);
+\node[font=\small] at (0.95,.01) {$t_A$};
+\node[lab,anchor=north,text width=1.78cm,font=\scriptsize] at (0.95,-.62) {\hyphenpenalty=10000 timestamp: until when the message is valid};
+\draw[draw=c-line,fill=k1] (1.90,-.31) rectangle (3.80,.33);
+\node[font=\small] at (2.85,.01) {$r_A$};
+\node[lab,anchor=north,text width=1.78cm,font=\scriptsize] at (2.85,-.62) {\hyphenpenalty=10000 nonce: a new random number};
+\draw[draw=c-line,fill=k2] (3.80,-.31) rectangle (5.70,.33);
+\node[font=\small] at (4.75,.01) {$ID_B$};
+\node[lab,anchor=north,text width=1.78cm,font=\scriptsize] at (4.75,-.62) {\hyphenpenalty=10000 for whom: the name of B};
+\draw[draw=c-line,fill=c-soft] (5.70,-.31) rectangle (7.90,.33);
+\node[font=\small] at (6.80,.01) {$sgnData$};
+\node[lab,anchor=north,text width=2.08cm,font=\scriptsize] at (6.80,-.62) {\hyphenpenalty=10000 any other data (optional)};
+\draw[draw=c-line,fill=k4] (7.90,-.31) rectangle (10.80,.33);
+\node[font=\small] at (9.35,.01) {$E_{P_B}[K_{AB}]$};
+\node[lab,anchor=north,text width=2.78cm,font=\scriptsize] at (9.35,-.62) {\hyphenpenalty=10000 a session key, locked with the public key of B (optional)};
+\pic at (-1.75,0) {person};
+\node[who,anchor=north] at (-1.75,-.42) {A};
+\pic at (12.55,0) {server};
+\node[who,anchor=north] at (12.55,-.42) {B};
+\draw[msg] (-1.2,0)--(-.2,0);
+\draw[msg] (11.00,0)--(12.00,0);
+\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,22 @@
+\begin{steps}{2}
+\step{With SYN cookies: step 1 and 2}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Client};
+\pic at (7.40,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (7.40,-0.42) {Server};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (7.40,-0.95){\strut keeps \textbf{nothing}};
+\draw[msg] (0.62,0.74)--(6.78,0.74);
+\node[small,anchor=south] at (3.70,0.76) {SYN, seq $=x$};
+\draw[msgok] (6.78,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (3.70,0.14) {SYN-ACK, seq $=$ \now{cookie}, ack $=x+1$};
+\end{tikzpicture}\end{adjustbox}\capt{cookie = a number computed from addresses, ports, time and a secret}}
+\step{Step 3}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Client};
+\pic at (6.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (6.00,-0.42) {Server};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (6.00,-0.95){\strut computes the cookie again: \good{ok}, open};
+\draw[msgread] (0.62,0.12)--(5.38,0.12);
+\node[small,anchor=south] at (3.00,0.14) {ACK, ack $=$ \now{cookie} $+1$};
+\end{tikzpicture}\end{adjustbox}\capt{A real client sends the cookie back. The false addresses never do.}}
+\end{steps}%

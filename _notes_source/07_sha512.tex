@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{07}{SHA-512}{Any message goes in. A fingerprint of 512 bits comes out.}
+  {SHA512\_Part1 and Part2 (Stallings, pages 353--364), SHA-512 example (``abc''), midterm problem session 27.10.2025}
+
+\section{What is a hash function?}
+\cfig{07_machine}
+\begin{plainbox}
+A hash is a \textbf{fingerprint} of a message. The same message always gives the same fingerprint. Change one bit, and the fingerprint is completely different. From the fingerprint nobody can go back to the message.
+\end{plainbox}
+
+\noindent
+\side{.32}{One way}{\begin{tikzpicture}\node[tag=c-read](m) at (0,0){message};\node[tag=c-good](h) at (3.1,0){hash};
+  \draw[msgok] ([yshift=1.2mm]m.east)--node[tiny,above]{easy}([yshift=1.2mm]h.west);\draw[msgbad,dashed] ([yshift=-1.2mm]h.west)--node[tiny,below]{$2^{512}$ tries}([yshift=-1.2mm]m.east);\end{tikzpicture}\capt{Nobody can find a message for a given hash.}}\hfill
+\side{.32}{No two messages with one hash}{\begin{tikzpicture}\node[tag=c-read](a) at (0,.36){$M$};\node[tag=c-read](b) at (0,-.36){$M'$};\node[tag=c-good](h) at (2.8,0){same hash};
+  \draw[msgbad,dashed] (a.east)--(h.west);\draw[msgbad,dashed] (b.east)--(h.west);\node[tiny,anchor=north west] at (1.1,-.34){$2^{256}$ tries};\end{tikzpicture}\capt{Such a pair is called a \textbf{collision}.}}\hfill
+\side{.32}{Every bit counts}{\begin{tikzpicture}\node[tag=c-read](m) at (0,0){1 bit changed};\node[tag=c-good](h) at (3.38,0){$\approx 256$ of 512};\draw[msg] (m)--(h);\end{tikzpicture}\capt{About half of the output bits change. This is the \textbf{avalanche effect}.}}
+
+\vspace{2mm}
+\textbf{Where we need it:} digital signatures (sign the short hash, not the long message), passwords (store the hash, not the password), and to see if a file was changed.
+
+\section{Words we need}
+\cfig{07_sizes}
+\cfig{07_hex}
+
+\textbf{Six small operations.} SHA-512 does them with 64 bits. Here are 8 bits, so that you can see them:
+
+\fig{07_ops}
+\begin{keybox}
+In SHA-512 the limit of ``$+$'' is $2^{64}$: \textbf{addition modulo $2^{64}$}. Add two 64-bit words and throw the carry on the left away. The result is again 64 bits long.
+\end{keybox}
+
+\section{The SHA family}
+\noindent\begin{minipage}[c]{.68\linewidth}\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+\textbf{Name} & \textbf{message smaller than} & \textbf{block} & \textbf{word} & \textbf{hash}\\\midrule
+SHA-1 & $2^{64}$ bits & 512 & 32 & 160\\
+SHA-224,\enspace SHA-256 & $2^{64}$ & 512 & 32 & 224,\enspace 256\\
+SHA-384 & $2^{128}$ & 1024 & 64 & 384\\
+\rowcolor{c-goodbg}\textbf{SHA-512} & $\mathbf{2^{128}}$ & \textbf{1024} & \textbf{64} & \textbf{512}\\
+SHA-512/224,\enspace SHA-512/256 & $2^{128}$ & 1024 & 64 & 224,\enspace 256\\\bottomrule
+\end{tabular}\end{minipage}\hfill
+\begin{minipage}[c]{.29\linewidth}\small\raggedright
+Made by \textbf{NIST} (USA). SHA-0 1993, SHA-1 1995, SHA-2 2002.\par
+\textbf{SHA-2} = all lines below SHA-1. SHA-1 has only 160 bits and is not safe any more.
+\end{minipage}
+
+\section{The whole picture}
+The message is cut into blocks of 1024 bits. Each block goes through the same machine \textbf{F}, one after the other.
+\cfig{07_whole}
+\begin{methodbox}[SHA-512 in five steps]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item \textbf{Padding.} Add one bit 1, then zeros, until the length is $896 \pmod{1024}$. Always add at least one bit.
+\item \textbf{Length.} Add the length $L$ of the original message as a number with 128 bits. Now the length is $N\cdot1024$.
+\item \textbf{Buffer.} Put the start values $H_0$ into eight registers $a,b,c,d,e,f,g,h$ (64 bits each).
+\item \textbf{80 rounds.} For every block $M_i$: 80 rounds change $a\dots h$. Then add the old values: $H_i=H_{i-1}+abcdefgh$.
+\item \textbf{Output.} $H_N$ is the hash.
+\end{enumerate}
+\end{methodbox}
+\begin{keybox}
+\textbf{Names in the book:} this chain is an \textbf{iterated hash function} (Merkle). F is the \textbf{compression function}. The value that goes from block to block ($H_0,H_1,\dots$) is the \textbf{chaining variable}. $H_0$ is also called \textbf{IV} (initial value). ``$+$'' works on each of the eight words alone, modulo $2^{64}$.
+\end{keybox}
+
+\section{Steps 1 and 2: padding and length}
+\begin{formulabox}[How many padding bits?]
+\vspace{1mm}
+{\centering\large $\squig[.45cm][-14mm][3.6cm]{p}{number of padding bits, from 1 to 1024}\;=\;896-(\squig[.45cm][6mm][5.4cm]{L\bmod 1024}{bits of the message in its last block})$\qquad{\normalsize if $p\le0$: add 1024}\par}
+\vspace{1mm}
+\end{formulabox}
+
+\problem[9cm]{The message ``abc''}{SHA-512 example, page 362}
+a = \texttt{61}, b = \texttt{62}, c = \texttt{63} (hex), so $L=3\cdot8=24$ bits. Then $p=896-24=\mathbf{872}$: a single 1 and 871 zeros.\par
+\rd{Blue} = the message, \now{orange} = padding, \good{green} = the length. The small number is the number of the word.
+\cfig{07_block_abc}
+\textbf{Why \texttt{80}?} The padding starts with 1000\,0000, and that is \texttt{80} in hex. \textbf{Why \texttt{18}?} $24=1\cdot16+8$, and that is \texttt{18} in hex.
+
+\problem[11cm]{How many padding bits, how many blocks?}{midterm session 2025, Q22; the lengths are own examples}
+The pictures are to scale. A black line = the end of a block.
+
+\fig{07_pad_cases}
+\begin{trapbox}
+$L=896$ looks finished, but padding is \textbf{always} added. So $p=1024$, and there are 2 blocks. With $L=895$ exactly one bit fits.
+\end{trapbox}
+
+\section{Step 3: the start values}
+$a\dots h$ are not secret and not random. Take the first eight prime numbers. Take the square root. Write it in hex. The first 64 bits \textbf{after the point} are the start value.
+\cfig{07_h0}
+
+\section{Step 4: the 80 rounds}
+\cfig{07_rounds80}
+\textbf{$K_t$}: 80 fixed numbers. They are made like $H_0$, but with the \textbf{cube roots} of the first \textbf{80} primes. Example: $\sqrt[3]{2}=1.2599\dots$ gives $K_0$ = \texttt{428a2f98d728ae22}. They break every pattern in the message.
+
+\subsection{Where do the 80 words \texorpdfstring{$W_t$}{Wₜ} come from?}
+\textbf{$t=0\dots15$:} $W_t$ is simply word number $t$ of the block. \textbf{$t=16\dots79$:} each new word is made from four older ones.
+\cfig{07_window}
+\begin{formulabox}[The message schedule]
+{\centering\large $W_t=\sigma_1(W_{t-2})+W_{t-7}+\sigma_0(W_{t-15})+W_{t-16}$\par}\vspace{1.5mm}
+$\sigma_0(x)=\mathrm{ROTR}^{1}(x)\xor\mathrm{ROTR}^{8}(x)\xor\mathrm{SHR}^{7}(x)$\hfill
+$\sigma_1(x)=\mathrm{ROTR}^{19}(x)\xor\mathrm{ROTR}^{61}(x)\xor\mathrm{SHR}^{6}(x)$
+\end{formulabox}
+
+\problem[9cm]{The first new words of ``abc''}{continues Problem 7.1}
+$W_0$ = \texttt{6162638000000000}, $W_{15}$ = \texttt{18}, all others are 0.
+
+\fig{07_w16}
+\textbf{So it goes on.} After a few words nothing is 0 any more:
+\cfig{07_wall}
+
+\subsection{One round}
+\cfig{07_round}
+\begin{formulabox}[The round function]
+{\centering\large $T_1=h+\mathrm{Ch}(e,f,g)+\Sigma_1(e)+W_t+K_t$\qquad\qquad $T_2=\Sigma_0(a)+\mathrm{Maj}(a,b,c)$\par}\vspace{1.5mm}
+{\centering $h\leftarrow g,\enspace g\leftarrow f,\enspace f\leftarrow e,\enspace$ \now{$e\leftarrow d+T_1$}$,\enspace d\leftarrow c,\enspace c\leftarrow b,\enspace b\leftarrow a,\enspace$ \now{$a\leftarrow T_1+T_2$}\par}\vspace{1.5mm}
+$\Sigma_0(a)=\mathrm{ROTR}^{28}(a)\xor\mathrm{ROTR}^{34}(a)\xor\mathrm{ROTR}^{39}(a)$\hfill
+$\Sigma_1(e)=\mathrm{ROTR}^{14}(e)\xor\mathrm{ROTR}^{18}(e)\xor\mathrm{ROTR}^{41}(e)$
+\end{formulabox}
+\Needspace{6cm}
+\textbf{Two functions look at three words, bit by bit:}
+
+\fig{07_chmaj}
+{\centering $\mathrm{Ch}(e,f,g)=(e\text{ AND }f)\xor(\text{NOT }e\text{ AND }g)$\qquad $\mathrm{Maj}(a,b,c)=(a\text{ AND }b)\xor(a\text{ AND }c)\xor(b\text{ AND }c)$\par}
+
+\problem[10cm]{Rounds 0 and 1 of ``abc'' with all numbers}{SHA-512 example, page 364}
+\textbf{Round 0.} The registers hold the start values. $W_0$ comes from the message, $K_0$ from the list.
+
+\fig{07_round0}
+The other six only move: $b\leftarrow a$, $c\leftarrow b$, $d\leftarrow c$, $f\leftarrow e$, $g\leftarrow f$, $h\leftarrow g$.
+
+\fig{07_round1}
+\Needspace{6cm}
+\textbf{The registers now.} Only $a$ and $e$ are new. Look how the others slide down:
+\cfig{07_after}
+
+\section{Step 5: add and output}
+\problem[9cm]{The hash of ``abc''}{SHA-512 example, page 364}
+After round 79 add the start values, each line alone, modulo $2^{64}$. ``abc'' has only one block, so $H_1$ is the hash.
+\cfig{07_final}
+{\centering\answer{\small\begin{tabular}{@{}l@{}}\fig{07_digest_abc}\end{tabular}}\par}
+\vspace{1mm}\checked{the library \texttt{hashlib} gives the same 128 digits.}
+
+\problem[8cm]{Change one bit: ``cbc''}{SHA-512 example, page 364}
+a = 0110\,00\now{0}1, c = 0110\,00\now{1}1: only one bit of the message is different. The new hash:
+
+{\centering{\small\begin{tabular}{@{}l@{}}\fig{07_digest_cbc}\end{tabular}}\par}\vspace{1mm}
+Compare it with the hash of ``abc''. Each small square is one of the 512 bits. \now{Orange} = different.
+\cfig{07_avalanche}
+{\centering\answer{\textbf{253} of 512 bits are different, almost exactly half.}\par}
+
+\examsection
+\qa{SHA-512 padding?}{midterm session 2025, Q22}{%
+Add a single \textbf{1} bit and then \textbf{0} bits until the length is \textbf{896 mod 1024}. Padding is always added, from 1 to 1024 bits. Then add the length of the original message as a \textbf{128-bit} number. Now the length is a multiple of 1024.}
+\qa{Which message sizes are allowed? Why must the length be 896 mod 1024 after the padding? What happens if the length of the message is already divisible by 1024?}{sessions 2.1.2023 and 25.12.2023}{%
+Every size below $2^{128}$ bits, because the length is stored as a 128-bit number. $1024-896=128$: exactly the place for this number at the end of the last block. If the length is divisible by 1024, we \textbf{still pad}: 896 padding bits and the 128 bits of the length. This is one more block.}
+\qa{What two inputs does each block in the chain have? What is the result?}{sessions 2.1.2023 and 25.12.2023}{%
+(1) The 1024 bits of the message block $M_i$. (2) The 512-bit output $H_{i-1}$ of the block before; the first block takes the IV $H_0$. The output of the last block, $H_N$, is the hash (512 bits).}
+\qa{Buffer initialization?}{midterm session 2025, Q22}{%
+The buffer has \textbf{eight 64-bit registers} $a,b,\dots,h$, together 512 bits. Start values: the first 64 bits of the \textbf{fraction parts of the square roots of the first eight primes} (2, 3, 5, 7, 11, 13, 17, 19).}
+\qa{Elementary function, 80-round structure, use of the words $W_i$ and the constants $K_i$?}{midterm session 2025, Q22}{%
+For each 1024-bit block there are \textbf{80 rounds}. Round $t$ takes the 512-bit buffer, one word $W_t$ (made from the block) and one constant $K_t$ (from the cube roots of the first 80 primes). $T_1=h+\mathrm{Ch}(e,f,g)+\Sigma_1(e)+W_t+K_t$ and $T_2=\Sigma_0(a)+\mathrm{Maj}(a,b,c)$. New $a=T_1+T_2$, new $e=d+T_1$, the other six registers only move by one place. After round 79 the result is \textbf{added to $H_{i-1}$} modulo $2^{64}$, word by word.}
+\qa{How are the words $W_i$ generated?}{midterm session 2025, Q23}{%
+$W_0\dots W_{15}$ are the 16 words of the block. For $t\ge16$: $W_t=\sigma_1(W_{t-2})+W_{t-7}+\sigma_0(W_{t-15})+W_{t-16}$ (mod $2^{64}$), with $\sigma_0=\mathrm{ROTR}^1\xor\mathrm{ROTR}^8\xor\mathrm{SHR}^7$ and $\sigma_1=\mathrm{ROTR}^{19}\xor\mathrm{ROTR}^{61}\xor\mathrm{SHR}^6$.}
+\qa{How hard is it to break SHA-512?}{SHA512\_Part2, page 362}{%
+Two messages with the same hash (\textbf{collision}): about $2^{256}$ tries. A message for a \textbf{given} hash: about $2^{512}$ tries.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item The length that is added is the length \textbf{before} the padding, in \textbf{bits}, not in letters.
+\item Padding is never 0 bits. $L=896$ gives 1024 padding bits.
+\item Big sigma $\Sigma$ belongs to the round ($a$ and $e$). Small sigma $\sigma$ belongs to the words $W_t$ and has a \textbf{shift} SHR.
+\item After the 80 rounds: do not forget to \textbf{add} $H_{i-1}$.
+\end{itemize}
+\end{trapbox}
+\begin{keybox}
+\textbf{Two printing mistakes in SHA512\_Part2.} Page 360 says ``one 512-bit block'': a block has \textbf{1024} bits. Page 361 says that $W_t$ is ``the circular left shift by one bit of the XOR'' of four words: that is SHA-1. In SHA-512 the four words are \textbf{added}, as in the formula on the same page.
+\end{keybox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{Sizes} & block 1024 bits, word 64 bits, hash 512 bits, length field 128 bits\\
+\textbf{Padding} & 1 and then zeros up to $896 \bmod 1024$; from 1 to 1024 bits\\
+\textbf{Start values} & square roots of the first 8 primes\quad(\textbf{$K_t$}: cube roots of the first 80 primes)\\
+\textbf{Words} & $W_0\dots W_{15}$ from the block, then $W_t$ from the words 2, 7, 15 and 16 places back\\
+\textbf{Round} & new $a=T_1+T_2$, new $e=d+T_1$, six registers only move\\
+\textbf{End of a block} & $H_i=H_{i-1}+abcdefgh$ (mod $2^{64}$, word by word)\\
+\textbf{Strength} & collision $2^{256}$, one way $2^{512}$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

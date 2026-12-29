@@ -1,0 +1,18 @@
+\begin{steps}{3}
+\step{1. You type a name}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\node[tag=c-now,anchor=west] at (.7,.05){http://\textbf{www.example.com}};
+\end{tikzpicture}\end{adjustbox}\capt{People remember names.}}
+\step{2. DNS gives the number}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {you};
+\pic at (4.00,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (4.00,-0.42) {DNS server};
+\draw[msg] (0.62,0.74)--(3.38,0.74);
+\node[small,anchor=south] at (2.00,0.76) {www.example.com?};
+\draw[msgok] (3.38,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (2.00,0.14) {\textbf{208.77.188.166}};
+\end{tikzpicture}\end{adjustbox}}
+\step{3. Now the computer can connect}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\draw[msgok] (.5,0)--node[small,above]{to 208.77.188.166}(3.6,0);\pic at (4.1,0){server};
+\end{tikzpicture}\end{adjustbox}\capt{IP packets need an IP address.}}
+\end{steps}%

@@ -1,0 +1,5 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\node[flow](a) at (0,0){Somebody uses\\a system};\node[draw=c-now,fill=c-nowbg,diamond,aspect=2.0,font=\footnotesize,inner sep=1pt,align=center](q) at (4.0,0){with\\permission?};
+\draw[msg] (a)--(q);\node[tag=c-good,anchor=west,align=left](y) at (7.2,1.0){\textbf{no crime}: an employee at work, a password given by\\the family, a technician with a service contract};
+\node[tag=c-bad,anchor=west,align=left](n) at (7.2,-1.0){\textbf{Article 243}};\draw[msgok] (q.north)|-node[tiny,above,pos=.75]{yes}(y);\draw[msgbad] (q.south)|-node[tiny,above,pos=.75]{no}(n);\end{tikzpicture}\end{adjustbox}%

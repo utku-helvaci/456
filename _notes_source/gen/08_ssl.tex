@@ -1,0 +1,51 @@
+\begin{steps}{2}
+\step{Before: what each side has}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {C: browser};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut public keys of the CAs};
+\pic at (5.20,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.20,-0.42) {S: server};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.20,-0.95){\strut $P_S$, $R_S$, its certificate};
+\end{tikzpicture}\end{adjustbox}\capt{The keys of the CAs came with the browser.}}
+\step{Step 1: the certificate, not hidden}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {C: browser};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut certificate of S};
+\pic at (5.20,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.20,-0.42) {S: server};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.20,-0.95){\strut $P_S$, $R_S$, its certificate};
+\draw[msg] (4.58,0.62)--(0.62,0.62);
+\node[small,anchor=south] at (2.60,0.64) {certificate: ``S has key $P_S$''};
+\end{tikzpicture}\end{adjustbox}\capt{Everybody may read it. It is signed by the CA.}}
+\step{Step 2: C checks the certificate}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {C: browser};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut signature of the CA: \good{ok}};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-1.47){\strut date: \good{ok}};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-1.98){\strut not cancelled: \good{ok}};
+\pic at (5.20,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.20,-0.42) {S: server};
+\end{tikzpicture}\end{adjustbox}\capt{Now C knows: $P_S$ really belongs to S.}}
+\step{Step 3: C makes a session key $K$}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {C: browser};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $K$};
+\pic at (5.20,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.20,-0.42) {S: server};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.20,-0.95){\strut $D_{R_S}$ gives $K$};
+\draw[msg] (0.62,0.12)--(4.58,0.12);
+\node[small,anchor=south] at (2.60,0.14) {$E_{P_S}[K]$};
+\end{tikzpicture}\end{adjustbox}\capt{Locked with the \rd{public} key of S. Only S has the private key $R_S$.}}
+\step[raster multicolumn=2]{After: both talk with $K$}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {C: browser};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $K$};
+\pic at (5.20,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.20,-0.42) {S: server};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.20,-0.95){\strut $K$};
+\draw[msgok] (0.62,1.24)--(4.58,1.24);
+\node[small,anchor=south] at (2.60,1.26) {$E_K$[ password, card number, \dots{} ]};
+\draw[msgok] (4.58,0.62)--(0.62,0.62);
+\node[small,anchor=south] at (2.60,0.64) {$E_K$[ page ]};
+\end{tikzpicture}\end{adjustbox}\capt{Fast symmetric encryption. S can now ask C for a password.}}
+\end{steps}%

@@ -1,0 +1,17 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[fill=c-line!60,draw=c-line,line width=0.5pt] (-0.875,0.275) rectangle (0.875,-0.275);
+\draw[fill=c-line!60,draw=c-line,line width=0.5pt] (0.875,0.275) rectangle (2.625,-0.275);
+\draw[fill=k2,draw=c-line,line width=0.5pt] (2.625,0.275) rectangle (4.375,-0.275);
+\draw[fill=k2,draw=c-line,line width=0.5pt] (4.375,0.275) rectangle (6.125,-0.275);
+\draw[fill=c-line!60,draw=c-line,line width=0.5pt] (6.125,0.275) rectangle (7.875,-0.275);
+\draw[fill=c-line!60,draw=c-line,line width=0.5pt] (7.875,0.275) rectangle (9.625,-0.275);
+\node[font=\small\bfseries,inner sep=0pt] at (0.000,-0.000){$b_1$};
+\node[font=\small\bfseries,inner sep=0pt] at (1.750,-0.000){$b_2$};
+\node[font=\small\bfseries,inner sep=0pt] at (3.500,-0.000){$b_3$};
+\node[font=\small\bfseries,inner sep=0pt] at (5.250,-0.000){$b_4$};
+\node[font=\small\bfseries,inner sep=0pt] at (7.000,-0.000){$b_5$};
+\node[font=\small\bfseries,inner sep=0pt] at (8.750,-0.000){$b_6$};
+\draw[c-mute,line width=.8pt] (-0.79,-.36)--(-0.79,-.48)--(2.54,-.48)--(2.54,-.36);\node[small,anchor=north,text=c-ink] at (0.88,-.5){end bits: shared\\with the S-box before};
+\draw[c-good,line width=.8pt] (2.71,-.36)--(2.71,-.48)--(6.04,-.48)--(6.04,-.36);\node[small,anchor=north,text=c-good] at (4.38,-.5){middle bits:\\only this S-box};
+\draw[c-mute,line width=.8pt] (6.21,-.36)--(6.21,-.48)--(9.54,-.48)--(9.54,-.36);\node[small,anchor=north,text=c-ink] at (7.88,-.5){end bits: shared\\with the next S-box};
+\end{tikzpicture}\end{adjustbox}%

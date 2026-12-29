@@ -1,0 +1,25 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[draw=c-mute,fill=c-readbg,line width=.7pt,minimum width=2.2cm,minimum height=.62cm,font=\footnotesize] (o0) at (0.00,0){$w_{0}$};
+\node[circle,draw=c-now,line width=1pt,inner sep=.4mm,font=\footnotesize] (x0) at (0.00,-1.75){$\oplus$};
+\node[draw=c-good,fill=c-goodbg,line width=.8pt,minimum width=2.2cm,minimum height=.62cm,font=\footnotesize] (n0) at (0.00,-3.0){$w_{4}$};
+\draw[msgread] (o0)--(x0);\draw[msgok] (x0)--(n0);
+\node[draw=c-mute,fill=c-readbg,line width=.7pt,minimum width=2.2cm,minimum height=.62cm,font=\footnotesize] (o1) at (4.30,0){$w_{1}$};
+\node[circle,draw=c-now,line width=1pt,inner sep=.4mm,font=\footnotesize] (x1) at (4.30,-1.75){$\oplus$};
+\node[draw=c-good,fill=c-goodbg,line width=.8pt,minimum width=2.2cm,minimum height=.62cm,font=\footnotesize] (n1) at (4.30,-3.0){$w_{5}$};
+\draw[msgread] (o1)--(x1);\draw[msgok] (x1)--(n1);
+\node[draw=c-mute,fill=c-readbg,line width=.7pt,minimum width=2.2cm,minimum height=.62cm,font=\footnotesize] (o2) at (8.60,0){$w_{2}$};
+\node[circle,draw=c-now,line width=1pt,inner sep=.4mm,font=\footnotesize] (x2) at (8.60,-1.75){$\oplus$};
+\node[draw=c-good,fill=c-goodbg,line width=.8pt,minimum width=2.2cm,minimum height=.62cm,font=\footnotesize] (n2) at (8.60,-3.0){$w_{6}$};
+\draw[msgread] (o2)--(x2);\draw[msgok] (x2)--(n2);
+\node[draw=c-mute,fill=c-readbg,line width=.7pt,minimum width=2.2cm,minimum height=.62cm,font=\footnotesize] (o3) at (12.90,0){$w_{3}$};
+\node[circle,draw=c-now,line width=1pt,inner sep=.4mm,font=\footnotesize] (x3) at (12.90,-1.75){$\oplus$};
+\node[draw=c-good,fill=c-goodbg,line width=.8pt,minimum width=2.2cm,minimum height=.62cm,font=\footnotesize] (n3) at (12.90,-3.0){$w_{7}$};
+\draw[msgread] (o3)--(x3);\draw[msgok] (x3)--(n3);
+\draw[msg] (n0.east)--++(.42,0)|-(x1.west);
+\draw[msg] (n1.east)--++(.42,0)|-(x2.west);
+\draw[msg] (n2.east)--++(.42,0)|-(x3.west);
+\node[draw=c-now,fill=c-nowbg,line width=1pt,rounded corners=1mm,minimum width=.8cm,minimum height=.62cm,font=\bfseries] (g) at (-2.15,-1.75){$g$};
+\draw[msg] (o3.south)--++(0,-.45)-|(g.north);\draw[msg] (g)--(x0);
+\node[tiny,anchor=south west] at (.35,-.74){$w_3$ goes through $g$};
+\node[tiny,anchor=west] at (14.2,0){old round key};\node[tiny,anchor=west] at (14.2,-3){next round key};
+\end{tikzpicture}\end{adjustbox}%

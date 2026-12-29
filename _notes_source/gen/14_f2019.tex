@@ -1,0 +1,10 @@
+{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}c@{\hspace{6mm}}c@{\hspace{4mm}}c@{\hspace{4mm}}c@{\hspace{6mm}}c@{\hspace{6mm}}c@{\hspace{6mm}}c@{\hspace{6mm}}l@{}}\toprule
+\textbf{Bit} & \textbf{$b$} & \textbf{$c$} & \textbf{$d$} & \textbf{$b\wedge c$} & \textbf{$\bar b\wedge d$} & \textbf{$F=(b\wedge c)\vee(\bar b\wedge d)$} & \textbf{short way}\\
+\midrule
+1 & \now{1} & \rd{0} & \muted{1} & $1\wedge0=0$ & $0\wedge1=0$ & $0\vee0=\mathbf{0}$ & $b=1$: take $c=0$\\
+2 & \now{1} & \rd{0} & \muted{1} & $1\wedge0=0$ & $0\wedge1=0$ & $0\vee0=\mathbf{0}$ & $b=1$: take $c=0$\\
+3 & \now{0} & \muted{1} & \rd{1} & $0\wedge1=0$ & $1\wedge1=1$ & $0\vee1=\mathbf{1}$ & $b=0$: take $d=1$\\
+4 & \now{1} & \rd{0} & \muted{0} & $1\wedge0=0$ & $0\wedge0=0$ & $0\vee0=\mathbf{0}$ & $b=1$: take $c=0$\\
+5 & \now{0} & \muted{1} & \rd{1} & $0\wedge1=0$ & $1\wedge1=1$ & $0\vee1=\mathbf{1}$ & $b=0$: take $d=1$\\
+\bottomrule
+\end{tabular}}%

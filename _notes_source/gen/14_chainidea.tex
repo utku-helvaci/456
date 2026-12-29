@@ -1,0 +1,23 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[draw=c-bad,fill=c-badbg,rounded corners=.6mm,minimum width=1.15cm,minimum height=.62cm,font=\small](p0) at (0.00,0){$p_0$};
+\node[draw=c-head,fill=white,rounded corners=.6mm,minimum width=1.15cm,minimum height=.62cm,font=\small](p1) at (2.25,0){$p_1$};
+\node[draw=c-head,fill=white,rounded corners=.6mm,minimum width=1.15cm,minimum height=.62cm,font=\small](p2) at (4.50,0){$p_2$};
+\node[draw=c-head,fill=white,rounded corners=.6mm,minimum width=1.15cm,minimum height=.62cm,font=\small](p3) at (6.75,0){$p_3$};
+\node[draw=c-head,fill=white,rounded corners=.6mm,minimum width=1.15cm,minimum height=.62cm,font=\small](p4) at (9.00,0){$p_4$};
+\node[draw=c-head,fill=white,rounded corners=.6mm,minimum width=1.15cm,minimum height=.62cm,font=\small](p5) at (11.25,0){$p_5$};
+\node[draw=c-head,fill=c-goodbg,rounded corners=.6mm,minimum width=1.15cm,minimum height=.62cm,font=\small](p6) at (13.50,0){$p_6$};
+\draw[msg] (p0)--node[tiny,above]{$h$}(p1);
+\draw[msg] (p1)--node[tiny,above]{$h$}(p2);
+\draw[msg] (p2)--node[tiny,above]{$h$}(p3);
+\draw[msg] (p3)--node[tiny,above]{$h$}(p4);
+\draw[msg] (p4)--node[tiny,above]{$h$}(p5);
+\draw[msg] (p5)--node[tiny,above]{$h$}(p6);
+\node[small,anchor=south,text=c-bad] at (p0.north){secret, random};\node[small,anchor=south,text=c-good] at (p6.north){stored at the server};
+\node[small] at (11.25,-.62){\rd{1st login}};
+\node[small] at (9.00,-.62){\rd{2nd login}};
+\node[small] at (6.75,-.62){\rd{3rd login}};
+\node[small] at (4.50,-.62){\rd{4th login}};
+\node[small] at (2.25,-.62){\rd{5th login}};
+\node[small] at (0.00,-.62){\bad{stop}};
+\draw[msgread] (11.8,-1.05)--node[small,below]{the passwords are used from right to left}(.2,-1.05);
+\end{tikzpicture}\end{adjustbox}%

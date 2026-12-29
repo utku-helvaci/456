@@ -1,0 +1,6 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[flow,minimum width=1.7cm] (p0) at (0.0,0){$11^{1}\to\mathbf{11}$};
+\node[flow,minimum width=1.7cm] (p1) at (4.3,0){$11^{2}\to\mathbf{4}$};
+\node[flow,minimum width=1.7cm] (p2) at (8.6,0){$11^{4}\to\mathbf{3}$};
+\draw[msg] (p0)--node[small,above]{square}node[small,below]{$11^2=121\to4$}(p1);\draw[msg] (p1)--node[small,above]{square}node[small,below]{$4^2=16\to3$}(p2);
+\end{tikzpicture}\end{adjustbox}%

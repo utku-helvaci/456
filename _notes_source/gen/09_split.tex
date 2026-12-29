@@ -1,0 +1,27 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[small,anchor=east] at (-.2,1.27){the message};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (2.30,1.00) rectangle (4.30,1.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (3.30,1.27) {HELLO};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (4.30,1.00) rectangle (6.30,1.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (5.30,1.27) {WOR};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (6.30,1.00) rectangle (8.30,1.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (7.30,1.27) {LD !};
+\draw[msgold] (3.30,.95)--(2.35,.35);
+\draw[msgold] (5.30,.95)--(6.75,.35);
+\draw[msgold] (7.30,.95)--(11.15,.35);
+\node[small,anchor=east] at (-.2,.02){the packets};
+\draw[draw=c-mute,fill=k5,line width=.6pt] (0.00,-0.25) rectangle (2.50,0.30);
+\node[font=\scriptsize,align=center,inner sep=0pt] at (1.25,0.03) {header: to F, no. 1};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (2.50,-0.25) rectangle (3.85,0.30);
+\node[font=\scriptsize,align=center,inner sep=0pt] at (3.17,0.03) {HELLO};
+\draw[draw=c-mute,fill=k5,line width=.6pt] (4.40,-0.25) rectangle (6.90,0.30);
+\node[font=\scriptsize,align=center,inner sep=0pt] at (5.65,0.03) {header: to F, no. 2};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (6.90,-0.25) rectangle (8.25,0.30);
+\node[font=\scriptsize,align=center,inner sep=0pt] at (7.58,0.03) {WOR};
+\draw[draw=c-mute,fill=k5,line width=.6pt] (8.80,-0.25) rectangle (11.30,0.30);
+\node[font=\scriptsize,align=center,inner sep=0pt] at (10.05,0.03) {header: to F, no. 3};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (11.30,-0.25) rectangle (12.65,0.30);
+\node[font=\scriptsize,align=center,inner sep=0pt] at (11.98,0.03) {LD !};
+\node[lab] at (1.25,-.75){\textbf{header}: where to, book-keeping};\draw[labar] (1.25,-.6)--(1.25,-.28);
+\node[lab] at (7.6,-.75){\textbf{payload}: the real information};\draw[labar] (7.6,-.6)--(7.6,-.28);
+\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,16 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\node[flow,fill=k1,minimum width=2.7cm] (L) at (0,0){$L_{i-1}$ (32 bits)};\node[flow,fill=k2,minimum width=2.7cm] (R) at (5,0){$R_{i-1}$ (32 bits)};
+\draw[c-name,dashed,rounded corners=1mm,line width=.9pt] (2.95,-.75) rectangle (7.05,-4.95);\node[font=\large\bfseries,text=c-name] at (3.3,-1.1){$F$};
+\node[flow,minimum width=2.4cm] (E) at (5,-1.3){\textbf{1.} E: 32 $\to$ 48};\node[circle,draw=c-head,line width=.8pt,inner sep=1pt,fill=white] (X) at (5,-2.3){$\oplus$};\node[small,anchor=east] at (4.65,-2.3){\textbf{2.}};
+\node[flow,minimum width=2.4cm] (S) at (5,-3.3){\textbf{3.} S-boxes: 48 $\to$ 32};\node[flow,minimum width=2.4cm] (P) at (5,-4.4){\textbf{4.} P: 32 $\to$ 32};
+\node[circle,draw=c-head,line width=.8pt,inner sep=1pt,fill=white] (Y) at (5,-5.55){$\oplus$};
+\node[flow,fill=k2,minimum width=2.7cm] (L1) at (0,-6.7){$L_i=R_{i-1}$};\node[flow,fill=k4,minimum width=2.7cm] (R1) at (5,-6.7){$R_i$};
+\draw[msg] (R)--(E);\draw[msg] (E)--(X);\draw[msg] (X)--(S);\draw[msg] (S)--(P);\draw[msg] (P)--(Y);\draw[msg] (Y)--(R1);
+\draw[msg] (L.south)--(0,-5.55)--(Y);\draw[msgok] (4.1,-.36)--(4.1,-.55)--(2.2,-.55)--(2.2,-6.1)--(0,-6.1)--(L1);
+\node[flow,fill=k5!60] (C) at (9.6,0){$C_{i-1}$ (28)};\node[flow,fill=k5!60] (D) at (12.6,0){$D_{i-1}$ (28)};
+\node[flow] (sc) at (9.6,-1.15){shift left};\node[flow] (sd) at (12.6,-1.15){shift left};\node[flow] (pc) at (11.1,-2.3){PC-2: 56 $\to$ 48};
+\node[flow,fill=k5!60] (C1) at (9.6,-6.7){$C_i$};\node[flow,fill=k5!60] (D1) at (12.6,-6.7){$D_i$};
+\draw[msgread] (C)--(sc);\draw[msgread] (D)--(sd);\draw[msgread] (sc)--(pc);\draw[msgread] (sd)--(pc);\draw[msgread] (pc)--(X);\node[small,text=c-read,anchor=south] at (7.68,-2.3){$K_i$};\node[small,text=c-read,anchor=north] at (7.68,-2.32){48 bits};
+\draw[msgread] (sc.west)--(8.3,-1.15)--(8.3,-5.8)--(9.6,-5.8)--(C1);\draw[msgread] (sd.east)--(13.9,-1.15)--(13.9,-5.8)--(12.6,-5.8)--(D1);
+\end{tikzpicture}\end{adjustbox}%

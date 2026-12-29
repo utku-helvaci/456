@@ -1,0 +1,53 @@
+\begin{steps}{2}
+\step{Before: one secret key with the KDS each}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {C: client};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $K_{C,KDS}$};
+\pic at (2.75,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (2.75,-0.42) {KDS};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.75,-0.95){\strut $K_{C,KDS}$};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.75,-1.47){\strut $K_{S,KDS}$};
+\pic at (5.50,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.50,-0.42) {S: server};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-0.95){\strut $K_{S,KDS}$};
+\end{tikzpicture}\end{adjustbox}\capt{KDS = key distribution server. Everybody trusts it.}}
+\step{M1: ``I want to talk to S''}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {C: client};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $K_{C,KDS}$};
+\pic at (2.75,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (2.75,-0.42) {KDS};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.75,-0.95){\strut makes $K_{sess}$};
+\pic at (5.50,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.50,-0.42) {S: server};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-0.95){\strut $K_{S,KDS}$};
+\draw[msg] (0.62,0.12)--(2.13,0.12);
+\node[small,anchor=south] at (1.38,0.14) {$(C,S)$};
+\end{tikzpicture}\end{adjustbox}\capt{M1 is not encrypted.}}
+\step{M2: a session key and a ticket}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {C: client};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $E_{K_{C,KDS}}[K_{sess},S,LT]$};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-1.47){\strut ticket};
+\pic at (2.75,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (2.75,-0.42) {KDS};
+\pic at (5.50,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.50,-0.42) {S: server};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-0.95){\strut $K_{S,KDS}$};
+\draw[msg] (2.13,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (1.38,0.14) {two items};
+\end{tikzpicture}\end{adjustbox}\capt{Ticket = $E_{K_{S,KDS}}[K_{sess},C,LT]$. C cannot open it. LT = life time.}}
+\step{M3: request, ticket, authenticator}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {C: client};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $K_{sess}$};
+\pic at (2.75,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (2.75,-0.42) {KDS};
+\pic at (5.50,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.50,-0.42) {S: server};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-0.95){\strut ticket $\to K_{sess},C$};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-1.47){\strut both say C: \good{ok}};
+\draw[msg] (0.62,0.62)--(4.88,0.62);
+\node[small,anchor=south] at (2.75,0.64) {request + ticket + $E_{K_{sess}}[C,TS]$};
+\end{tikzpicture}\end{adjustbox}\capt{Authenticator = $E_{K_{sess}}[C,TS]$, made new for every request. TS = time stamp.}}
+\end{steps}%

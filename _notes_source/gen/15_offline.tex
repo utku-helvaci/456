@@ -1,0 +1,11 @@
+\begin{steps}{3}
+\step{1. System offline: hash the files}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){db};\draw[msg] (.5,0)--(1.2,0);\node[tag=c-good,anchor=west] at (1.25,0){hash = \texttt{3A7C}};
+\end{tikzpicture}\end{adjustbox}\capt{The rootkit is not running now, so it cannot lie.}}
+\step{2. Online: hash again}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\draw[msg] (.5,0)--(1.2,0);\node[tag=c-bad,anchor=west] at (1.25,0){hash = \texttt{91E0}};
+\end{tikzpicture}\end{adjustbox}\capt{The same system files.}}
+\step{3. Compare}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tag=c-good] at (0,0){\texttt{3A7C}};\node[small] at (.95,0){$\neq$};\node[tag=c-bad] at (1.9,0){\texttt{91E0}};
+\end{tikzpicture}\end{adjustbox}\capt{Different: \bad{somebody changes these files}.}}
+\end{steps}%

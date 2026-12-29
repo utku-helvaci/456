@@ -1,0 +1,8 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[flow](a) at (0,0){a packet\\arrives};\node[flow](b) at (2.75,0){TTL := TTL $-$ 1};\node[draw=c-now,fill=c-nowbg,diamond,aspect=2,font=\footnotesize,inner sep=.5pt](c) at (5.75,0){TTL = 0?};
+\node[flow](d) at (8.95,0){new header\\checksum};\node[draw=c-now,fill=c-nowbg,diamond,aspect=2,font=\footnotesize,inner sep=.5pt,align=center](e) at (12.2,0){is it for one\\of my LANs?};
+\node[flow,draw=c-bad,fill=c-badbg](f) at (5.75,-1.75){\textbf{drop} it, tell the sender:\\ICMP ``time exceeded''};
+\node[flow,draw=c-good,fill=c-goodbg](g) at (10.4,-1.75){\textbf{deliver} it\\(ARP finds the MAC)};\node[flow,draw=c-read,fill=c-readbg](h) at (14.0,-1.75){\textbf{forward} it to the next\\router (routing table)};
+\draw[msg,draw=c-head] (a)--(b);\draw[msg,draw=c-head] (b)--(c);\draw[msg,draw=c-head] (c)--node[tiny,above]{no}(d);\draw[msg,draw=c-head] (d)--(e);
+\draw[msgbad] (c)--node[tiny,right]{yes}(f);\draw[msgok] (e.south)--++(0,-.25)-|node[tiny,pos=.25,above]{yes}(g);\draw[msgread] (e.south)--++(0,-.25)-|node[tiny,pos=.25,above]{no}(h);
+\end{tikzpicture}\end{adjustbox}%

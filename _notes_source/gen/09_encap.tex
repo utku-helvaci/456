@@ -1,0 +1,36 @@
+\begin{steps}{2}
+\step{1. Application layer: the data}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-mute,fill=k2,line width=.6pt] (5.55,0.00) rectangle (7.15,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (6.35,0.28) {GET page};
+\path (0,-.4) rectangle (8.25,.75);
+\end{tikzpicture}\end{adjustbox}\capt{The browser asks for a page.}}
+\step{2. Transport layer: + TCP header}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-mute,fill=k1,line width=.6pt] (3.70,0.00) rectangle (5.55,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (4.62,0.28) {TCP header};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (5.55,0.00) rectangle (7.15,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (6.35,0.28) {GET page};
+\path (0,-.4) rectangle (8.25,.75);
+\end{tikzpicture}\end{adjustbox}\capt{Port of the sender, port of the receiver, sequence number.}}
+\step{3. Network layer: + IP header}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-mute,fill=k5,line width=.6pt] (2.15,0.00) rectangle (3.70,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (2.92,0.28) {IP header};
+\draw[draw=c-mute,fill=k1,line width=.6pt] (3.70,0.00) rectangle (5.55,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (4.62,0.28) {TCP header};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (5.55,0.00) rectangle (7.15,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (6.35,0.28) {GET page};
+\path (0,-.4) rectangle (8.25,.75);
+\end{tikzpicture}\end{adjustbox}\capt{IP address of the sender, IP address of the receiver, TTL.}}
+\step{4. Link layer: + frame header and footer}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-mute,fill=k4,line width=.6pt] (0.00,0.00) rectangle (2.15,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (1.07,0.28) {Frame header};
+\draw[draw=c-mute,fill=k5,line width=.6pt] (2.15,0.00) rectangle (3.70,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (2.92,0.28) {IP header};
+\draw[draw=c-mute,fill=k1,line width=.6pt] (3.70,0.00) rectangle (5.55,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (4.62,0.28) {TCP header};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (5.55,0.00) rectangle (7.15,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (6.35,0.28) {GET page};
+\draw[draw=c-mute,fill=k4,line width=.6pt] (7.15,0.00) rectangle (8.25,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (7.70,0.28) {Footer};
+\path (0,-.4) rectangle (8.25,.75);
+\end{tikzpicture}\end{adjustbox}\capt{Two MAC addresses in front, the CRC-32 checksum at the end.}}
+\end{steps}%

@@ -1,0 +1,20 @@
+\begin{steps}{2}
+\step{The receiver gets the right message}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tag=c-read](m) at (0,.62){message $16$};
+\node[tag=c-now](s) at (0,-.62){signature $15$};
+\node[tag=c-good](a) at (3.7,.62){$h(16)=\mathbf{5}$};
+\node[tag=c-good](b) at (3.7,-.62){$15^{27}\bmod55=\mathbf{5}$};
+\draw[msgread] (m)--node[tiny,above]{hash}(a);\draw[msg] (s)--node[tiny,above]{public key}(b);
+\draw[line width=1pt,c-good,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (a)--(b);
+\node[small,anchor=west] at (3.85,0){\good{equal: valid}};
+\end{tikzpicture}\end{adjustbox}}
+\step{Somebody changed the message to 17}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tag=c-read](m) at (0,.62){message $17$};
+\node[tag=c-now](s) at (0,-.62){signature $15$};
+\node[tag=c-bad](a) at (3.7,.62){$h(17)=\mathbf{6}$};
+\node[tag=c-good](b) at (3.7,-.62){$15^{27}\bmod55=\mathbf{5}$};
+\draw[msgread] (m)--node[tiny,above]{hash}(a);\draw[msg] (s)--node[tiny,above]{public key}(b);
+\draw[line width=1pt,c-bad,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (a)--(b);
+\node[small,anchor=west] at (3.85,0){\bad{different: not valid}};
+\end{tikzpicture}\end{adjustbox}}
+\end{steps}%

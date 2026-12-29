@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{16}{Cybercrimes and Turkish Law}{Four articles of the Turkish Penal Code: go in (243), break (244), cards (245), tools (245/A).}
+  {the article linked on the course page: ``Turkish Cyber Crimes Law: Cybercrime Offences and Penalties in Turkey'' (advocateturkey.com, 8 May 2026)}
+\topicnote{\textbf{There are no slides for this topic.} The course page only links the article above. These notes retell it in short words and pictures. The old exams have no question about it yet, so the questions here are our own. (Notes for an exam, no legal advice.)}
+
+\section{Two kinds of cybercrime}
+\fig{16_two}
+Why does the difference matter? It decides which article is used, how high the penalty is, and what must be proved.
+
+\Needspace{5cm}
+\section{The four articles in one look}
+They are in the \textbf{Turkish Penal Code} (law no.\ 5237, short \textbf{TCK}).
+
+\fig{16_four}
+\begin{plainbox}[Remember it like a story]
+A thief \textbf{goes in} (243), \textbf{breaks} things (244), takes the \textbf{card} (245), and somebody sold the \textbf{tools} (245/A).
+\end{plainbox}
+
+\Needspace{10cm}
+\subsection{All penalties}
+\cfig{16_bars}
+{\footnotesize\textbf{Fine in days:} the judge fixes a number of days and an amount for one day. The fine is days $\times$ amount.\enspace\extralabel{extra}\par}
+
+\Needspace{8cm}
+\section{Article 243: go in without permission}
+\fig{16_243}
+If the system is one that people normally \textbf{pay} for, the penalty can be up to one half \textbf{lower}.
+
+\Needspace{4.5cm}
+\textbf{The key question is always: was there a permission?}
+\cfig{16_perm}
+
+\Needspace{6cm}
+\section{Article 244: stop the system or damage the data}
+\fig{16_244}
+\begin{keybox}
+\textbf{Increase by half:} multiply by 1.5. For the data case, 6 months to 3 years becomes 9 months to 4.5 years.
+\end{keybox}
+
+\Needspace{6cm}
+\textbf{243 or 244? The example with a former employee:}
+
+\fig{16_employee}
+
+\Needspace{6cm}
+\section{Article 245: bank and credit cards}
+Used very often in Turkey: stolen card numbers, false payment pages, card copying at cash machines (skimming), orders on the Internet.
+
+\fig{16_245}
+
+\Needspace{6cm}
+\section{Article 245/A: tools for cybercrime}
+\fig{16_tools}
+\textbf{What must be in the contract of a penetration test?} Which systems, when, which methods, what is forbidden, who gets the report, what happens with the data, secrecy.
+
+\Needspace{8cm}
+\section{Which article fits?}
+The law does not know the word ``phishing'' or ``ransomware''. It looks at \textbf{what was done}. Ask in this order:
+\cfig{16_decide}
+Often \textbf{several} answers are yes, because one attack can be several crimes.
+
+\problem[9.5cm]{Find the article}{own cases}
+\fig{16_cases}
+
+\Needspace{6cm}
+\section{Personal data: two sides}
+Names, phone numbers, e-mail and IP addresses, passwords, bank and health data are \textbf{personal data}. When a company loses them, there are two separate questions:
+\cfig{16_kvkk}
+\begin{itemize}
+\item \textbf{The attacker} is punished: TCK Articles 135 to 140 (crimes with personal data).
+\item \textbf{The company} can also get a fine, if it did not protect the data well enough (Law no.\ 6698, short \textbf{KVKK}).
+\end{itemize}
+
+\Needspace{6cm}
+\subsection{The laws in one table}
+{\centering\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}lll@{}}\toprule
+\textbf{Law no.} & \textbf{Name} & \textbf{What it is for}\\\midrule
+5237 & Turkish Penal Code (TCK) & the crimes and penalties: 243, 244, 245, 245/A\\
+5651 & Internet publications & remove content, block a web page\\
+6698 & Personal data protection (KVKK) & duties of companies with personal data\\
+6706 & International legal cooperation & crimes over several countries\\
+7545 & Cybersecurity Law, 19 March 2025 & protection against cyberattacks; Cyber Security Board\\\bottomrule
+\end{tabular}\par}
+\vspace{1mm}
+The \textbf{Criminal Procedure Code} says how the police and the court work, for example how they take a computer.
+
+\Needspace{8cm}
+\section{Digital evidence}
+Most cases are won or lost with evidence: logs, account activity, e-mail headers, bank records, copies of disks and phones, chat messages.
+
+\textbf{An IP address alone does not prove who it was:}
+
+\fig{16_ip}
+\textbf{A screenshot alone is weak, too:} it can be edited and has no metadata. Better: log files, bank records, answers of the provider, an expert report.
+
+\Needspace{6cm}
+\textbf{You are the victim. What first?}
+
+\fig{16_first}
+\textbf{Chain of custody} = it is always clear who had the evidence and that nobody changed it.
+
+\Needspace{5cm}
+\textbf{What can a suspect say?} (These points are checked in court.)
+\begin{itemize}
+\item I had permission, or the password was given to me.\enspace (no unlawful access)
+\item I was only inside, I changed nothing.\enspace (then 243 and not 244)
+\item The tool was for my work.\enspace (245/A needs a criminal purpose)
+\item It was not me: other people used the computer, the Wi-Fi, my account.
+\item I did not do it on purpose.\enspace (no intent)
+\end{itemize}
+
+\Needspace{5cm}
+\section{What should a company do?}
+{\footnotesize\renewcommand{\arraystretch}{1.35}\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+ & \textbf{Danger from outside} & \textbf{Danger from inside}\\\midrule
+Examples & ransomware, phishing, false invoices, DDoS, stolen customer data & employees without permission, deleted files after a dismissal, copied customer lists, misuse of admin rights\\\midrule
+Prepare & \multicolumn{2}{>{\raggedright\arraybackslash}p{14.5cm}@{}}{plan for an incident, rules for access, logging, training of the employees, backups, rules for suppliers, documented penetration tests}\\\bottomrule
+\end{tabularx}\par}\vspace{2mm}
+A company that ignores known holes, keeps no logs or hides a data leak can get into trouble itself.
+
+\examsection[Possible exam questions (our own)]
+\qa{What is cybercrime? Which two categories are there?}{own question}{%
+(1) Crimes \textbf{against an information system}: unauthorized access, disturbing a system, deleting or changing data (TCK 243, 244, 245, 245/A). (2) \textbf{Traditional crimes with digital tools}: fraud, threats, blackmail, insult, spreading private data.}
+\qa{What is the difference between Article 243 and Article 244? Give an example.}{own question}{%
+\textbf{243} punishes entering a system, or staying in it, without permission (up to 1 year or a fine). \textbf{244} punishes damage: stopping a system (1 to 5 years) or deleting, changing, locking or moving data (6 months to 3 years).\par
+\textbf{Example:} a former employee who only logs in: 243. If the same person deletes the customer records: 244.}
+\qa{When is the penalty of Article 244 higher?}{own question}{%
+\textbf{+ one half} if the target is a bank, a credit institution or a public institution. \textbf{2 to 6 years and a fine} if the person gets an unlawful benefit from it (and it is not already another crime).}
+\qa{Which three acts does Article 245 punish?}{own question}{%
+(1) Using the \textbf{card of another person} without consent: 3 to 6 years. (2) \textbf{Making or trading false cards}: 3 to 7 years. (3) \textbf{Using a false card}: 4 to 8 years. Each one also with a fine.}
+\qa{Is it a crime to have a hacking tool?}{own question}{%
+Yes, if it was made for cybercrime (245/A: 1 to 3 years and a fine; also for making, selling, buying or storing it). No, if it is used for legal work with a written permission, for example a penetration test. \textbf{Purpose and permission} decide.}
+\qa{Personal data of customers was stolen from a company. What must the company do?}{own question}{%
+Save the evidence and tell the \textbf{affected persons} and the \textbf{Personal Data Protection Board} as soon as possible (Law 6698, Art.\ 12(5)). It can get an administrative fine if its protection was not good enough.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item 243 needs \textbf{no} damage and \textbf{no} money. Only going in is already a crime.
+\item Listening to data transfers from outside belongs to \textbf{243}, not to 244.
+\item The highest prison penalty is for \textbf{using a false card} (up to 8 years).
+\item ``Phishing'' is not an article. Say which act was done.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{243} & enter or stay: up to 1 year or a fine; data lost: $\frac12$--2 years; listen: 1--3 years\\
+\textbf{244} & stop a system: 1--5 years; data: $\frac12$--3; bank or public: + half; profit: 2--6 years\\
+\textbf{245} & card of another person: 3--6 years; trade false cards: 3--7; use a false card: 4--8\\
+\textbf{245/A} & tools made for cybercrime: 1--3 years\\
+\textbf{Personal data} & TCK 135--140; tell the persons and the Board (6698, Art.\ 12(5))\\
+\textbf{Evidence} & change nothing, save the logs; an IP address or screenshot alone is not enough\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

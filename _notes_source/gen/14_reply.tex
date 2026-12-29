@@ -1,0 +1,28 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-bad,line width=1pt,rounded corners=1mm,fill=white] (-.12,-.44) rectangle (11.52,.92);
+\node[small,anchor=south west,text=c-bad] at (-.1,.40) {B\{\dots\} = signed with the \textbf{private} key of B};
+\draw[draw=c-line,fill=k5] (0.00,-.31) rectangle (1.60,.33);
+\node[font=\small] at (0.80,.01) {$t_B$};
+\node[lab,anchor=north,text width=1.48cm,font=\scriptsize] at (0.80,-.62) {\hyphenpenalty=10000 timestamp};
+\draw[draw=c-line,fill=k1] (1.60,-.31) rectangle (3.20,.33);
+\node[font=\small] at (2.40,.01) {$r_B$};
+\node[lab,anchor=north,text width=1.48cm,font=\scriptsize] at (2.40,-.62) {\hyphenpenalty=10000 new nonce of B};
+\draw[draw=c-line,fill=k2] (3.20,-.31) rectangle (4.80,.33);
+\node[font=\small] at (4.00,.01) {$ID_A$};
+\node[lab,anchor=north,text width=1.48cm,font=\scriptsize] at (4.00,-.62) {\hyphenpenalty=10000 for whom: A};
+\draw[draw=c-line,fill=c-nowbg] (4.80,-.31) rectangle (6.90,.33);
+\node[font=\small] at (5.85,.01) {$\mathbf{r_A}$};
+\node[lab,anchor=north,text width=1.98cm,font=\scriptsize] at (5.85,-.62) {\hyphenpenalty=10000 \textbf{the nonce of A comes back}: a fresh answer};
+\draw[draw=c-line,fill=c-soft] (6.90,-.31) rectangle (8.80,.33);
+\node[font=\small] at (7.85,.01) {$sgnData$};
+\node[lab,anchor=north,text width=1.78cm,font=\scriptsize] at (7.85,-.62) {\hyphenpenalty=10000 data (optional)};
+\draw[draw=c-line,fill=k4] (8.80,-.31) rectangle (11.40,.33);
+\node[font=\small] at (10.10,.01) {$E_{P_A}[K_{BA}]$};
+\node[lab,anchor=north,text width=2.48cm,font=\scriptsize] at (10.10,-.62) {\hyphenpenalty=10000 key, locked with the public key of A};
+\pic at (-1.75,0) {server};
+\node[who,anchor=north] at (-1.75,-.42) {B};
+\pic at (13.15,0) {person};
+\node[who,anchor=north] at (13.15,-.42) {A};
+\draw[msg] (-1.2,0)--(-.2,0);
+\draw[msg] (11.60,0)--(12.60,0);
+\end{tikzpicture}\end{adjustbox}%

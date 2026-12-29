@@ -1,0 +1,5 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person};\node[who,anchor=north] at (0,-.42){A};\pic at (12.6,0){server};\node[who,anchor=north] at (12.6,-.42){B};
+\draw[msg] (.6,.1)--node[small,above,pos=.25]{A, password \texttt{12}}(12.0,.1);\pic at (3.8,-.62){evil};\draw[msgbad] (3.8,.05)--(3.8,-.12);
+\node[small,anchor=west,text=c-bad] at (4.3,-.62){C reads the password \texttt{12} and can use it every day.};
+\end{tikzpicture}\end{adjustbox}%

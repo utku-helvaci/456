@@ -1,0 +1,18 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[flow,fill=k2,minimum height=1cm,text width=2cm] (a0) at (0.0,0){plaintext};\node[tiny,text=c-mute] at (0.0,-.78){the message};
+\node[flow,fill=c-soft,minimum height=1cm,text width=2cm] (a1) at (3.6,0){encryption\\algorithm};\node[tiny,text=c-mute] at (3.6,-.78){changes it};
+\draw[msg] (a0)--(a1);
+\node[flow,fill=k4,minimum height=1cm,text width=2cm] (a2) at (7.2,0){ciphertext};\node[tiny,text=c-mute] at (7.2,-.78){looks like noise};
+\draw[msg] (a1)--(a2);
+\node[flow,fill=c-soft,minimum height=1cm,text width=2cm] (a3) at (10.8,0){decryption\\algorithm};\node[tiny,text=c-mute] at (10.8,-.78){changes it back};
+\draw[msg] (a2)--(a3);
+\node[flow,fill=k2,minimum height=1cm,text width=2cm] (a4) at (14.4,0){plaintext};\node[tiny,text=c-mute] at (14.4,-.78){the message};
+\draw[msg] (a3)--(a4);
+\pic at (3.6,1.25){key=c-read};\draw[msgread] (3.6,1.02)--(a1);\node[small,anchor=west,text=c-read] at (4.05,1.25){one key};\pic at (10.8,1.25){key=c-bad};\draw[msgbad] (10.8,1.02)--(a3);\node[small,anchor=west,text=c-bad] at (11.25,1.25){the other key};
+\node[circle,fill=c-now,text=white,font=\bfseries\scriptsize,inner sep=1pt,minimum size=3.6mm] at (-0.95,0.5){1};
+\node[circle,fill=c-now,text=white,font=\bfseries\scriptsize,inner sep=1pt,minimum size=3.6mm] at (2.65,0.5){2};
+\node[circle,fill=c-now,text=white,font=\bfseries\scriptsize,inner sep=1pt,minimum size=3.6mm] at (3.05,1.25){3};
+\node[circle,fill=c-now,text=white,font=\bfseries\scriptsize,inner sep=1pt,minimum size=3.6mm] at (6.25,0.5){4};
+\node[circle,fill=c-now,text=white,font=\bfseries\scriptsize,inner sep=1pt,minimum size=3.6mm] at (9.85,0.5){5};
+\node[circle,fill=c-now,text=white,font=\bfseries\scriptsize,inner sep=1pt,minimum size=3.6mm] at (10.25,1.25){6};
+\end{tikzpicture}\end{adjustbox}%

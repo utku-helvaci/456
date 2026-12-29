@@ -1,0 +1,17 @@
+\begin{steps}{3}
+\step{Vulnerability = a weak place}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[ic,draw=c-head,fill=c-soft] (0,0) rectangle (1.7,1.0);\draw[ic,draw=c-head,fill=c-now!25] (-.15,1.0)--(.85,1.6)--(1.85,1.0)--cycle;\draw[ic,draw=c-head,fill=c-head!30] (.2,0) rectangle (.55,.65);
+\draw[draw=c-bad,fill=white,line width=1.4pt] (.95,.35) rectangle (1.4,.75);
+\draw[labar] (2.7,.95)--(1.5,.6);\node[lab,anchor=west] at (2.7,1.0){open window};
+\end{tikzpicture}\end{adjustbox}\capt{In a computer: an error in a program, a bad password.}}
+\step{Threat = a possible danger}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[ic,draw=c-head,fill=c-soft] (0,0) rectangle (1.7,1.0);\draw[ic,draw=c-head,fill=c-now!25] (-.15,1.0)--(.85,1.6)--(1.85,1.0)--cycle;\draw[ic,draw=c-head,fill=c-head!30] (.2,0) rectangle (.55,.65);
+\draw[draw=c-bad,fill=white,line width=1.4pt] (.95,.35) rectangle (1.4,.75);
+\pic at (3.6,.4){evil};\node[small,text=c-bad,anchor=north] at (3.6,-.02){thinks about it};
+\end{tikzpicture}\end{adjustbox}\capt{Somebody or something \emph{could} use the weak place.}}
+\step{Attack = it really happens}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[ic,draw=c-head,fill=c-soft] (0,0) rectangle (1.7,1.0);\draw[ic,draw=c-head,fill=c-now!25] (-.15,1.0)--(.85,1.6)--(1.85,1.0)--cycle;\draw[ic,draw=c-head,fill=c-head!30] (.2,0) rectangle (.55,.65);
+\draw[draw=c-bad,fill=white,line width=1.4pt] (.95,.35) rectangle (1.4,.75);
+\pic at (2.75,.4){evil};\draw[msgbad] (2.4,.5)--(1.45,.55);\path (3.6,-.02) node[small,text=white,anchor=north]{x};
+\end{tikzpicture}\end{adjustbox}\capt{An act, done \textbf{on purpose}, that uses the weak place.}}
+\end{steps}%

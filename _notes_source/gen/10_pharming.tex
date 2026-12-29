@@ -1,0 +1,14 @@
+\begin{steps}{2}
+\step{Normal DNS}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\draw[msg] (.5,0)--node[small,above]{www.example.com?}(3.4,0);\pic at (3.9,0){server};\node[tag=c-good,anchor=west] at (4.45,0){208.77.188.166};
+\draw[draw=c-good,fill=white,line width=.8pt,rounded corners=.6mm] (0.6499999999999999,-2.55) rectangle (4.15,-.95);\fill[c-good!20] (0.6699999999999999,-1.27) rectangle (4.13,-.97);
+\node[tiny] at (2.4,-1.12){http://www.example.com};\node[tiny,anchor=west] at (0.7999999999999998,-1.55){userID:};\draw[c-mute] (2.3,-1.66) rectangle (3.9,-1.44);
+\node[tiny,anchor=west] at (0.7999999999999998,-1.95){password:};\draw[c-mute] (2.3,-2.06) rectangle (3.9,-1.84);\node[tiny,text=c-good] at (2.4,-2.35){server 208.77.188.166};
+\end{tikzpicture}\end{adjustbox}\capt{The real page.}}
+\step{Pharming}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\draw[msg] (.5,0)--node[small,above]{www.example.com?}(3.4,0);\pic at (3.9,0){server=c-bad};\node[tag=c-bad,anchor=west] at (4.45,0){74.208.31.63};
+\draw[draw=c-bad,fill=white,line width=.8pt,rounded corners=.6mm] (0.6499999999999999,-2.55) rectangle (4.15,-.95);\fill[c-bad!20] (0.6699999999999999,-1.27) rectangle (4.13,-.97);
+\node[tiny] at (2.4,-1.12){http://www.example.com};\node[tiny,anchor=west] at (0.7999999999999998,-1.55){userID:};\draw[c-mute] (2.3,-1.66) rectangle (3.9,-1.44);
+\node[tiny,anchor=west] at (0.7999999999999998,-1.95){password:};\draw[c-mute] (2.3,-2.06) rectangle (3.9,-1.84);\node[tiny,text=c-bad] at (2.4,-2.35){server 74.208.31.63};
+\end{tikzpicture}\end{adjustbox}\capt{\bad{The same name, the same look}, but the attacker's server. It gets the password.}}
+\end{steps}%

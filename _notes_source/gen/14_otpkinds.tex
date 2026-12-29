@@ -1,0 +1,18 @@
+\begin{steps}{3}
+\step{Time (token)}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic[scale=1.2] at (0,0){phone};\node[tag=c-now] at (1.35,.12){\texttt{492\,038}};\pic at (2.75,.1){clock};
+\end{tikzpicture}\end{adjustbox}\capt{The number changes for example every 30 seconds. Token and server have the same clock. Example: \textbf{TOTP}, Google Authenticator.}}
+\step{Hash chain}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tag=c-line](a) at (0,0){$p_1$};\node[tag=c-now](b) at (1.5,0){$p_2$};\node[tag=c-line](c) at (3,0){$p_3$};\draw[msgold] (a)--(b);\draw[msgold] (b)--(c);
+\end{tikzpicture}\end{adjustbox}\capt{Each password comes from the chain, in a fixed order. This is \textbf{Lamport}'s way. Example: \textbf{S/KEY}.}}
+\step{Challenge and response}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\pic at (3.20,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (3.20,-0.42) {S};
+\draw[msg] (2.58,0.54)--(0.62,0.54);
+\node[small,anchor=south] at (1.60,0.56) {random number};
+\draw[msgok] (0.62,0.12)--(2.58,0.12);
+\node[small,anchor=south] at (1.60,0.14) {answer};
+\end{tikzpicture}\end{adjustbox}\capt{The new password depends on the question of the server, often also on a counter.}}
+\end{steps}%

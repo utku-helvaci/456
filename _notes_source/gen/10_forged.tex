@@ -1,0 +1,11 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-mute,fill=c-badbg,line width=.6pt] (0.00,0.00) rectangle (3.60,0.90);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (1.80,0.45) {source: name server\\of example.com};
+\draw[draw=c-mute,fill=white,line width=.6pt] (3.60,0.00) rectangle (6.30,0.90);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (4.95,0.45) {destination:\\ISP DNS server};
+\draw[draw=c-mute,fill=c-nowbg,line width=.6pt] (6.30,0.00) rectangle (9.00,0.90);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (7.65,0.45) {ID = 1, 2, 3, \dots{}};
+\draw[draw=c-mute,fill=c-badbg,line width=.6pt] (9.00,0.00) rectangle (12.00,0.90);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (10.50,0.45) {``example.com is\\192.0.0.17''};
+\node[lab] at (1.8,-.35){spoofed};\node[lab] at (7.65,-.35){guessed};\node[lab] at (10.5,-.35){the false address};
+\end{tikzpicture}\end{adjustbox}%
