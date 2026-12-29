@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 · Digital signatures, certificates, TLS – CMPE455 notes</title>
+<meta name="description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Final exam topic. Digital signatures, certificates, TLS: RSA signatures with every step, certificates, SSL and TLS, Diffie–Hellman, DSA.">
+<meta property="og:title" content="8 · Digital signatures, certificates, TLS – CMPE455 notes">
+<meta property="og:description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Final exam topic. Digital signatures, certificates, TLS: RSA signatures with every step, certificates, SSL and TLS, Diffie–Hellman, DSA.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%237ddc9a' stroke-width='5'/%3E%3Crect x='14' y='29' width='36' height='24' rx='5' fill='white'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23e07a00'/%3E%3Cpath d='M32 40v7' stroke='%23e07a00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="badge fin">FINAL EXAM</span><span class="title">8 · Digital signatures, certificates, TLS</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../08_Digital_Signatures/08_Digital_Signatures_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>8 · Digital signatures, certificates, TLS</h1>
+  <p><span class="badge fin">FINAL EXAM</span> 15 pages. On a phone, turn it sideways or pinch to zoom.</p>
+
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="section"><a href="#part-1"><span class="n">What is a digital signature?</span><span class="p">1</span></a></li>
+    <li class="section"><a href="#part-2"><span class="n">How it works: sign the hash</span><span class="p">1</span></a></li>
+    <li class="problem"><a href="#problem-8-1"><span class="n">8.1 Sign M&nbsp;=&nbsp;16 with N&nbsp;=&nbsp;55, h(x)&nbsp;=&nbsp;x&nbsp;mod&nbsp;11 <span class="pill">Final 2018, Q11</span></span><span class="p">2</span></a></li>
+    <li class="problem"><a href="#problem-8-2"><span class="n">8.2 Sign M&nbsp;=&nbsp;4 with N&nbsp;=&nbsp;65, h(x)&nbsp;=&nbsp;(3x+7)&nbsp;mod&nbsp;11</span><span class="p">3</span></a></li>
+    <li class="problem"><a href="#problem-8-3"><span class="n">8.3 Sign M&nbsp;=&nbsp;28 with p&nbsp;=&nbsp;17, q&nbsp;=&nbsp;19, h(x)&nbsp;=&nbsp;x&nbsp;mod&nbsp;5</span><span class="p">4</span></a></li>
+    <li class="section"><a href="#part-3"><span class="n">What must the hash function be able to do?</span><span class="p">4</span></a></li>
+    <li class="section"><a href="#part-4"><span class="n">Certificates: whose public key is it?</span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-8-4"><span class="n">8.4 Read a real certificate <span class="pill">Final session 2026, Q1</span></span><span class="p">6</span></a></li>
+    <li class="section"><a href="#part-5"><span class="n">SSL: a safe line to a server</span><span class="p">6</span></a></li>
+    <li class="problem"><a href="#problem-8-5"><span class="n">8.5 Send the session key K&nbsp;=&nbsp;12 with N&nbsp;=&nbsp;55</span><span class="p">7</span></a></li>
+    <li class="section"><a href="#part-6"><span class="n">TLS&nbsp;=&nbsp;SSL + Diffie–Hellman + DSA</span><span class="p">8</span></a></li>
+    <li class="subsection"><a href="#sub-1"><span class="n">First: what is a primitive root?</span><span class="p">8</span></a></li>
+    <li class="subsection"><a href="#sub-2"><span class="n">Diffie–Hellman key exchange</span><span class="p">8</span></a></li>
+    <li class="problem"><a href="#problem-8-6"><span class="n">8.6 q&nbsp;=&nbsp;353, α&nbsp;=&nbsp;3, X<sub>A</sub>&nbsp;=&nbsp;97, X<sub>B</sub>&nbsp;=&nbsp;233 <span class="pill">Final session 2026, Q2</span></span><span class="p">9</span></a></li>
+    <li class="problem"><a href="#problem-8-7"><span class="n">8.7 A small example for the exam: q&nbsp;=&nbsp;11, α&nbsp;=&nbsp;2 <span class="extra">not in the lecture notes</span></span><span class="p">10</span></a></li>
+    <li class="subsection"><a href="#sub-3"><span class="n">Man in the middle</span><span class="p">10</span></a></li>
+    <li class="subsection"><a href="#sub-4"><span class="n">DSA: Digital Signature Algorithm</span><span class="p">11</span></a></li>
+    <li class="problem"><a href="#problem-8-8"><span class="n">8.8 DSA with p&nbsp;=&nbsp;11, q&nbsp;=&nbsp;5, h&nbsp;=&nbsp;3, x&nbsp;=&nbsp;3, k&nbsp;=&nbsp;2, H(M)&nbsp;=&nbsp;4 <span class="pill">Final session 2026, Q3</span></span><span class="p">12</span></a></li>
+    <li class="problem"><a href="#problem-8-9"><span class="n">8.9 DSA to practise: p&nbsp;=&nbsp;23, q&nbsp;=&nbsp;11, h&nbsp;=&nbsp;2, x&nbsp;=&nbsp;6, k&nbsp;=&nbsp;3, H(M)&nbsp;=&nbsp;9 <span class="extra">not in the lecture notes</span></span><span class="p">12</span></a></li>
+    <li class="section"><a href="#part-7"><span class="n">Kerberos: tickets <span class="reading">for reading</span></span><span class="p">13</span></a></li>
+    <li class="section"><a href="#part-8"><span class="n">Exam questions</span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-8-1"><span class="n">What is a certificate? What is it used for? What three conditions are used to verify a certificate? Who issues it? What is a CA? How is the public key of the CA delivered to a verifier? <span class="pill">Final session 2026, Q1</span> <span class="pill">Midterm session 2025, Q24</span></span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-8-2"><span class="n">How does TLS extend SSL? What is Diffie–Hellman key exchange? How does it work? Give an example. <span class="pill">Final session 2026, Q2</span> <span class="pill">Midterm session 2025, Q25</span></span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-8-3"><span class="n">What is DSA? What is it used for in TLS? How does it work? Give an example. <span class="pill">Final session 2026, Q3</span> <span class="pill">Midterm session 2025, Q26</span></span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-8-4"><span class="n">What is the public key used for, and what is the private key used for?</span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-8-5"><span class="n">How does a client authenticate a server in SSL? How does a server authenticate a client?</span><span class="p">14</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>this step; a message on its way</li>
+    <li><span class="sw old"></span>a value we read; a public key</li>
+    <li><span class="sw good"></span>the answer; right, allowed</li>
+    <li><span class="sw bad"></span>wrong; an attacker; a private key</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/08-digital-signatures/p01.webp" width="1401" height="1854" alt="Page 1 of 15: What is a digital signature?; How it works: sign the hash" decoding="async"><span class="t" id="part-1" style="top:16.78%"></span><span class="t" id="part-2" style="top:57.73%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/08-digital-signatures/p02.webp" width="1401" height="1708" alt="Page 2 of 15: Problem 8.1 Sign M = 16 with N = 55, h(x) = x mod 11" loading="lazy" decoding="async"><span class="t" id="problem-8-1" style="top:24.51%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/08-digital-signatures/p03.webp" width="1401" height="1181" alt="Page 3 of 15: Problem 8.2 Sign M = 4 with N = 65, h(x) = (3x+7) mod 11" loading="lazy" decoding="async"><span class="t" id="problem-8-2" style="top:0.93%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/08-digital-signatures/p04.webp" width="1401" height="1667" alt="Page 4 of 15: Problem 8.3 Sign M = 28 with p = 17, q = 19, h(x) = x mod 5; What must the hash function be able to do?" loading="lazy" decoding="async"><span class="t" id="problem-8-3" style="top:0.66%"></span><span class="t" id="part-3" style="top:70.01%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/08-digital-signatures/p05.webp" width="1401" height="1463" alt="Page 5 of 15: Certificates: whose public key is it?" loading="lazy" decoding="async"><span class="t" id="part-4" style="top:0.75%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/08-digital-signatures/p06.webp" width="1401" height="1773" alt="Page 6 of 15: Problem 8.4 Read a real certificate; SSL: a safe line to a server" loading="lazy" decoding="async"><span class="t" id="problem-8-4" style="top:25.30%"></span><span class="t" id="part-5" style="top:49.73%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/08-digital-signatures/p07.webp" width="1401" height="1689" alt="Page 7 of 15: Problem 8.5 Send the session key K = 12 with N = 55" loading="lazy" decoding="async"><span class="t" id="problem-8-5" style="top:31.83%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/08-digital-signatures/p08.webp" width="1401" height="1792" alt="Page 8 of 15: TLS = SSL + Diffie–Hellman + DSA; First: what is a primitive root?; Diffie–Hellman key exchange" loading="lazy" decoding="async"><span class="t" id="part-6" style="top:0.61%"></span><span class="t" id="sub-1" style="top:13.29%"></span><span class="t" id="sub-2" style="top:55.02%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/08-digital-signatures/p09.webp" width="1401" height="1670" alt="Page 9 of 15: Problem 8.6 q = 353, α = 3, X_A = 97, X_B = 233" loading="lazy" decoding="async"><span class="t" id="problem-8-6" style="top:15.04%"></span></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/08-digital-signatures/p10.webp" width="1401" height="1754" alt="Page 10 of 15: Problem 8.7 A small example for the exam: q = 11, α = 2; Man in the middle" loading="lazy" decoding="async"><span class="t" id="problem-8-7" style="top:0.63%"></span><span class="t" id="sub-3" style="top:58.46%"></span></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/08-digital-signatures/p11.webp" width="1401" height="1330" alt="Page 11 of 15: DSA: Digital Signature Algorithm" loading="lazy" decoding="async"><span class="t" id="sub-4" style="top:41.45%"></span></div><span class="no" aria-hidden="true">11</span></div>
+  <div class="pg" id="p12"><div class="im"><img src="img/08-digital-signatures/p12.webp" width="1401" height="1528" alt="Page 12 of 15: Problem 8.8 DSA with p = 11, q = 5, h = 3, x = 3, k = 2, H(M) = 4; Problem 8.9 DSA to practise: p = 23, q = 11, h = 2, x = 6, k = 3, H(M) = 9" loading="lazy" decoding="async"><span class="t" id="problem-8-8" style="top:0.72%"></span><span class="t" id="problem-8-9" style="top:51.61%"></span></div><span class="no" aria-hidden="true">12</span></div>
+  <div class="pg" id="p13"><div class="im"><img src="img/08-digital-signatures/p13.webp" width="1401" height="1713" alt="Page 13 of 15: Kerberos: tickets" loading="lazy" decoding="async"><span class="t" id="part-7" style="top:15.89%"></span></div><span class="no" aria-hidden="true">13</span></div>
+  <div class="pg" id="p14"><div class="im"><img src="img/08-digital-signatures/p14.webp" width="1401" height="1794" alt="Page 14 of 15: Exam questions; What is a certificate? What is it used for? What three conditions are used to verify a certificate? Who issues it? What is a CA? How is the public key of the CA delivered to a verifier?; How does TLS extend SSL? What is Diffie–Hellman key exchange? How does it work? Give an example.; What is DSA? What is it used for in TLS? How does it work? Give an example.; What is the public key used for, and what is the private key used for?; How does a client authenticate a server in SSL? How does a server authenticate a client?" loading="lazy" decoding="async"><span class="t" id="part-8" style="top:0.61%"></span><span class="t" id="question-8-1" style="top:3.91%"></span><span class="t" id="question-8-2" style="top:24.26%"></span><span class="t" id="question-8-3" style="top:41.28%"></span><span class="t" id="question-8-4" style="top:54.39%"></span><span class="t" id="question-8-5" style="top:64.02%"></span></div><span class="no" aria-hidden="true">14</span></div>
+  <div class="pg" id="p15"><div class="im"><img src="img/08-digital-signatures/p15.webp" width="1401" height="603" alt="Page 15 of 15" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">15</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="07-sha512.html"><small>‹ Previous</small>7 · <span class="nb">SHA-512</span></a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="09-network-1.html"><small>Next ›</small>9 · Network Security 1: Ethernet, ARP, IP, TCP</a>
+</nav>
+</body>
+</html>

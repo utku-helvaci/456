@@ -1,0 +1,29 @@
+\begin{steps}{3}
+\step{1. A sends no password}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut password};
+\pic at (4.30,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (4.30,-0.42) {B};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (4.30,-0.95){\strut password of A};
+\draw[msg] (0.62,0.62)--(3.68,0.62);
+\node[small,anchor=south] at (2.15,0.64) {$t1_A,\,q1_A,\,A$, Protected1};
+\end{tikzpicture}\end{adjustbox}\capt{This message is called Authenticator1.}}
+\step{2. B computes the same thing}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut password};
+\pic at (4.30,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (4.30,-0.42) {B};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (4.30,-0.95){\strut $f_1(t1_A,q1_A,A,$ stored)};
+\end{tikzpicture}\end{adjustbox}\capt{With the received $t1_A,q1_A,A$ and with \textbf{its own copy} of the password.}}
+\step{3. B compares and answers}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\pic at (4.30,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (4.30,-0.42) {B};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (4.30,-0.95){\strut equal: \good{yes, it is A}};
+\draw[msgok] (3.68,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (2.15,0.14) {yes / no};
+\end{tikzpicture}\end{adjustbox}\capt{Different: no.}}
+\end{steps}%

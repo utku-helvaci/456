@@ -1,0 +1,53 @@
+\begin{steps}{2}
+\step{Step 1: the question}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {machine 1};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut empty};
+\pic at (2.90,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (2.90,-0.42) {local server};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.90,-0.95){\strut empty};
+\pic at (5.80,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.80,-0.42) {authoritative server};
+\draw[msg] (0.62,0.12)--(2.28,0.12);
+\node[small,anchor=south] at (1.45,0.14) {?};
+\draw[msg] (3.52,0.12)--(5.18,0.12);
+\node[small,anchor=south] at (4.35,0.14) {?};
+\end{tikzpicture}\end{adjustbox}\capt{Nobody knows it.}}
+\step{Step 2: the answer}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {machine 1};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut \good{stored}};
+\pic at (2.90,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (2.90,-0.42) {local server};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.90,-0.95){\strut \good{stored}};
+\pic at (5.80,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.80,-0.42) {authoritative server};
+\draw[msgok] (5.18,0.12)--(3.52,0.12);
+\node[small,anchor=south] at (4.35,0.14) {};
+\draw[msgok] (2.28,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (1.45,0.14) {};
+\end{tikzpicture}\end{adjustbox}\capt{Everybody on the way stores it.}}
+\step{Step 3: machine 2 asks}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {machine 2};
+\pic at (2.90,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (2.90,-0.42) {local server};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.90,-0.95){\strut \good{stored}};
+\pic at (5.80,0) {server=c-dim};
+\node[who,text=c-dim,anchor=north] at (5.80,-0.42) {authoritative server};
+\draw[msg] (0.62,0.37)--(2.28,0.37);
+\node[small,anchor=south] at (1.45,0.39) {?};
+\draw[msgok] (2.28,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (1.45,0.14) {};
+\end{tikzpicture}\end{adjustbox}\capt{Answer from the cache.}}
+\step{Step 4: TTL is over}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {machine 1};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut deleted};
+\pic at (2.90,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (2.90,-0.42) {local server};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.90,-0.95){\strut deleted};
+\pic at (5.80,0) {server=c-dim};
+\node[who,text=c-dim,anchor=north] at (5.80,-0.42) {authoritative server};
+\end{tikzpicture}\end{adjustbox}\capt{TTL = time to live. The authoritative server chose it.}}
+\end{steps}%

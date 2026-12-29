@@ -1,0 +1,22 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-mute,fill=k6,line width=.6pt] (0.00,0.00) rectangle (1.30,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (0.65,0.28) {802.11};
+\draw[draw=c-mute,fill=k5,line width=.6pt] (1.30,0.00) rectangle (2.10,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (1.70,0.28) {IP};
+\draw[draw=c-mute,fill=k1,line width=.6pt] (2.10,0.00) rectangle (3.00,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (2.55,0.28) {TCP};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (3.00,0.00) rectangle (4.40,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (3.70,0.28) {data};
+\draw[msg] (4.6,.28)--(5.5,.28);\pic at (6.1,.28){ap};\draw[msg] (6.7,.28)--(7.6,.28);
+\draw[draw=c-mute,fill=k4,line width=.6pt] (7.80,0.00) rectangle (9.30,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (8.55,0.28) {Ethernet};
+\draw[draw=c-mute,fill=k5,line width=.6pt] (9.30,0.00) rectangle (10.10,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (9.70,0.28) {IP};
+\draw[draw=c-mute,fill=k1,line width=.6pt] (10.10,0.00) rectangle (11.00,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (10.55,0.28) {TCP};
+\draw[draw=c-mute,fill=k2,line width=.6pt] (11.00,0.00) rectangle (12.40,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (11.70,0.28) {data};
+\draw[draw=c-mute,fill=k4,line width=.6pt] (12.40,0.00) rectangle (13.20,0.55);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (12.80,0.28) {CRC};
+\node[tiny] at (2.2,-.2){through the air};\node[tiny] at (10.5,-.2){through the cable};\node[tiny] at (6.1,-.25){access point};
+\end{tikzpicture}\end{adjustbox}%

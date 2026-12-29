@@ -1,0 +1,10 @@
+\begin{steps}{4}
+\step{1. Letters to numbers}{\small ``\texttt{he}'' $\to\ \begin{pmatrix}7\\4\end{pmatrix}$}
+\step{2. Multiply: row $\times$ column}{$ \begin{pmatrix}1&2\\3&4\end{pmatrix}\begin{pmatrix}7\\4\end{pmatrix}=\begin{pmatrix}15\\37\end{pmatrix}$\capt{$1\cdot7+2\cdot4=15$\\$3\cdot7+4\cdot4=37$}}
+\step{3. Take mod 29}{$\begin{pmatrix}15\\37\end{pmatrix}\to\begin{pmatrix}15\\8\end{pmatrix}$\\[1.2mm]\small ciphertext \good{``\texttt{pi}''}}
+\step{4. Is the key allowed?}{$\det K=1\cdot4-2\cdot3=-2$\\[1mm]$-2\bmod 29=27$\\[1mm]$\gcd(27,29)=1$: \good{yes}}
+\step{5. Inverse of 27 mod 29}{$27\cdot14=378=13\cdot29+1$\\[1.2mm]so $\det^{-1}=\mathbf{14}$}
+\step{6. Inverse key}{$14\cdot\begin{pmatrix}4&-2\\-3&1\end{pmatrix}$\\[1mm]$\to K^{-1}=\begin{pmatrix}27&1\\16&14\end{pmatrix}$}
+\step{7. Check $K\cdot K^{-1}$}{$\begin{pmatrix}59&29\\145&59\end{pmatrix}$\\[1mm]$\to\begin{pmatrix}1&0\\0&1\end{pmatrix}$ \good{right}}
+\step{8. Decrypt}{$\begin{pmatrix}27&1\\16&14\end{pmatrix}\begin{pmatrix}15\\8\end{pmatrix}=\begin{pmatrix}413\\352\end{pmatrix}$\\[1mm]$\to\begin{pmatrix}7\\4\end{pmatrix}=$ \good{``\texttt{he}''}}
+\end{steps}%

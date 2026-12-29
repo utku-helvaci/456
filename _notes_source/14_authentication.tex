@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{14}{Authentication Procedures}{``Who are you? Prove it!'' With a password, with a signature, or with a password that works only once.}
+  {4\_Authentication Procedures, Lamport's paper (1981), One Time Password\_Examples (handwritten), final problem session 1.1.2026 (Q10), old CMSE353 papers}
+
+\section{What is authentication?}
+\textbf{Authentication} = B makes sure that A is really A. Two ways:
+
+\fig{14_kinds}
+\Needspace{6cm}
+\textbf{The main enemy: replay.} C does not break anything. C only records a message and sends it again:
+
+\fig{14_replay}
+\Needspace{6cm}
+\textbf{Four helpers.} All procedures in this topic are built from them:
+
+\fig{14_helpers}
+
+\section{Simple authentication: with a password}
+\subsection{Unprotected}
+\fig{14_unprot}
+\cfig{14_unprotbad}
+
+\Needspace{9cm}
+\subsection{Protected}
+A does not send the password. A sends a \textbf{hash} of it, mixed with a timestamp and a random number. $f_1$ and $f_2$ are one-way functions.
+\cfig{14_boxes}
+\fig{14_prot}
+\begin{keybox}
+\textbf{Why is it safe?} C hears only the hash and cannot go back to the password. The \textbf{timestamp} and the \textbf{random number} make every message different, so an old copy is recognized.\\
+\textbf{Protected2} is the same idea with a second lock: $f_2(t2_A,\,q2_A,\,\text{Protected1})$. A sends $t1_A,t2_A,q1_A,q2_A,A$ and Protected2 (= Authenticator2).
+\end{keybox}
+
+\problem[14cm]{Compute Protected2}{final 2019, Q7}
+Password = ``12'', A = ``EMU'', $t1$ = ``1'', $t2$ = ``2'', $q1$ = ``3'', $q2$ = ``4''. $f_1(STR)=x\bmod256$ and $f_2(STR)=(2x+1)\bmod256$, where $x$ is the sum of the ASCII codes of the letters.\par
+Example from the question: $f_1(\text{``USER''}+\text{``12''})=85+83+69+82+49+50=418$, and $418\bmod256=162$.
+
+\fig{14_prot2019}
+{\centering\answer{Protected1 $=\mathbf{174}$,\enspace Protected2 $=\mathbf{5}$.}\par}
+
+\section{Strong authentication: with certificates (X.509)}
+X.509 has three procedures: \textbf{one-way}, \textbf{two-way}, \textbf{three-way}. All use signatures. A and B know the public key of each other: from a directory, or from the certificate in the first message.
+\begin{plainbox}[How to read the messages]
+A$\{x,\,y\}$ means: $x$ and $y$, and a signature of A over them. Everybody can read $x$ and $y$. Nobody can change them.\\
+$E_{P_B}[K]$ means: $K$, locked with the public key of B. (The handout writes $KU_b$ for the public key of B.)
+\end{plainbox}
+
+\Needspace{8cm}
+\subsection{One-way: A sends one message}
+\cfig{14_oneway}
+\vspace{1mm}
+\textbf{What is each part good for?} Try to attack, and see what stops you:
+
+\fig{14_fourattacks}
+\Needspace{5cm}
+\textbf{B keeps a list of the nonces}, but only until the timestamp is over:
+
+\fig{14_nonces}
+
+\Needspace{8cm}
+\subsection{Two-way: B answers}
+\cfig{14_reply}
+Now A is also sure who B is. The nonce $r_A$ shows that the answer belongs to \emph{this} question and is not an old one.
+
+\Needspace{5.6cm}
+\subsection{Three-way: A answers once more}
+\cfig{14_threeway}
+Both nonces come back. So each side sees that the other one is ``live'', and \textbf{no timestamps are needed}: they are 0. Use this when the clocks are \textbf{not synchronized}.
+
+\Needspace{9cm}
+\subsection{What do we know after each procedure?}
+{\centering\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}clcc@{}}\toprule
+ & \textbf{Fact} & \textbf{Proved by} & \textbf{Known in}\\\midrule
+1 & The message was made by A & signature of A & one-, two-, three-way\\
+2 & It was meant for B & $ID_B$ & one-, two-, three-way\\
+3 & It was not changed and not sent before & signature; $t_A$ and $r_A$ & one-, two-, three-way\\\midrule
+4 & The reply was made by B & signature of B & two-, three-way\\
+5 & It was meant for A & $ID_A$ & two-, three-way\\
+6 & The reply was not changed and not sent before & signature; $r_A$ comes back & two-, three-way\\\bottomrule
+\end{tabular}\par}
+\vspace{2.5mm}
+{\centering\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}lccc@{}}\toprule
+ & \textbf{One-way} & \textbf{Two-way} & \textbf{Three-way}\\\midrule
+Messages & 1 & 2 & 3\\
+Who is authenticated? & only A & A and B & A and B\\
+A replay is found with & $t_A$ and the list of nonces & timestamps and nonces & the two nonces\\
+Synchronized clocks & needed & needed & \good{not needed}\\\bottomrule
+\end{tabular}\par}
+
+\Needspace{12cm}
+\section{The flaw of the three-way procedure}
+C wants B to believe that C is A. It is a \textbf{man-in-the-middle} attack. C uses the real A as a ``signing machine'':
+
+\fig{14_flaw}
+\begin{exambox}[Flaw, reason, fix (write this)]
+\textbf{Flaw:} C can pretend to be A in front of B.\\
+\textbf{Reason:} the last message A$\{I_B'\}$ does not say \textbf{for whom} it was signed. A signed it for C, but C can give it to B. (The timestamps are 0, so also the old first message was accepted.)\\
+\textbf{Fix:} put the name of the partner into the last message: \textbf{A$\{r_B,\,B\}$}.
+\end{exambox}
+\fig{14_fix}
+
+\Needspace{12cm}
+\section{One-time password (OTP)}
+\textbf{OTP} = a password that is valid for only \textbf{one} login. Lamport (1981) starts with a question: how can an intruder learn a password?
+
+\fig{14_threeways}
+
+\Needspace{9cm}
+\subsection{Lamport's idea: a chain of hashes}
+Take a random number $p_0$ and hash it again and again: $p_1=h(p_0)$, $p_2=h(p_1)$, \dots{} Then use the numbers \textbf{backwards}.
+\cfig{14_chainidea}
+\begin{formulabox}[The chain]
+{\centering\large $p_i=h^{\,i}(p_0)$\normalsize\qquad = apply $h$ exactly $i$ times.\qquad $h^{\,0}(x)=x$,\qquad $h^{\,i+1}(x)=h(h^{\,i}(x))$\par}
+\end{formulabox}
+\textbf{Why is a listener helpless?}
+\cfig{14_listener}
+
+\Needspace{9.3cm}
+\subsection{The procedure}
+\textbf{Initialization} (once, in a safe way, for example personally): the client chooses $p_0$ and $N$, computes $p_N=h^N(p_0)$ and gives $(N,\,p_N)$ to the server. The server stores the record \textbf{(client ID, Counter $=N$, password $=p_N$)}.\par
+\Needspace{7.5cm}
+\textbf{Each login:}
+\cfig{14_otp}
+\begin{itemize}
+\item The server never knows $p_0$. Its database may be \textbf{read} by an attacker, but it must not be \textbf{changed}.
+\item After $N-1$ logins the Counter is 1. The next password would be $p_0$ itself, in clear. So the client must \textbf{initialize again} with a new $p_0$.
+\item Large $N$: rarely a new start, but much computing for the client. (Lamport: save some numbers of the chain.)
+\item It is a \textbf{challenge--response} scheme: the Counter is the question, $pwd$ is the answer.
+\end{itemize}
+
+\problem[13cm]{OTP with $N=6$, $h(x)=(3x+4)^2\bmod19$, $p_0=2$}{One Time Password\_Examples, pages 1--2; final 2018, Q12}
+\emph{What is the first record of user A? Which password does A give at the first login? What is the new record?}
+
+\fig{14_otp1}
+{\centering\answer{First record $(A,6,11)$.\enspace First password $\mathbf{9}$.\enspace New record $(A,5,9)$.}\par}
+\Needspace{6cm}
+\textbf{And how does it go on?} The same chain until the end:\par\vspace{1mm}
+{\centering\fig{14_logins}\par}
+
+\problem[13cm]{OTP with $N=6$, $h(x)=(3x+2)^3\bmod13$, $p_0=1$}{One Time Password\_Examples, pages 3--4}
+\fig{14_otp2}
+{\centering\answer{First record $(A,6,0)$.\enspace First password $\mathbf{8}$.\enspace New record $(A,5,8)$.}\par}
+\begin{keybox}
+\textbf{Look at this chain:} 8, 0, 8, 0, 8, 0. Whoever hears two passwords knows all others. This $h$ is only for exercises. A real $h$ is for example SHA-512.
+\end{keybox}
+
+\Needspace{6cm}
+\subsection{Three kinds of one-time passwords}
+\fig{14_otpkinds}
+
+\Needspace{14cm}
+\section{Small number attacks}
+``Small number attack'' is not one attack. It is a name for attacks that work because \textbf{some number is too small}.
+
+\subsection{On the one-time password}
+The question ``How is the small number attack conducted on OTP?'' was asked in 2019, 2022 and 2023.
+
+\problem[12cm]{C steals the logins of A (chain of Problem 14.2)}{own explanation, the handout gives no answer}
+\fig{14_smallotp}
+{\centering\answer{A small Counter gives $p_1$. With $h$, C gets all later numbers of the chain.}\par}
+\textbf{Defence:} the client remembers the last Counter and answers only if the new one is exactly 1 smaller. Or the client first checks who the server is.
+
+\Needspace{9cm}
+\subsection{On RSA and Diffie--Hellman}
+\begin{itemize}
+\item \textbf{Small private exponent $d$} (Wiener's attack): if $d$ is small compared to $N$, \emph{continued fractions} find $d$ from $e$ and $N$.
+\item \textbf{Small public exponent $e$} (3 or 65537): safe with correct padding. Without padding it is dangerous when $m$ is small, or when the same $m$ goes to several people: the attacker takes the $e$-th root.
+\item \textbf{Small subgroup} (Diffie--Hellman): the attacker sends a special public key, so that only a few shared keys are possible, and tries them all.
+\item \textbf{Small keys, messages or random numbers:} the attacker tries all of them (\textbf{brute force}).
+\end{itemize}
+
+\problem[9cm]{Four small numbers, four attacks}{own numbers for the text of the final session}
+\fig{14_smallrsa}
+\Needspace{5cm}
+\textbf{Wiener's attack on a small $d$:}
+
+\fig{14_wiener}
+{\centering\answer{$m=3$;\enspace $m=10$;\enspace only two keys to try;\enspace $d=5$.}\par}
+
+\section{MD5 \readlabel}
+MD5 is a hash function like SHA-512 (Topic 7), but older and smaller. Ron Rivest made it at MIT in 1991. In 1996 a flaw was found. Today it is \bad{not safe}.
+\vspace{1mm}
+
+{\centering\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}lll@{}}\toprule
+ & \textbf{MD5} & \textbf{SHA-512}\\\midrule
+Message digest & 128 bits & 512 bits\\
+Block & 512 bits = 16 words of 32 bits & 1024 bits = 16 words of 64 bits\\
+Pad until the length is & $448\bmod512$ & $896\bmod1024$\\
+Length field & 64 bits, \textbf{least} significant byte first & 128 bits, most significant byte first\\
+Work on one block & 4 rounds with 16 steps each & 80 rounds\\
+Constants & $T[i]$ from the sine function & $K_t$ from cube roots of primes\\\bottomrule
+\end{tabular}\par}
+
+\Needspace{5cm}
+\textbf{Padding.} It is always added (1 to 512 bits). Example: a message of 448 bits gets 512 more bits and has then 960 bits.
+\cfig{14_md5pad}
+\Needspace{5cm}
+\textbf{The chain.} Each block changes the 128-bit value $CV$ (chaining variable). IV = initial value.
+\cfig{14_md5chain}
+\textbf{IV} = four words of 32 bits: $A$ = 67452301, $B$ = EFCDAB89, $C$ = 98BADCFE, $D$ = 10325476. They are stored in \textbf{little-endian} order (last byte first): 01 23 45 67,\enspace 89 AB CD EF,\enspace FE DC BA 98,\enspace 76 54 32 10.
+
+\Needspace{9cm}
+\subsection{One step}
+\noindent\begin{minipage}[c]{.42\linewidth}\centering\fig{14_md5step}\end{minipage}\hfill
+\begin{minipage}[c]{.55\linewidth}
+{\centering $a\leftarrow b+\big((a+g(b,c,d)+X[k]+T[i])<<<s\big)$\par}
+\vspace{1.5mm}\small
+$+$ is addition modulo $2^{32}$.\enspace $<<<s$ = rotate left by $s$ bits.\par\vspace{1mm}
+{\footnotesize\renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}cll@{}}\toprule
+\textbf{Round} & \textbf{Function $g$} & \textbf{In words}\\\midrule
+1 & $F=(b\wedge c)\vee(\bar b\wedge d)$ & if $b$ then $c$, else $d$\\
+2 & $G=(b\wedge d)\vee(c\wedge\bar d)$ & if $d$ then $b$, else $c$\\
+3 & $H=b\oplus c\oplus d$ & 1 if the number of ones is odd\\
+4 & $I=c\oplus(b\vee\bar d)$ & \\\bottomrule
+\end{tabular}}\par\vspace{1mm}
+$\wedge$ = and,\enspace $\vee$ = or,\enspace $\bar b$ = not $b$,\enspace $\oplus$ = xor.
+\end{minipage}
+
+\vspace{2mm}
+\Needspace{4cm}
+\textbf{Which word $X[k]$ is used?} Each round uses all 16 words, but in another order:\par\vspace{1mm}
+{\centering\fig{14_rho}\par}
+
+\problem[7cm]{Calculate $F(B,C,D)$ for $B=11010$, $C=00101$, $D=11101$}{final 2019, Q8}
+{\centering\fig{14_f2019}\par}
+\vspace{1.5mm}
+{\centering\answer{$F(B,C,D)=\mathbf{00101}$.}\par}
+
+\examsection
+\qa{How is a client authenticated in the simple unprotected procedure? And in the simple protected one?}{final session 2026, Q10; sessions 2019 and 2022}{%
+\textbf{Unprotected:} A sends its name and password in clear. B asks the directory if they are right and tells A yes or no. A listener reads the password.\par
+\textbf{Protected:} A sends its name, a timestamp $t$, a random number $q$ and the hash $f_1(t,q,A,\text{password})$, but not the password. B computes the same hash with its own copy of the password and compares. With $f_2$, a second hash over the first one is added.}
+\qa{Who is authenticated in X.509 one-way authentication? In two-way? In three-way?}{final session 2026, Q10; sessions 2019, 2022, 2.1.2023, 25.12.2023}{%
+\textbf{One-way:} only A (the client). \textbf{Two-way:} A and also B (the server). \textbf{Three-way:} both; A also sends back the nonce of B. So no synchronized clocks are needed. (Then write the messages: A$\{t_A,r_A,ID_B,\dots\}$, B$\{t_B,r_B,ID_A,r_A,\dots\}$, A$\{r_B\}$.)}
+\qa{What is the flaw of the three-way procedure? What is the reason? How can it be fixed?}{session 25.12.2023, Q14}{%
+\textbf{Flaw:} C can log in at B as A. C sends an old first message of A to B and gets the nonce $I_B'$. Then A talks to C, and C gives A the same nonce $I_B'$. A signs it, and C passes A$\{I_B'\}$ on to B.\par
+\textbf{Reason:} the last message has no name of the receiver. \textbf{Fix:} A$\{r_B,B\}$.}
+\qa{How is a client authenticated with Lamport's one-time password? Why is a new initialization necessary?}{final session 2026, Q10; sessions 2.1.2023 (Q11), 25.12.2023 (Q15)}{%
+The server stores (ID, Counter, password $p_N=h^N(p_0)$). The client says its name, the server answers with the Counter, the client sends $pwd=h^{Counter-1}(p_0)$. The server checks $h(pwd)$ = stored password. Then it stores (ID, Counter $-1$, $pwd$).\par
+Each login uses one number of the chain. After $N-1$ logins the stored value is $h(p_0)$. The next password would be $p_0$ itself, so the client must start again with a new $p_0$.}
+\qa{What is a small number attack? How is it conducted on OTP?}{final session 2026, Q10; sessions 2019, 2022, 2023}{%
+A general name for attacks that use a too small number. RSA with small $d$ (Wiener, continued fractions). RSA with small $e$ and without padding ($e$-th root). Small subgroup in Diffie--Hellman. Keys or messages that are too short (brute force).\par
+\textbf{OTP:} the attacker plays the server and sends a \textbf{small Counter}. The client answers with $h^{small-1}(p_0)$. The attacker applies $h$ again and again and gets all later passwords.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item OTP: the password is $h^{Counter-1}(p_0)$, one \textbf{less} than the Counter. The server applies $h$ \textbf{once} and compares.
+\item The new record contains the password that was \textbf{just used}, not the old one.
+\item One-way authentication: B knows A, but A does not know B.
+\item Protected authentication: never write the password into the message.
+\item Take $x\bmod256$ only where the function says it. The number 174 goes into $f_2$ as the letters 1, 7, 4.
+\end{itemize}
+\end{trapbox}
+\begin{keybox}
+\textbf{Slips in the class papers.} The printed solution of final 2019, Q7 lists the password among the sent data: it must not be sent. The handout says ``meet-in-the middle'': it is \emph{man}-in-the-middle. ``Derived from the \emph{passport}'': password. MD5: the digest is $CV_L$, not $CV_{L-1}$, and one step changes one of the 4 \emph{words} of $ABCD$, not one of the 4 bytes.
+\end{keybox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{Unprotected} & name + password in clear\\
+\textbf{Protected} & name, $t$, $q$, hash of all with the password; B computes the same\\
+\textbf{One-way} & A$\{t_A,r_A,ID_B,\dots\}$: A is known\\
+\textbf{Two-way} & + B$\{t_B,r_B,ID_A,r_A,\dots\}$: B is known too\\
+\textbf{Three-way} & + A$\{r_B\}$: no clocks needed. Flaw: no name inside. Fix: A$\{r_B,B\}$\\
+\textbf{Lamport} & store $h^N(p_0)$, send $h^{N-1}(p_0)$, check $h(pwd)$, store $pwd$; $N-1$ logins\\
+\textbf{Small numbers} & OTP: small Counter. RSA: small $d$ or $e$. DH: small subgroup. Short keys: brute force\\
+\textbf{MD5} & 128 bits, blocks of 512, $4\times16$ steps, $F$: if $b$ then $c$ else $d$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

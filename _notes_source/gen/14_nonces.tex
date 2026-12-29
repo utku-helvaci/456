@@ -1,0 +1,20 @@
+\begin{steps}{3}
+\step{10:00\enspace $r_A=7051$, valid until 10:05}{{\footnotesize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}ll@{}}\toprule
+\textbf{nonce} & \textbf{keep until}\\
+\midrule
+\now{7051} & 10:05\\
+\bottomrule
+\end{tabular}}\capt{Not in the list: \good{accept}, write it down.}}
+\step{10:02\enspace the same message again}{{\footnotesize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}ll@{}}\toprule
+\textbf{nonce} & \textbf{keep until}\\
+\midrule
+\bad{7051} & 10:05\\
+\bottomrule
+\end{tabular}}\capt{7051 is in the list: \bad{replay, reject}.}}
+\step{10:06\enspace the same message again}{{\footnotesize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}ll@{}}\toprule
+\textbf{nonce} & \textbf{keep until}\\
+\midrule
+\muted{7051 deleted} & \\
+\bottomrule
+\end{tabular}}\capt{The timestamp 10:05 is over: \bad{reject}. So the list stays short.}}
+\end{steps}%

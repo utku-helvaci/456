@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{06}{RSA}{Two keys: one locks, the other one opens. All keys, encryptions and decryptions step by step.}
+  {Ch8\_4 RSA algorithm, RSA Examples (handwritten), midterm problem session 27.10.2025 (Q12--Q15), final 2018 (Q10), final 2019 (Q6), problem sessions 2.1.2023 and 25.12.2023}
+
+\begin{keybox}
+You need three tools from \textbf{topic 4}: big powers with square and multiply, the greatest common divisor, and the inverse with extended Euclid.
+\end{keybox}
+\section{One key or two keys?}
+\fig{06_symasym}
+\textbf{The six ingredients} of a public-key system. The two keys belong together, but nobody can calculate the private key from the public key:
+\cfig{06_six}
+\begin{keybox}
+\textbf{1} plaintext\enspace\textbf{2} encryption algorithm\enspace\textbf{3} public key and \textbf{6} private key: one locks, the other one opens\enspace\textbf{4} ciphertext\enspace\textbf{5} decryption algorithm
+\end{keybox}
+\Needspace{5cm}
+\begin{methodbox}[How Bob sends a secret message to Alice]
+\textbf{1.}\enspace Every user makes a \textbf{pair of keys}.\\
+\textbf{2.}\enspace Everybody publishes the \rd{public key}. The \bad{private key} stays at home.\\
+\textbf{3.}\enspace Bob encrypts with \rd{Alice's public key}.\\
+\textbf{4.}\enspace Alice decrypts with \bad{Alice's private key}. Nobody else can do it.
+\end{methodbox}
+\Needspace{4.2cm}
+{\centering\fig{06_table}\par}
+
+\Needspace{6.5cm}
+\subsection{Two ways to use the keys}
+\fig{06_twouses}
+
+\Needspace{9cm}
+\section{The RSA algorithm}
+RSA = Rivest, Shamir, Adleman, 1978. First we make the keys:\par\vspace{1.5mm}
+{\centering\fig{06_ingr}\par}
+\vspace{1.5mm}
+\begin{formulabox}[Encrypt and decrypt]
+\centering$C=M^{\,e}\bmod N\qquad\qquad M=C^{\,d}\bmod N\qquad\qquad 0\le M<N$
+\end{formulabox}
+One key is $(e,N)$, the other key is $(d,N)$. Longer messages are cut into blocks smaller than $N$.
+
+\problem[14.5cm]{$p=7$, $q=13$, $e=5$: find the keys. Encrypt $M=2$ and decrypt it}{Ch8\_4, p.~6--7; RSA Examples, p.~5}
+\fig{06_p1}
+{\centering\answer{$C=32$,\enspace back: $M=2$}\par}
+\Needspace{3cm}
+\textbf{Which $e$ is allowed?} The gcd with $\varphi(N)=72$ must be 1. The class takes the first one, 5:
+\cfig{06_e72}
+
+\problem[7.2cm]{The same keys: encrypt $M=5$ and decrypt it}{RSA Examples, p.~1}
+\fig{06_p5}
+
+\Needspace{5cm}
+\subsection{Why does it come back?}
+\cfig{06_why}
+{\small Example: $e\cdot d=5\cdot29=145=2\cdot72+1$. And $2^{72}\bmod91=1$. So $2^{145}=(2^{72})^2\cdot2\equiv1\cdot2=2$.\par}
+\extranote{The handout stops at $M^{ed}\bmod N$. The part with $\varphi(N)$ is Euler's theorem (for $M$ without a common factor with $N$; RSA also works for the other $M$).}
+
+\problem[15cm]{The other way round: lock with $d=29$, open with $e=5$}{Ch8\_4, p.~9--10}
+This is how a digital signature is made (topic 8).
+
+\fig{06_rev}
+\begin{keybox}
+\extralabel{not in the lecture notes}\enspace \textbf{Did you see it?} $2^5$ and $2^{29}$ give the same number, 32. Also $5^5$ and $5^{29}$. For $N=91$ the two keys do \emph{exactly the same} for every $M$. So everybody can decrypt with the public key! Reason: the powers repeat already after $\mathrm{lcm}(6,12)=12$ steps, and $29\bmod12=5$. It is a good example for calculating, but not a safe key. The other examples do not have this problem.
+\end{keybox}
+
+\problem[14.5cm]{$p=17$, $q=11$, $e=7$, $M=88$}{Example 2, Ch8\_4, p.~10--11}
+\fig{06_p17}
+{\centering\answer{$d=23$,\enspace $C=11$,\enspace back: $M=88$}\par}
+
+\problem[9.5cm]{$p=11$, $q=5$: choose $e$ and find $d$}{RSA Examples, p.~3}
+\textbf{Which $e$?} $\varphi(N)=40=2\cdot2\cdot2\cdot5$. So no even number and no multiple of 5:
+\cfig{06_e40}
+\fig{06_k55}
+{\centering\answer{one key $(7,55)$, the other key $(23,55)$}\par}
+
+\problem[15cm]{$N=55$, $M=16$: encrypt and decrypt}{final 2018, Q10; RSA Examples, p.~4}
+Only $N$ is given. Find $p$ and $q$ first: $55=11\cdot5$. We choose $e=3$.
+
+\fig{06_p55}
+{\centering\answer{$C=16^3\bmod55=26$,\enspace $M=26^{27}\bmod55=16$}\par}
+
+\problem[15.5cm]{$N=77$, $M=2$: encrypt and decrypt. Define all RSA parameters}{final 2019, Q6}
+\fig{06_p77}
+{\centering\answer{$p=11$, $q=7$, $\varphi=60$, $e=7$, $d=43$;\enspace $C=51$,\enspace back: 2}\par}
+
+\problem[17cm]{Take $p$ and $q$ from $[15,20]$. Define an RSA key pair, encrypt and decrypt $M=11$}{sessions 2.1.2023 and 25.12.2023}
+\fig{06_p323}
+{\centering\answer{$C=11^{173}\bmod323=7$,\enspace $M=7^5\bmod323=11$}\par}
+\begin{keybox}
+Here 173 is the public key and 5 is the private key. In other examples it is the other way round. For the calculation it does not matter. In the exam: write \emph{which} key is public, and encrypt with this one.
+\end{keybox}
+
+\Needspace{6cm}
+\section{Is RSA secure?}
+Everybody knows $e$ and $N$. To get $d$, an attacker needs $\varphi(N)$, and for this $p$ and $q$. With our small numbers it is easy:
+\cfig{06_attack}
+So $p$ and $q$ must be \textbf{very large} primes. Then nobody can find them from $N$ in a reasonable time.\\
+\extranote{Today $N$ has 2048 bits or more: a number with over 600 digits.} Attacks on small $d$, small $e$ and small $M$: topic 14.
+
+\examsection
+\qa{RSA settings: modulus, Euler's totient function, key generation}{midterm problem session, Q12}{%
+Choose two large primes $p\ne q$. $N=p\cdot q$ is the modulus. $\varphi(N)=(p-1)(q-1)$. Choose $e$ with $1<e<\varphi(N)$ and $\gcd(e,\varphi(N))=1$. Calculate $d=e^{-1}\bmod\varphi(N)$ with extended Euclid. Public: $(e,N)$. Private: $(d,N)$; $p$, $q$ and $\varphi(N)$ also stay secret.}
+\qa{RSA encryption and decryption}{midterm problem session, Q13}{%
+Block $M$ with $0\le M<N$. $C=M^e\bmod N$ and $M=C^d\bmod N$. It works because $(M^e)^d\bmod N=M^{ed}\bmod N=M$.}
+\qa{What is encryption with the public key used for?}{midterm problem session, Q14}{%
+\textbf{Confidentiality.} Everybody can encrypt with the public key of the receiver. Only the owner of the private key can decrypt. Example: sending a session key.}
+\qa{What is encryption with the private key used for?}{midterm problem session, Q15}{%
+\textbf{Authentication of the sender = digital signature.} Everybody can decrypt with the public key, so it is not secret. But only the owner of the private key can have made it.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item The inverse mod $N$. It is $d=e^{-1}\bmod\mathbf{\varphi(N)}$. Only the powers are mod $N$.
+\item $\varphi(N)=(p-1)(q-1)$, not $N-1$.
+\item Choosing an $e$ that has a common factor with $\varphi(N)$. For $\varphi=40$, $e=5$ is not possible.
+\item A negative $d$: add $\varphi(N)$. $-17\to23$.
+\item $M$ must be smaller than $N$.
+\end{itemize}
+\end{trapbox}
+\begin{keybox}
+\textbf{Slips in the class material (all checked by program).}\enspace Ch8\_4, p.~7: ``32 mod 92'' must be $32\bmod91$. p.~10, Example 2: the text writes private key $\{7,187\}$ and public key $\{23,187\}$, but then encrypts with 7. The example uses 7 as the public and 23 as the private key. ``Adelman'' is written \emph{Adleman}.
+\end{keybox}
+
+\begin{sumbox}
+\small\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{Keys} & $N=pq$,\enspace $\varphi(N)=(p-1)(q-1)$,\enspace $\gcd(e,\varphi(N))=1$,\enspace $d=e^{-1}\bmod\varphi(N)$\\
+\textbf{Encrypt} & $C=M^e\bmod N$\\
+\textbf{Decrypt} & $M=C^d\bmod N$\\
+\textbf{Public key locks} & secret message for the owner: confidentiality\\
+\textbf{Private key locks} & everybody can check who made it: digital signature\\
+\textbf{Security} & nobody can split a very large $N$ into $p\cdot q$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

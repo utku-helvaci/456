@@ -1,0 +1,78 @@
+\begin{steps}{2}
+\step{Normal virus}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[baseline=-0.8mm]
+\draw[fill=c-badbg,draw=c-line,line width=0.5pt] (-0.300,0.230) rectangle (0.300,-0.230);
+\draw[fill=c-badbg,draw=c-line,line width=0.5pt] (0.300,0.230) rectangle (0.900,-0.230);
+\draw[fill=c-badbg,draw=c-line,line width=0.5pt] (0.900,0.230) rectangle (1.500,-0.230);
+\draw[fill=c-badbg,draw=c-line,line width=0.5pt] (1.500,0.230) rectangle (2.100,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (2.100,0.230) rectangle (2.700,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (2.700,0.230) rectangle (3.300,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (3.300,0.230) rectangle (3.900,-0.230);
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (0.000,-0.000){43};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (0.600,-0.000){4F};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (1.200,-0.000){50};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (1.800,-0.000){59};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (2.400,-0.000){20};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (3.000,-0.000){4D};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (3.600,-0.000){45};
+\end{tikzpicture}\end{adjustbox}\capt{The scanner looks for \texttt{43 4F 50 59}. \bad{Found.}}}
+\step{Encrypted virus: every byte $\oplus$ key 2A}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[baseline=-0.8mm]
+\draw[fill=c-goodbg,draw=c-line,line width=0.5pt] (-0.300,0.230) rectangle (0.900,-0.230);
+\draw[fill=k5,draw=c-line,line width=0.5pt] (0.900,0.230) rectangle (1.500,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (1.500,0.230) rectangle (2.100,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (2.100,0.230) rectangle (2.700,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (2.700,0.230) rectangle (3.300,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (3.300,0.230) rectangle (3.900,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (3.900,0.230) rectangle (4.500,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (4.500,0.230) rectangle (5.100,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (5.100,0.230) rectangle (5.700,-0.230);
+\node[font=\scriptsize,inner sep=0pt] at (0.300,-0.000){opener};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (1.200,-0.000){2A};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (1.800,-0.000){69};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (2.400,-0.000){65};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (3.000,-0.000){7A};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (3.600,-0.000){73};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (4.200,-0.000){0A};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (4.800,-0.000){67};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (5.400,-0.000){6F};
+\end{tikzpicture}\end{adjustbox}\capt{The signature is gone. But the \good{opener} (the code that decrypts) must stay readable. The scanner looks for \textbf{the opener}.}}
+\step{Polymorphic virus: a new key for every copy}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[baseline=-0.8mm]
+\draw[fill=c-goodbg,draw=c-line,line width=0.5pt] (-0.300,0.230) rectangle (0.900,-0.230);
+\draw[fill=k5,draw=c-line,line width=0.5pt] (0.900,0.230) rectangle (1.500,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (1.500,0.230) rectangle (2.100,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (2.100,0.230) rectangle (2.700,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (2.700,0.230) rectangle (3.300,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (3.300,0.230) rectangle (3.900,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (3.900,0.230) rectangle (4.500,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (4.500,0.230) rectangle (5.100,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (5.100,0.230) rectangle (5.700,-0.230);
+\node[font=\scriptsize,inner sep=0pt] at (0.300,-0.000){opener};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (1.200,-0.000){2A};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (1.800,-0.000){69};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (2.400,-0.000){65};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (3.000,-0.000){7A};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (3.600,-0.000){73};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (4.200,-0.000){0A};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (4.800,-0.000){67};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (5.400,-0.000){6F};
+\end{tikzpicture}\end{adjustbox}\\[1.2mm]\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[baseline=-0.8mm]
+\draw[fill=c-goodbg,draw=c-line,line width=0.5pt] (-0.300,0.230) rectangle (0.900,-0.230);
+\draw[fill=k5,draw=c-line,line width=0.5pt] (0.900,0.230) rectangle (1.500,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (1.500,0.230) rectangle (2.100,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (2.100,0.230) rectangle (2.700,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (2.700,0.230) rectangle (3.300,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (3.300,0.230) rectangle (3.900,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (3.900,0.230) rectangle (4.500,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (4.500,0.230) rectangle (5.100,-0.230);
+\draw[fill=white,draw=c-line,line width=0.5pt] (5.100,0.230) rectangle (5.700,-0.230);
+\node[font=\scriptsize,inner sep=0pt] at (0.300,-0.000){opener};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (1.200,-0.000){91};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (1.800,-0.000){D2};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (2.400,-0.000){DE};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (3.000,-0.000){C1};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (3.600,-0.000){C8};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (4.200,-0.000){B1};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (4.800,-0.000){DC};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (5.400,-0.000){D4};
+\end{tikzpicture}\end{adjustbox}\capt{Same virus, other key (2A, then 91): \textbf{all bytes look different}.}}
+\step{Metamorphic virus: other order of the commands}{{\footnotesize\ttfamily a=1;\ b=2;\ c=a+b}\quad$\longrightarrow$\quad{\footnotesize\ttfamily b=2;\ a=1;\ c=a+b}\capt{No key at all. The code itself is written in another way, but does the same work.}}
+\end{steps}%

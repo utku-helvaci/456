@@ -1,0 +1,43 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](chair) at (6.9,0){Department\\Chair};
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](am) at (1.6,-1.15){Administrative\\Manager};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](lm) at (4.5,-1.15){Lab\\Manager};
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](sa) at (6.7,-1.15){System\\Administrator};
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](uta) at (11.3,-1.15){Undergraduate\\TA};
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](gta) at (13.7,-1.15){Graduate\\TA};
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](ac) at (0.5,-2.3){Accountant};
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](se) at (2.6,-2.3){Secretary};
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](lt) at (4.5,-2.3){Lab\\Technician};
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](ba) at (6.7,-2.3){Backup\\Agent};
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](us) at (11.3,-2.3){Undergraduate\\Student};
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](gs) at (13.7,-2.3){Graduate\\Student};
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](ap) at (1.6,-3.45){Administrative\\Personnel};
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](tp) at (5.6,-3.45){Technical\\Personnel};
+\node[draw=c-now,fill=c-nowbg,line width=1.2pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](fa) at (9.0,-3.45){Faculty};
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](st) at (12.5,-3.45){Student};
+\node[draw=c-extra!70,fill=c-extra!8,line width=0.6pt,rounded corners=.8mm,font=\scriptsize,align=center,inner sep=1.2mm,minimum width=1.7cm](me) at (6.9,-4.5){Department\\Member};
+\begin{scope}[on background layer]
+\draw[draw=c-mute!70,line width=.6pt] (chair.south)--(am.north);
+\draw[draw=c-mute!70,line width=.6pt] (chair.south)--(lm.north);
+\draw[draw=c-mute!70,line width=.6pt] (chair.south)--(sa.north);
+\draw[draw=c-mute!70,line width=.6pt] (chair.south)--(fa.north);
+\draw[draw=c-mute!70,line width=.6pt] (chair.south)--(uta.north);
+\draw[draw=c-mute!70,line width=.6pt] (chair.south)--(gta.north);
+\draw[draw=c-mute!70,line width=.6pt] (am.south)--(ac.north);
+\draw[draw=c-mute!70,line width=.6pt] (am.south)--(se.north);
+\draw[draw=c-mute!70,line width=.6pt] (lm.south)--(lt.north);
+\draw[draw=c-mute!70,line width=.6pt] (sa.south)--(ba.north);
+\draw[draw=c-mute!70,line width=.6pt] (uta.south)--(us.north);
+\draw[draw=c-mute!70,line width=.6pt] (gta.south)--(gs.north);
+\draw[draw=c-mute!70,line width=.6pt] (ac.south)--(ap.north);
+\draw[draw=c-mute!70,line width=.6pt] (se.south)--(ap.north);
+\draw[draw=c-mute!70,line width=.6pt] (lt.south)--(tp.north);
+\draw[draw=c-mute!70,line width=.6pt] (ba.south)--(tp.north);
+\draw[draw=c-mute!70,line width=.6pt] (us.south)--(st.north);
+\draw[draw=c-mute!70,line width=.6pt] (gs.south)--(st.north);
+\draw[draw=c-mute!70,line width=.6pt] (ap.south)--(me.north);
+\draw[draw=c-mute!70,line width=.6pt] (tp.south)--(me.north);
+\draw[draw=c-mute!70,line width=.6pt] (fa.south)--(me.north);
+\draw[draw=c-mute!70,line width=.6pt] (st.south)--(me.north);
+\end{scope}
+\end{tikzpicture}\end{adjustbox}%

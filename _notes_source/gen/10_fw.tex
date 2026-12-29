@@ -1,0 +1,14 @@
+\begin{steps}{3}
+\step{\good{Accepted}}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\node[who] at (0,-.65){trusted network};\pic at (3.1,0){wall};\node[who] at (3.1,-.65){firewall};\pic at (6.2,0){cloud};\node[who] at (6.2,-.65){Internet};
+\draw[msgok] (5.5,0)--(.6,0);
+\end{tikzpicture}\end{adjustbox}\capt{The packet goes through.}}
+\step{\bad{Dropped}}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\node[who] at (0,-.65){trusted network};\pic at (3.1,0){wall};\node[who] at (3.1,-.65){firewall};\pic at (6.2,0){cloud};\node[who] at (6.2,-.65){Internet};
+\draw[msgbad] (5.5,0)--(3.65,0);
+\end{tikzpicture}\end{adjustbox}\capt{Thrown away, and the sender hears nothing.}}
+\step{\bad{Rejected}}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\node[who] at (0,-.65){trusted network};\pic at (3.1,0){wall};\node[who] at (3.1,-.65){firewall};\pic at (6.2,0){cloud};\node[who] at (6.2,-.65){Internet};
+\draw[msgbad] (5.5,.12)--(3.45,.12);\draw[msgold] (3.45,-.12)--(5.5,-.12);
+\end{tikzpicture}\end{adjustbox}\capt{Thrown away, and the sender is told.}}
+\end{steps}%

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 · SHA-512 – CMPE455 notes</title>
+<meta name="description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Final exam topic. SHA-512: The fingerprint of a message: padding, the 80 rounds and the example “abc”, step by step.">
+<meta property="og:title" content="7 · SHA-512 – CMPE455 notes">
+<meta property="og:description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Final exam topic. SHA-512: The fingerprint of a message: padding, the 80 rounds and the example “abc”, step by step.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%237ddc9a' stroke-width='5'/%3E%3Crect x='14' y='29' width='36' height='24' rx='5' fill='white'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23e07a00'/%3E%3Cpath d='M32 40v7' stroke='%23e07a00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="badge fin">FINAL EXAM</span><span class="title">7 · <span class="nb">SHA-512</span></span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../07_SHA512/07_SHA512_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>7 · <span class="nb">SHA-512</span></h1>
+  <p><span class="badge fin">FINAL EXAM</span> 9 pages. On a phone, turn it sideways or pinch to zoom.</p>
+
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="section"><a href="#part-1"><span class="n">What is a hash function?</span><span class="p">1</span></a></li>
+    <li class="section"><a href="#part-2"><span class="n">Words we need</span><span class="p">1</span></a></li>
+    <li class="section"><a href="#part-3"><span class="n">The SHA family</span><span class="p">2</span></a></li>
+    <li class="section"><a href="#part-4"><span class="n">The whole picture</span><span class="p">2</span></a></li>
+    <li class="section"><a href="#part-5"><span class="n">Steps 1 and 2: padding and length</span><span class="p">3</span></a></li>
+    <li class="problem"><a href="#problem-7-1"><span class="n">7.1 The message “abc”</span><span class="p">3</span></a></li>
+    <li class="problem"><a href="#problem-7-2"><span class="n">7.2 How many padding bits, how many blocks?</span><span class="p">3</span></a></li>
+    <li class="section"><a href="#part-6"><span class="n">Step 3: the start values</span><span class="p">4</span></a></li>
+    <li class="section"><a href="#part-7"><span class="n">Step 4: the 80 rounds</span><span class="p">4</span></a></li>
+    <li class="subsection"><a href="#sub-1"><span class="n">Where do the 80 words Wₜ come from?</span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-7-3"><span class="n">7.3 The first new words of “abc” <span class="pill">Midterm session 2025, Q23</span></span><span class="p">5</span></a></li>
+    <li class="subsection"><a href="#sub-2"><span class="n">One round</span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-7-4"><span class="n">7.4 Rounds 0 and 1 of “abc” with all numbers</span><span class="p">6</span></a></li>
+    <li class="section"><a href="#part-8"><span class="n">Step 5: add and output</span><span class="p">7</span></a></li>
+    <li class="problem"><a href="#problem-7-5"><span class="n">7.5 The hash of “abc”</span><span class="p">7</span></a></li>
+    <li class="problem"><a href="#problem-7-6"><span class="n">7.6 Change one bit: “cbc”</span><span class="p">8</span></a></li>
+    <li class="section"><a href="#part-9"><span class="n">Exam questions</span><span class="p">8</span></a></li>
+    <li class="qa"><a href="#question-7-1"><span class="n"><span class="nb">SHA-512</span> padding? <span class="pill">Midterm session 2025, Q22</span></span><span class="p">8</span></a></li>
+    <li class="qa"><a href="#question-7-2"><span class="n">Which message sizes are allowed? Why must the length be 896&nbsp;mod&nbsp;1024 after the padding? What happens if the length of the message is already divisible by 1024?</span><span class="p">8</span></a></li>
+    <li class="qa"><a href="#question-7-3"><span class="n">What two inputs does each block in the chain have? What is the result?</span><span class="p">8</span></a></li>
+    <li class="qa"><a href="#question-7-4"><span class="n">Buffer initialization? <span class="pill">Midterm session 2025, Q22</span></span><span class="p">8</span></a></li>
+    <li class="qa"><a href="#question-7-5"><span class="n">Elementary function, 80-round structure, use of the words Wᵢ and the constants Kᵢ? <span class="pill">Midterm session 2025, Q22</span></span><span class="p">8</span></a></li>
+    <li class="qa"><a href="#question-7-6"><span class="n">How are the words Wᵢ generated? <span class="pill">Midterm session 2025, Q23</span></span><span class="p">9</span></a></li>
+    <li class="qa"><a href="#question-7-7"><span class="n">How hard is it to break <span class="nb">SHA-512</span>?</span><span class="p">9</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>this step; a message on its way</li>
+    <li><span class="sw old"></span>a value we read; a public key</li>
+    <li><span class="sw good"></span>the answer; right, allowed</li>
+    <li><span class="sw bad"></span>wrong; an attacker; a private key</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/07-sha512/p01.webp" width="1401" height="1930" alt="Page 1 of 9: What is a hash function?; Words we need" decoding="async"><span class="t" id="part-1" style="top:15.85%"></span><span class="t" id="part-2" style="top:63.32%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/07-sha512/p02.webp" width="1401" height="1754" alt="Page 2 of 9: The SHA family; The whole picture" loading="lazy" decoding="async"><span class="t" id="part-3" style="top:24.77%"></span><span class="t" id="part-4" style="top:45.63%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/07-sha512/p03.webp" width="1401" height="1675" alt="Page 3 of 9: Steps 1 and 2: padding and length; Problem 7.1 The message “abc”; Problem 7.2 How many padding bits, how many blocks?" loading="lazy" decoding="async"><span class="t" id="part-5" style="top:10.47%"></span><span class="t" id="problem-7-1" style="top:30.45%"></span><span class="t" id="problem-7-2" style="top:59.38%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/07-sha512/p04.webp" width="1401" height="1802" alt="Page 4 of 9: Step 3: the start values; Step 4: the 80 rounds" loading="lazy" decoding="async"><span class="t" id="part-6" style="top:27.32%"></span><span class="t" id="part-7" style="top:58.98%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/07-sha512/p05.webp" width="1401" height="1838" alt="Page 5 of 9: Where do the 80 words Wₜ come from?; Problem 7.3 The first new words of “abc”; One round" loading="lazy" decoding="async"><span class="t" id="sub-1" style="top:0.30%"></span><span class="t" id="problem-7-3" style="top:26.21%"></span><span class="t" id="sub-2" style="top:67.75%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/07-sha512/p06.webp" width="1401" height="1496" alt="Page 6 of 9: Problem 7.4 Rounds 0 and 1 of “abc” with all numbers" loading="lazy" decoding="async"><span class="t" id="problem-7-4" style="top:43.12%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/07-sha512/p07.webp" width="1401" height="1293" alt="Page 7 of 9: Step 5: add and output; Problem 7.5 The hash of “abc”" loading="lazy" decoding="async"><span class="t" id="part-8" style="top:36.01%"></span><span class="t" id="problem-7-5" style="top:41.22%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/07-sha512/p08.webp" width="1401" height="1678" alt="Page 8 of 9: Problem 7.6 Change one bit: “cbc”; Exam questions; SHA-512 padding?; Which message sizes are allowed? Why must the length be 896 mod 1024 after the padding? What happens if the length of the message is already divisible by 1024?; What two inputs does each block in the chain have? What is the result?; Buffer initialization?; Elementary function, 80-round structure, use of the words Wᵢ and the constants Kᵢ?" loading="lazy" decoding="async"><span class="t" id="problem-7-6" style="top:0.65%"></span><span class="t" id="part-9" style="top:31.81%"></span><span class="t" id="question-7-1" style="top:36.06%"></span><span class="t" id="question-7-2" style="top:46.35%"></span><span class="t" id="question-7-3" style="top:60.74%"></span><span class="t" id="question-7-4" style="top:72.62%"></span><span class="t" id="question-7-5" style="top:82.77%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/07-sha512/p09.webp" width="1401" height="1252" alt="Page 9 of 9: How are the words Wᵢ generated?; How hard is it to break SHA-512?" loading="lazy" decoding="async"><span class="t" id="question-7-6" style="top:0.11%"></span><span class="t" id="question-7-7" style="top:14.48%"></span></div><span class="no" aria-hidden="true">9</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="08-digital-signatures.html"><small>Next ›</small>8 · Digital signatures, certificates, TLS</a>
+</nav>
+</body>
+</html>

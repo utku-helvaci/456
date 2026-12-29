@@ -1,0 +1,38 @@
+\begin{steps}{2}
+\step{$x\to5x\bmod8$,\enspace $\gcd(5,8)=1$}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[gW] (a0) at (0.00,1.35){0};\node[gT] (b0) at (0.00,0){0};
+\node[gW] (a1) at (0.92,1.35){1};\node[gT] (b1) at (0.92,0){1};
+\node[gW] (a2) at (1.84,1.35){2};\node[gT] (b2) at (1.84,0){2};
+\node[gW] (a3) at (2.76,1.35){3};\node[gT] (b3) at (2.76,0){3};
+\node[gW] (a4) at (3.68,1.35){4};\node[gT] (b4) at (3.68,0){4};
+\node[gW] (a5) at (4.60,1.35){5};\node[gT] (b5) at (4.60,0){5};
+\node[gW] (a6) at (5.52,1.35){6};\node[gT] (b6) at (5.52,0){6};
+\node[gW] (a7) at (6.44,1.35){7};\node[gT] (b7) at (6.44,0){7};
+\draw[line width=.9pt,draw=c-good,-{Stealth[length=1.6mm]}] (a0)--(b0);
+\draw[line width=.9pt,draw=c-good,-{Stealth[length=1.6mm]}] (a1)--(b5);
+\draw[line width=.9pt,draw=c-good,-{Stealth[length=1.6mm]}] (a2)--(b2);
+\draw[line width=.9pt,draw=c-good,-{Stealth[length=1.6mm]}] (a3)--(b7);
+\draw[line width=.9pt,draw=c-good,-{Stealth[length=1.6mm]}] (a4)--(b4);
+\draw[line width=.9pt,draw=c-good,-{Stealth[length=1.6mm]}] (a5)--(b1);
+\draw[line width=.9pt,draw=c-good,-{Stealth[length=1.6mm]}] (a6)--(b6);
+\draw[line width=.9pt,draw=c-good,-{Stealth[length=1.6mm]}] (a7)--(b3);
+\end{tikzpicture}\end{adjustbox}\capt{\good{Every} number below is hit once. So 1 is hit: $5\cdot5=25\to1$. We can go back, so 5 has an inverse.}}
+\step{$x\to6x\bmod8$,\enspace $\gcd(6,8)=2$}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[gW] (a0) at (0.00,1.35){0};\node[gT] (b0) at (0.00,0){0};
+\node[gW] (a1) at (0.92,1.35){1};\node[gR] (b1) at (0.92,0){1};
+\node[gW] (a2) at (1.84,1.35){2};\node[gT] (b2) at (1.84,0){2};
+\node[gW] (a3) at (2.76,1.35){3};\node[gR] (b3) at (2.76,0){3};
+\node[gW] (a4) at (3.68,1.35){4};\node[gT] (b4) at (3.68,0){4};
+\node[gW] (a5) at (4.60,1.35){5};\node[gR] (b5) at (4.60,0){5};
+\node[gW] (a6) at (5.52,1.35){6};\node[gT] (b6) at (5.52,0){6};
+\node[gW] (a7) at (6.44,1.35){7};\node[gR] (b7) at (6.44,0){7};
+\draw[line width=.9pt,draw=c-now,-{Stealth[length=1.6mm]}] (a0)--(b0);
+\draw[line width=.9pt,draw=c-now,-{Stealth[length=1.6mm]}] (a1)--(b6);
+\draw[line width=.9pt,draw=c-now,-{Stealth[length=1.6mm]}] (a2)--(b4);
+\draw[line width=.9pt,draw=c-now,-{Stealth[length=1.6mm]}] (a3)--(b2);
+\draw[line width=.9pt,draw=c-now,-{Stealth[length=1.6mm]}] (a4)--(b0);
+\draw[line width=.9pt,draw=c-now,-{Stealth[length=1.6mm]}] (a5)--(b6);
+\draw[line width=.9pt,draw=c-now,-{Stealth[length=1.6mm]}] (a6)--(b4);
+\draw[line width=.9pt,draw=c-now,-{Stealth[length=1.6mm]}] (a7)--(b2);
+\end{tikzpicture}\end{adjustbox}\capt{Only 0, 2, 4, 6 are hit, each two times. 1 is \bad{never} hit. 6 has no inverse.}}
+\end{steps}%

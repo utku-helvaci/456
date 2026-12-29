@@ -1,0 +1,6 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\tikzset{ask/.style={draw=c-now,fill=c-nowbg,rounded corners=.8mm,font=\footnotesize,align=center,inner sep=1.6mm,text width=2.35cm,minimum height=1.35cm},yes/.style={tag=c-good,minimum width=2.2cm}}
+\node[ask](a) at (0,0){Is it only a \textbf{tool}?};\node[ask](b) at (3.55,0){Is it about a \textbf{bank card}?};\node[ask](c) at (7.1,0){\textbf{Data or system} damaged or changed?};\node[ask](d) at (10.65,0){\textbf{Inside} without permission?};\node[ask](e) at (14.2,0){A person was \textbf{cheated}?};
+\foreach \u/\v in {a/b,b/c,c/d,d/e}{\draw[msgold] (\u)--node[tiny,above]{no}(\v);}
+\foreach \u/\t in {a/245\slash A,b/245,c/244,d/243,e/fraud}{\node[yes](\u z) at ([yshift=-1.55cm]\u){\textbf{\t}};\draw[msgok] (\u)--node[tiny,right=.8mm]{yes}(\u z);}\end{tikzpicture}\end{adjustbox}%

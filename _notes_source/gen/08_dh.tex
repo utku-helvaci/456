@@ -1,0 +1,42 @@
+\begin{steps}{2}
+\step{1. Public numbers}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $q,\ \alpha$};
+\pic at (5.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (5.00,-0.42) {B};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.00,-0.95){\strut $q,\ \alpha$};
+\end{tikzpicture}\end{adjustbox}\capt{A prime number $q$ and a primitive root $\alpha$. Everybody may know them.}}
+\step{2. Each one chooses a secret number}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $q,\ \alpha$};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-1.47){\strut $X_A<q$ \enspace secret};
+\pic at (5.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (5.00,-0.42) {B};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.00,-0.95){\strut $q,\ \alpha$};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.00,-1.47){\strut $X_B<q$ \enspace secret};
+\end{tikzpicture}\end{adjustbox}}
+\step{3. Compute the public key and send it}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $X_A$ \enspace secret};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-1.47){\strut $Y_B$};
+\pic at (5.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (5.00,-0.42) {B};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.00,-0.95){\strut $X_B$ \enspace secret};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.00,-1.47){\strut $Y_A$};
+\draw[msg] (0.62,0.74)--(4.38,0.74);
+\node[small,anchor=south] at (2.50,0.76) {$Y_A=\alpha^{X_A}\bmod q$};
+\draw[msg] (4.38,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (2.50,0.14) {$Y_B=\alpha^{X_B}\bmod q$};
+\end{tikzpicture}\end{adjustbox}}
+\step{4. Both get the same key $K$}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $K=(Y_B)^{X_A}\bmod q$};
+\pic at (5.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (5.00,-0.42) {B};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.00,-0.95){\strut $K=(Y_A)^{X_B}\bmod q$};
+\end{tikzpicture}\end{adjustbox}\capt{Same number, because $(\alpha^{X_B})^{X_A}=\alpha^{X_A\cdot X_B}=(\alpha^{X_A})^{X_B}$.}}
+\end{steps}%

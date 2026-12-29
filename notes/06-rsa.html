@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 · RSA – CMPE455 notes</title>
+<meta name="description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Midterm topic. RSA: Two keys instead of one: key generation, encryption and decryption with every step, all exam examples.">
+<meta property="og:title" content="6 · RSA – CMPE455 notes">
+<meta property="og:description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Midterm topic. RSA: Two keys instead of one: key generation, encryption and decryption with every step, all exam examples.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%237ddc9a' stroke-width='5'/%3E%3Crect x='14' y='29' width='36' height='24' rx='5' fill='white'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23e07a00'/%3E%3Cpath d='M32 40v7' stroke='%23e07a00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="badge mid">midterm topic</span><span class="title">6 · RSA</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../06_RSA/06_RSA_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>6 · RSA</h1>
+  <p><span class="badge mid">midterm topic</span> 9 pages. On a phone, turn it sideways or pinch to zoom.</p>
+
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="section"><a href="#part-1"><span class="n">One key or two keys?</span><span class="p">1</span></a></li>
+    <li class="subsection"><a href="#sub-1"><span class="n">Two ways to use the keys</span><span class="p">2</span></a></li>
+    <li class="section"><a href="#part-2"><span class="n">The RSA algorithm</span><span class="p">2</span></a></li>
+    <li class="problem"><a href="#problem-6-1"><span class="n">6.1 p&nbsp;=&nbsp;7, q&nbsp;=&nbsp;13, e&nbsp;=&nbsp;5: find the keys. Encrypt M&nbsp;=&nbsp;2 and decrypt it <span class="pill">Midterm session 2025, Q13</span></span><span class="p">3</span></a></li>
+    <li class="problem"><a href="#problem-6-2"><span class="n">6.2 The same keys: encrypt M&nbsp;=&nbsp;5 and decrypt it</span><span class="p">3</span></a></li>
+    <li class="subsection"><a href="#sub-2"><span class="n">Why does it come back?</span><span class="p">4</span></a></li>
+    <li class="problem"><a href="#problem-6-3"><span class="n">6.3 The other way round: lock with d&nbsp;=&nbsp;29, open with e&nbsp;=&nbsp;5</span><span class="p">4</span></a></li>
+    <li class="problem"><a href="#problem-6-4"><span class="n">6.4 p&nbsp;=&nbsp;17, q&nbsp;=&nbsp;11, e&nbsp;=&nbsp;7, M&nbsp;=&nbsp;88</span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-6-5"><span class="n">6.5 p&nbsp;=&nbsp;11, q&nbsp;=&nbsp;5: choose e and find d</span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-6-6"><span class="n">6.6 N&nbsp;=&nbsp;55, M&nbsp;=&nbsp;16: encrypt and decrypt <span class="pill">Final 2018, Q10</span></span><span class="p">6</span></a></li>
+    <li class="problem"><a href="#problem-6-7"><span class="n">6.7 N&nbsp;=&nbsp;77, M&nbsp;=&nbsp;2: encrypt and decrypt. Define all RSA parameters <span class="pill">Final 2019, Q6</span></span><span class="p">7</span></a></li>
+    <li class="problem"><a href="#problem-6-8"><span class="n">6.8 Take p and q from [15,20]. Define an RSA key pair, encrypt and decrypt M&nbsp;=&nbsp;11</span><span class="p">8</span></a></li>
+    <li class="section"><a href="#part-3"><span class="n">Is RSA secure?</span><span class="p">8</span></a></li>
+    <li class="section"><a href="#part-4"><span class="n">Exam questions</span><span class="p">9</span></a></li>
+    <li class="qa"><a href="#question-6-1"><span class="n">RSA settings: modulus, Euler’s totient function, key generation <span class="pill">Midterm session 2025, Q12</span></span><span class="p">9</span></a></li>
+    <li class="qa"><a href="#question-6-2"><span class="n">RSA encryption and decryption <span class="pill">Midterm session 2025, Q13</span></span><span class="p">9</span></a></li>
+    <li class="qa"><a href="#question-6-3"><span class="n">What is encryption with the public key used for? <span class="pill">Midterm session 2025, Q14</span></span><span class="p">9</span></a></li>
+    <li class="qa"><a href="#question-6-4"><span class="n">What is encryption with the private key used for? <span class="pill">Midterm session 2025, Q15</span></span><span class="p">9</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>this step; a message on its way</li>
+    <li><span class="sw old"></span>a value we read; a public key</li>
+    <li><span class="sw good"></span>the answer; right, allowed</li>
+    <li><span class="sw bad"></span>wrong; an attacker; a private key</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/06-rsa/p01.webp" width="1401" height="1776" alt="Page 1 of 9: One key or two keys?" decoding="async"><span class="t" id="part-1" style="top:23.30%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/06-rsa/p02.webp" width="1401" height="1119" alt="Page 2 of 9: Two ways to use the keys; The RSA algorithm" loading="lazy" decoding="async"><span class="t" id="sub-1" style="top:0.50%"></span><span class="t" id="part-2" style="top:42.98%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/06-rsa/p03.webp" width="1401" height="1691" alt="Page 3 of 9: Problem 6.1 p = 7, q = 13, e = 5: find the keys. Encrypt M = 2 and decrypt it; Problem 6.2 The same keys: encrypt M = 5 and decrypt it" loading="lazy" decoding="async"><span class="t" id="problem-6-1" style="top:0.65%"></span><span class="t" id="problem-6-2" style="top:67.02%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/06-rsa/p04.webp" width="1401" height="1540" alt="Page 4 of 9: Why does it come back?; Problem 6.3 The other way round: lock with d = 29, open with e = 5" loading="lazy" decoding="async"><span class="t" id="sub-2" style="top:0.36%"></span><span class="t" id="problem-6-3" style="top:21.39%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/06-rsa/p05.webp" width="1401" height="1667" alt="Page 5 of 9: Problem 6.4 p = 17, q = 11, e = 7, M = 88; Problem 6.5 p = 11, q = 5: choose e and find d" loading="lazy" decoding="async"><span class="t" id="problem-6-4" style="top:0.66%"></span><span class="t" id="problem-6-5" style="top:57.42%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/06-rsa/p06.webp" width="1401" height="991" alt="Page 6 of 9: Problem 6.6 N = 55, M = 16: encrypt and decrypt" loading="lazy" decoding="async"><span class="t" id="problem-6-6" style="top:1.11%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/06-rsa/p07.webp" width="1401" height="1059" alt="Page 7 of 9: Problem 6.7 N = 77, M = 2: encrypt and decrypt. Define all RSA parameters" loading="lazy" decoding="async"><span class="t" id="problem-6-7" style="top:1.04%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/06-rsa/p08.webp" width="1401" height="1794" alt="Page 8 of 9: Problem 6.8 Take p and q from [15,20]. Define an RSA key pair, encrypt and decrypt M = 11; Is RSA secure?" loading="lazy" decoding="async"><span class="t" id="problem-6-8" style="top:0.61%"></span><span class="t" id="part-3" style="top:73.08%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/06-rsa/p09.webp" width="1401" height="1637" alt="Page 9 of 9: Exam questions; RSA settings: modulus, Euler’s totient function, key generation; RSA encryption and decryption; What is encryption with the public key used for?; What is encryption with the private key used for?" loading="lazy" decoding="async"><span class="t" id="part-4" style="top:0.67%"></span><span class="t" id="question-6-1" style="top:4.29%"></span><span class="t" id="question-6-2" style="top:16.82%"></span><span class="t" id="question-6-3" style="top:27.25%"></span><span class="t" id="question-6-4" style="top:37.80%"></span></div><span class="no" aria-hidden="true">9</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="05-des.html"><small>‹ Previous</small>5 · DES: Data Encryption Standard</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+</nav>
+</body>
+</html>

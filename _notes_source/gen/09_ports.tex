@@ -1,0 +1,9 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-mute,fill=c-nowbg,line width=.6pt] (0.00,0.00) rectangle (3.40,0.95);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (1.70,0.47) {0--1023\\\textbf{well known}};
+\draw[draw=c-mute,fill=c-readbg,line width=.6pt] (3.40,0.00) rectangle (9.00,0.95);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (6.20,0.47) {1024--49151\\\textbf{user ports}};
+\draw[draw=c-mute,fill=c-soft,line width=.6pt] (9.00,0.00) rectangle (13.60,0.95);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (11.30,0.47) {49152--65535\\\textbf{private ports}};
+\node[small] at (1.7,-.25){http 80, https 443, dns 53};\node[small] at (6.2,-.25){programs that wait for connections};\node[small] at (11.3,-.25){clients, for a short time};
+\end{tikzpicture}\end{adjustbox}%

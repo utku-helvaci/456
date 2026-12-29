@@ -1,0 +1,7 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\pic at (0,0){evil};\node[who,text=c-bad,anchor=north] at (0,-.42){bot herder};\draw[msgbad] (.6,0)--node[small,above]{command}(2.7,0);
+\pic at (3.3,0){server=c-bad};\node[who,text=c-bad,anchor=north] at (3.3,-.45){C\&C server\\(command and control)};
+\foreach \y/\i in {1.5/1,.5/2,-.5/3,-1.5/4}{\pic[scale=.85] at (7.6,\y){pc=c-bad};\draw[msgbad] (4.0,0)--(7.0,\y);\draw[msgbad] (8.15,\y)--(11.6,0);}
+\node[who,text=c-bad,anchor=north] at (7.6,-2.0){zombies (infected computers)};\pic at (12.3,0){server};\node[who,anchor=north] at (12.3,-.42){victim};
+\node[small,anchor=west] at (13.1,.55){\textbf{DDoS attack}};\node[small,anchor=west] at (13.1,.05){spam};\node[small,anchor=west] at (13.1,-.45){stolen card numbers};\end{tikzpicture}\end{adjustbox}%

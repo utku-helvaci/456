@@ -1,0 +1,345 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{09}{Network Security 1: Ethernet, ARP, IP, TCP}{How packets travel, and how an attacker cheats on every layer.}
+  {Ch05\_1 Link Layer, Ch05\_2 Network Layer, Ch05\_3 Transport Layer, final problem session 1.1.2026 (Q6--Q8), problem sessions 2023, final 2018 (Q15), final 2019 (Q10)}
+
+\section{Packets and networks}
+Two computers do not send one long message. They split it into \textbf{packets}.
+\cfig{09_split}
+\begin{plainbox}
+\textbf{Host} = a computer that sends or receives.\enspace \textbf{Router} = a computer between them that passes packets on.\enspace \textbf{Hop} = one step from router to router.\enspace \textbf{Protocol} = the rules for talking.
+\end{plainbox}
+
+\Needspace{7cm}
+\textbf{Packet switching.} Every packet finds its own way:
+
+\fig{09_switching}
+\Needspace{5cm}
+{\centering\footnotesize\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+ & \textbf{Circuit switching (old telephone)} & \textbf{Packet switching (Internet)}\\\midrule
+Way & one way, made when the call starts & every packet alone, ways can be different\\
+How long & kept until the call ends & nothing is kept\\
+Promise & the line is yours & \textbf{best effort}: packets can be lost, come late, twice or in the wrong order\\\bottomrule
+\end{tabularx}\par}
+
+\vspace{2mm}
+\textbf{LAN} (local area network) = computers close to each other.\enspace \textbf{WAN} (wide area network) = many LANs together, for example the Internet.\enspace
+\textbf{AS} (autonomous system) = a group of routers that belongs to one organization.
+
+\section{The five layers}
+Every layer has one job and uses the layer below it.
+
+\cfig{09_layers}
+A router opens a packet only up to the \textbf{network} layer. The dashed lines are \emph{virtual} channels: each layer ``talks'' with the same layer on the other side. Only the lowest line is a real wire.
+\cfig{09_layer_table}
+
+\Needspace{7cm}
+\subsection{Encapsulation: a packet in a packet}
+Sending means: go down and pack. Every layer puts its \textbf{header} in front. The link layer also puts a \textbf{footer} at the end.
+
+\fig{09_encap}
+\cfig{09_nest}
+The receiver goes up and unpacks: it takes off one header after the other.
+
+\Needspace{6cm}
+\subsection{The OSI model has seven layers}
+\cfig{09_osi}
+
+\Needspace{5cm}
+\subsection{Is this safe? No.}
+{\centering\footnotesize\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+\textbf{Goal} & \textbf{Problem} & \textbf{What helps}\\\midrule
+Confidentiality & headers and data are \bad{not encrypted} & HTTPS (application layer) or IPsec (network layer)\\
+Integrity & checksums find accidents, but not attackers & cryptographic checks higher up, or IPsec\\
+Availability & an attacker can send a flood of requests & stronger servers, block bad traffic\\\bottomrule
+\end{tabularx}\par}
+
+\section{Ethernet: one local network}
+Ethernet (IEEE 802.3) is a cable \emph{and} a link-layer protocol. All machines use one line together: a \textbf{common bus}.
+
+\fig{09_collision}
+A \textbf{network segment} is the part of the LAN where everybody hears everybody.
+
+\subsection{Hub and switch}
+In a \textbf{star}, all cables go to one box in the middle.
+
+\fig{09_hubswitch}
+\Needspace{6cm}
+\textbf{How does a switch know the ports?} It reads the \emph{sender} address of every frame:
+
+\fig{09_learn}
+
+\subsection{MAC addresses}
+Every network card has a \textbf{MAC address} (media access control): 48 bits = 6 bytes.
+\cfig{09_mac}
+\begin{methodbox}[Exam recipe: is this MAC address local?]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item Take the \textbf{first} byte (the most significant one) and write it with 8 bits.
+\item Look at the \textbf{second bit from the right}. 1: locally administered (an administrator or a program set it). 0: from the factory.
+\item The last bit: 0 = for one machine, 1 = for a group.
+\end{enumerate}
+\end{methodbox}
+
+\problem[6cm]{Read five MAC addresses}{Ch05\_1, slides 34--36, and arp -a on slide 21 of Ch05\_2}
+\cfig{09_mac_table}
+
+\Needspace{6cm}
+\textbf{MAC spoofing} = to use the MAC address of another machine.\par\vspace{1mm}
+\noindent\side{.49}{\bad{The attack}}{\begin{tikzpicture}\node[flow] (a) at (0,0){find the MAC\\of the target};\node[flow](b) at (2.9,0){give it to your\\own card};\node[flow](c) at (5.8,0){switch the\\target off};\draw[msg,draw=c-head](a)--(b);\draw[msg,draw=c-head](b)--(c);\end{tikzpicture}\capt{So you pass a switch that allows only registered MAC addresses (\textbf{MAC filtering}).}}\hfill
+\side{.49}{\good{Counter-measures}}{\begin{tikzpicture}\node[flow,draw=c-good,fill=c-goodbg] (a) at (0,0){block the port when a\\machine is unplugged};\node[flow,draw=c-good,fill=c-goodbg](b) at (4.2,0){do not allow the same\\MAC address twice};\end{tikzpicture}\capt{Both are settings of the switch.}}
+
+\subsection{The Ethernet frame}
+\cfig{09_frame}
+{\footnotesize Between source MAC and type there can be a tag of 4 bytes (802.1Q). From the destination MAC to the CRC a frame has 64 to 1522 bytes.\par}
+
+\textbf{Preamble}: 1010\dots{} so that the receiver finds the beat. \textbf{SFD} (start of frame delimiter): ends with 11, ``now it starts''.
+
+\subsection{CRC-32: did the wire make a mistake?}
+\textbf{CRC} = cyclic redundancy check. The sender computes a 32-bit number from the frame and writes it at the end. The receiver computes it again.
+\begin{code}
+\cl{0}{crc \ensuremath{\leftarrow} \texttt{0xFFFFFFFF}}{start: 32 ones}
+\cl{0}{\kw{for each} byte \kw{in} data \kw{do}}{}
+\cl{1.5}{nLookupIndex \ensuremath{\leftarrow} (crc \kw{xor} byte) \kw{and} \texttt{0xFF}}{keep only the last 8 bits}
+\cl{1.5}{crc \ensuremath{\leftarrow} (crc \kw{shr} 8) \kw{xor} CRCTable[nLookupIndex]}{table with 256 constants}
+\cl{0}{crc \ensuremath{\leftarrow} crc \kw{xor} \texttt{0xFFFFFFFF}}{turn all bits around}
+\end{code}
+
+\problem[9cm]{First nLookupIndex for byte = 123}{final January 2019, Q10}
+\fig{09_crc}
+{\centering\answer{nLookupIndex $=\hex{84}=\mathbf{132}$.}\par}
+Steps 4 to 6 were not asked. They show how the function goes on.
+
+\begin{keybox}\textbf{Slip in the old solution:} it writes $8\cdot16+4=152$. The right number is 132.\end{keybox}
+
+\Needspace{5cm}
+\textbf{CRC finds accidents, not attackers:}
+
+\fig{09_crcerr}
+
+\section{ARP: from IP address to MAC address}
+\textbf{ARP} = address resolution protocol. You know the IP address. The frame needs the MAC address.
+
+\fig{09_arp}
+\Needspace{6cm}
+\textbf{Inside an ARP packet} (28 bytes, in the payload of a frame). Example with 10.12.2.73 and 10.12.2.1:
+\cfig{09_arppacket}
+In the request the target MAC is all zeros, because we do not know it yet. In the reply the sender MAC is \good{the answer}.
+
+\subsection{ARP spoofing = ARP cache poisoning}
+Eve wants to read what Alice sends to the Internet. Bob is the gateway (the way out of the LAN).
+
+\fig{09_spoof}
+\begin{exambox}[Why does it work? (write this)]
+\begin{itemize}
+\item ARP has \textbf{no authentication}: every machine can say ``this IP address is mine''.
+\item ARP is \textbf{stateless}: a machine takes a reply even if it never sent a request.
+\item Every new reply overwrites the old line in the cache.
+\end{itemize}
+\end{exambox}
+
+\problem[7cm]{Find something strange in this ARP table}{Ch05\_1, slide 47: output of arp -a}
+\cfig{09_arpa}
+\textbf{Two IP addresses have the same MAC address.} This is the typical sign of ARP spoofing. (It can also be harmless: one machine can have two IP addresses.)
+
+\Needspace{5cm}
+{\centering\footnotesize\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}clL@{}}\toprule
+ & \textbf{Counter-measure} & \textbf{How it helps}\\\midrule
+1 & only trusted users in the LAN & Eve must be inside the LAN for this attack\\
+2 & look for the same MAC address twice & finds the attack\\
+3 & \textbf{static} ARP tables & the administrator writes the table by hand; replies cannot change it. Safe, but a lot of work\\
+4 & special software & checks every ARP packet against stored records\\\bottomrule
+\end{tabularx}\par}
+
+\begin{keybox}
+\textbf{DoS} = denial of service: make a service unusable, usually with a flood of requests. \textbf{DDoS} = \emph{distributed}: the flood comes from many machines at once, so blocking one sender does not help. Like a crowd in the door of a shop.
+\end{keybox}
+
+\section{IP: from one end of the Internet to the other}
+\begin{plainbox}
+IP is like the \textbf{post}: you write an address on every letter and throw it into the box. No promise, no receipt. IP is \textbf{connectionless} (every packet travels alone), \textbf{unreliable} (no acknowledgement) and \textbf{best effort}.
+\end{plainbox}
+IPv4 addresses have \textbf{32 bits} (4 numbers: 192.168.1.100), IPv6 addresses have \textbf{128 bits}.
+
+\Needspace{8cm}
+\subsection{Routing: which way?}
+\cfig{09_route}
+\textbf{\good{Packet 1}: the target is in the same LAN.} Send it directly. ARP finds the MAC address of server A.\par
+\textbf{\now{Packet 2}: the target is not in the LAN.} Send it to the \textbf{gateway}. ARP finds the MAC address of the gateway. Then routers pass it on.
+
+\Needspace{6cm}
+\textbf{What does a router do with a packet?} Three possible actions: drop, deliver, forward.
+\cfig{09_router}
+\begin{keybox}
+\textbf{TTL} (time to live, also hop limit) starts with at most 255. Every router makes it smaller by 1. So a packet cannot run in a circle for ever. Because the TTL is in the header, every router must compute the \textbf{header checksum} again.
+\end{keybox}
+
+\Needspace{5cm}
+\noindent\begin{minipage}[t]{.53\linewidth}\centering\footnotesize\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+ & \textbf{OSPF} & \textbf{BGP}\\\midrule
+Name & Open Shortest Path First & Border Gateway Protocol\\
+Where & \textbf{inside} one AS & \textbf{between} ASs\\
+Rule & shortest path & contracts between the owners. Not always the shortest\\\bottomrule
+\end{tabularx}\end{minipage}\hfill
+\begin{minipage}[t]{.44\linewidth}\centering\footnotesize\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+ & \textbf{Switch} & \textbf{Router}\\\midrule
+Layer & link & network\\
+Joins & machines of one network & several networks\\
+Uses & MAC addresses it learned & routing table with IP addresses\\\bottomrule
+\end{tabularx}\end{minipage}
+
+\Needspace{6cm}
+\subsection{The IPv4 header}
+\cfig{09_iphead}
+{\footnotesize The numbers on the left are the first bit of each row. Without options the header has $5\cdot32=160$ bits = 20 bytes. \textbf{Protocol} says what is inside: ICMP, TCP or UDP.\par}
+
+\subsection{Subnet mask: which part is the network?}
+\problem[7cm]{Address 192.168.1.100 with mask 255.255.255.0}{Ch05\_2, Table 5.1}
+Write everything in bits. \textbf{Network part} = address AND mask. \textbf{Host part} = address XOR network part.\par\vspace{1mm}
+\fig{09_mask}
+{\centering\answer{C is the network part: 192.168.1.0.\enspace D is the host part: 0.0.0.100.}\par}
+\begin{keybox}\textbf{Short way:} mask byte 255 keeps the byte, mask byte 0 deletes it.\end{keybox}
+
+\Needspace{5cm}
+\textbf{Sizes of networks:}
+\cfig{09_classes}
+Host bits ``all 0'' (the network itself) and ``all 1'' (broadcast) are not for machines. So class C has $256-2=\mathbf{254}$ usable addresses.
+
+\section{ICMP: ping, traceroute and two attacks}
+\textbf{ICMP} (Internet control message protocol) carries small test and error messages inside IP packets.\par\vspace{1mm}
+{\centering\footnotesize\begin{tabular}{@{}ll@{\hspace{10mm}}ll@{}}\toprule
+echo request & ``Do you hear me?'' & time exceeded & ``The TTL of your packet was 0.''\\
+echo response & ``Yes.'' & destination unreachable & ``I cannot deliver it.''\\\bottomrule
+\end{tabular}\par}
+
+\fig{09_ping}
+\Needspace{6cm}
+\textbf{Traceroute} (Windows: tracert) finds all routers on the way. The trick is a TTL that grows:
+
+\fig{09_trace}
+{\footnotesize Each line of the output shows the hop number, three round-trip times and the name or IP address of the router. A star * means: no answer in time.\par}
+
+\Needspace{6cm}
+\textbf{Two attacks with echo requests:}
+
+\fig{09_icmp}
+
+\Needspace{8cm}
+\section{IP spoofing}
+\cfig{09_ipspoof}
+\textbf{So what is it good for?} For attacks where the attacker does not need an answer: \textbf{denial of service} (ping flood, smurf, SYN flood). It also hides the attacker.
+
+\Needspace{5cm}
+\textbf{It cannot be prevented, but a border router can filter:}
+
+\fig{09_border}
+\begin{exambox}[Four weak points of IP]
+\begin{enumerate}
+\item No encryption: everybody on the way can read the packet.
+\item No check of the source address: \textbf{IP spoofing}.
+\item No integrity: header and data can be changed on the way.
+\item No limit: anybody can send a flood of packets.
+\end{enumerate}
+\end{exambox}
+
+\Needspace{7cm}
+\section{TCP and UDP}
+{\centering\footnotesize\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+ & \textbf{TCP} & \textbf{UDP}\\\midrule
+Kind & \textbf{connection-oriented}: set up, send, tear down & \textbf{connectionless}: just send\\
+Promise & everything arrives, in the right order & no promise\\
+How & sequence numbers, ACK for every packet, checksum & nothing of this, therefore fast\\
+Used for & web, e-mail, SSH, FTP & DNS, Internet telephone, video\\\bottomrule
+\end{tabularx}\par}
+
+\Needspace{4cm}
+\textbf{Ports} (16 bits) say which \emph{program} on the machine gets the data:
+\cfig{09_ports}
+
+\Needspace{6cm}
+\textbf{The TCP header:}
+\cfig{09_tcphead}
+
+\Needspace{6cm}
+\subsection{The three-way handshake}
+\cfig{09_hand}
+ack = ``the next number I wait for''. So it is always \textbf{the number that came, plus 1}.
+
+\Needspace{7cm}
+\subsection{SYN flood: a denial-of-service attack}
+\fig{09_syn}
+\Needspace{5cm}
+\textbf{The defence: SYN cookies.} The server does not remember anything until the third step. \extralabel{extra}
+
+\fig{09_cookie}
+
+\section{The reading part of the slides \readlabel[reading assignment]}
+\textbf{Packet sniffing} = reading packets of other people. A network card normally ignores foreign frames. In \textbf{promiscuous mode} it keeps all of them. Wireshark is a program for this.\par
+\good{Defence:} switches instead of hubs, and above all \textbf{encryption} (HTTPS, SSH): the attacker sees only garbage. ARP watch: alarm when the same machine appears twice in the ARP cache.
+
+\Needspace{6cm}
+\textbf{TCP: sending data and saying goodbye}
+
+\fig{09_teardown}
+\textbf{Congestion control.} The \textbf{congestion window} says how much may be on the way without ACK. It starts small and grows with every ACK. A lost packet means ``traffic jam'': make it smaller.\par
+\textbf{Optimistic ACK attack:} a false client sends ACKs for data that it has not received yet. The server thinks ``the line is fast'' and sends more and more, until the network is full.
+
+\Needspace{5cm}
+\textbf{TCP session hijacking.} The attacker listens, and then continues the talk with the right numbers and the client's address:
+\cfig{09_hijack}
+Rule: next seq = old seq + length. The attacker saw packets 1 and 2 and so knows both numbers. \good{Defence:} encryption and authentication (IPsec or the application layer).
+
+\Needspace{5cm}
+\textbf{Port knocking}
+
+\fig{09_knock}
+With $k$ knocks there are $65536^k$ possibilities, so trying is hopeless. Against replay: a sequence that changes with the time.
+
+\Needspace{4cm}
+\textbf{IP traceback: where did the flood really come from?} Every router writes its address into the packet with probability $p$ (it overwrites the old one). The victim counts:
+\cfig{09_mark}
+The nearest router R3 is seen most often, the farthest R1 most rarely. So the order gives the way back.
+
+\examsection
+\qa{Five-layer Internet structure, IP addresses, IPv4, IPv6, hosts, routers, hops, packets, headers, footers, payload}{final session 2026, Q6; sessions 2022, 2023}{%
+\textbf{Five layers:} application, transport, network, link, physical. \textbf{IPv4} address: 32 bits, \textbf{IPv6} address: 128 bits. \textbf{Hosts} are the computers connected by the Internet. \textbf{Routers} connect the networks. \textbf{Hops} are the steps over the routers between two hosts.\par
+\textbf{Packets} are the data units of the network. A \textbf{header} is at the beginning (addresses, control data), a \textbf{footer} is at the end (checksum), the \textbf{payload} is the content between them.}
+\qa{Ethernet, common bus, star topology, hubs, switches, MAC addresses, MAC address structure, local MAC administering}{final session 2026, Q7; sessions 2022, 2023}{%
+\textbf{Ethernet} is the standard of the link layer. It works like a \textbf{common bus}. The bus can also be built as a \textbf{star} with a hub in the middle. A \textbf{hub} sends every frame to all machines. A \textbf{switch} sends it only to the right machine, because it learned the MAC addresses.\par
+A \textbf{MAC address} has 48 bits: the first 3 bytes are the organization (OUI), the last 3 bytes are the number of the network card. The \textbf{second least significant bit of the first byte} tells: 1 = locally administered, 0 = globally unique (from the factory).}
+\qa{Ethernet frame structure, CRC32, ARP protocol, ARP request, ARP reply, ARP cache, ARP spoofing, ARP cache poisoning, counter-measures, IP protocol, IP spoofing}{final session 2026, Q8; final 2018, Q15}{%
+\textbf{Frame:} header (destination MAC, source MAC, type), payload, footer (CRC-32 for accidental errors).\par
+\textbf{ARP} finds the MAC address for an IP address. \textbf{Request}: ``who has IP$_1$? tell IP$_2$'', broadcast. \textbf{Reply}: ``IP$_1$ is at MAC'', unicast. The pair is stored in the \textbf{ARP cache}.\par
+\textbf{ARP spoofing:} the attacker sends false replies, so the attacker's MAC address stands in the caches of the victims (\textbf{cache poisoning}). Now the attacker is a man in the middle, or stops the traffic. It works because ARP has no authentication. \textbf{Counter-measures:} trusted users only, look for double MAC addresses, static ARP tables, ARP software.\par
+\textbf{IP} moves packets between any two hosts, best effort. \textbf{IP spoofing:} the attacker writes a false source address. The answer goes to that address, so it is used for DoS. Border routers can filter such packets.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item ARP \textbf{request} = broadcast, ARP \textbf{reply} = unicast.
+\item ARP asks for the MAC address. (DNS asks for the IP address.)
+\item With IP spoofing the attacker gets \textbf{no} answer. With ARP spoofing the attacker gets \textbf{all} the traffic.
+\item CRC-32 finds errors of the wire. It is not a protection against attackers.
+\item MAC addresses change at every hop. The IP addresses stay the same from end to end.
+\item The local bit is the second bit \textbf{from the right} in the \textbf{first} byte.
+\end{itemize}
+\end{trapbox}
+\begin{keybox}
+\textbf{Slips in the slides.} Link layer, slide 63: static ARP tables ``does prevent an attacker from spoofing a MAC address'' must be ``does \emph{not} prevent''. Transport layer, slide 18: ``65536k combinations'' must be $65536^k$. Problem session January 2023: ``the 2nd 3 bits'' of a MAC address are 3 \emph{bytes}.
+\end{keybox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{Layers} & application, transport (port 16 bits), network (IP 32/128 bits), link (MAC 48 bits), physical\\
+\textbf{Encapsulation} & [frame header [IP header [TCP header [data]]] frame footer]\\
+\textbf{Hub / switch / router} & to all / to the right port (MAC) / between networks (IP)\\
+\textbf{CRC-32} & index = (crc xor byte) and FF;\enspace crc = (crc shr 8) xor table[index]\\
+\textbf{ARP} & request to all, reply to one, stored in the cache; no authentication $\to$ spoofing\\
+\textbf{Router} & TTL $-1$; drop, deliver or forward\\
+\textbf{Mask} & network = address AND mask,\enspace host = address XOR network\\
+\textbf{Attacks} & ping flood, smurf (broadcast + false source), IP spoofing, SYN flood\\
+\textbf{Handshake} & SYN $x$;\enspace SYN-ACK $y$, $x+1$;\enspace ACK $x+1$, $y+1$\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

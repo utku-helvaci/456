@@ -1,0 +1,10 @@
+\begin{steps}{4}
+\step{1. S makes a key pair}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){server};\node[who,anchor=north] at (0,-.42){S};\pic at (1.3,.2){key=c-read};\node[small,anchor=west] at (1.75,.2){$P_S$};\pic at (1.3,-.25){key=c-bad};\node[small,anchor=west] at (1.75,-.25){$R_S$};\end{tikzpicture}\end{adjustbox}\capt{public and private}}
+\step{2. S sends the public key}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){server};\node[who,anchor=north] at (0,-.42){S};\pic at (2.9,0){bank=c-now};\node[who,anchor=north] at (2.9,-.42){CA};\draw[msg] (.5,.05)--node[small,above]{name, $P_S$}(2.3,.05);\end{tikzpicture}\end{adjustbox}\capt{$R_S$ stays secret at S.}}
+\step{3. The CA checks S}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){bank=c-now};\node[who,anchor=north] at (0,-.42){CA};\pic at (2.6,0){person};\draw[msgread] (.6,.05)--node[small,above]{phone, letter}(2.1,.05);\end{tikzpicture}\end{adjustbox}\capt{Is it really Macy's?}}
+\step{4. The CA signs}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){bank=c-now};\node[who,anchor=north] at (0,-.42){CA};\pic at (2.9,0){server};\node[who,anchor=north] at (2.9,-.42){S};\draw[msgok] (.6,-.12)--(2.4,-.12);\pic[scale=.8] at (1.45,.27){cert};\end{tikzpicture}\end{adjustbox}\capt{Signed with the \bad{private} key of the CA. S shows it to everybody.}}
+\end{steps}%

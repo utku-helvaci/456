@@ -1,0 +1,20 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[who,anchor=east] at (-.15,0.25){Class A};
+\draw[draw=c-mute,fill=c-nowbg,line width=.6pt] (0.00,-0.00) rectangle (2.32,0.50);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (1.16,0.25) {network: 8 bits};
+\draw[draw=c-mute,fill=c-readbg,line width=.6pt] (2.32,-0.00) rectangle (9.28,0.50);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (5.80,0.25) {host: 24 bits};
+\node[small,anchor=west] at (9.4,0.25){$2^{24}=16\,777\,216$ addresses: governments, telecom};
+\node[who,anchor=east] at (-.15,-0.50){Class B};
+\draw[draw=c-mute,fill=c-nowbg,line width=.6pt] (0.00,-0.75) rectangle (4.64,-0.25);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (2.32,-0.50) {network: 16 bits};
+\draw[draw=c-mute,fill=c-readbg,line width=.6pt] (4.64,-0.75) rectangle (9.28,-0.25);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (6.96,-0.50) {host: 16 bits};
+\node[small,anchor=west] at (9.4,-0.50){$2^{16}=65\,536$ addresses: providers, large firms};
+\node[who,anchor=east] at (-.15,-1.25){Class C};
+\draw[draw=c-mute,fill=c-nowbg,line width=.6pt] (0.00,-1.50) rectangle (6.96,-1.00);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (3.48,-1.25) {network: 24 bits};
+\draw[draw=c-mute,fill=c-readbg,line width=.6pt] (6.96,-1.50) rectangle (9.28,-1.00);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (8.12,-1.25) {host: 8 bits};
+\node[small,anchor=west] at (9.4,-1.25){$2^{8}=256$ addresses: small firms};
+\end{tikzpicture}\end{adjustbox}%

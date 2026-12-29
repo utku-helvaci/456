@@ -1,0 +1,8 @@
+\begin{steps}{2}
+\step{Symmetric (Caesar, DES, AES): \textbf{one} key}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person};\node[who] at (0,-.6){Bob};\pic at (6.2,0){person};\node[who] at (6.2,-.6){Alice};\draw[msg] (.7,0)--node[small,above]{ciphertext}(5.5,0);\pic at (0,-1.25){key};\pic at (6.2,-1.25){key};\draw[labar,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (.6,-1.25)--node[lab,above]{the same secret key}(5.6,-1.25);
+\end{tikzpicture}\end{adjustbox}\capt{Problem: how do both get the key without anybody else seeing it?}}
+\step{Asymmetric (RSA): \textbf{two} keys}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person};\node[who] at (0,-.6){Bob};\pic at (6.2,0){person};\node[who] at (6.2,-.6){Alice};\draw[msg] (.7,0)--node[small,above]{ciphertext}(5.5,0);\pic at (0,-1.25){key=c-read};\node[small,anchor=west,text=c-read] at (.45,-1.25){\textbf{public} key of Alice};\pic at (6.2,-1.25){key=c-bad};\node[small,anchor=east,text=c-bad] at (5.75,-1.25){\textbf{private} key};
+\end{tikzpicture}\end{adjustbox}\capt{The public key may be known to everybody. The private key never leaves Alice.}}
+\end{steps}%

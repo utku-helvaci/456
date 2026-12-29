@@ -1,0 +1,19 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0.90) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (0.00,0.50) {attacker\\\normalfont\scriptsize 9.8.7.6};
+\pic at (8.40,0.00) {server=c-head};
+\node[who,text=c-head,anchor=north] at (8.40,-0.40) {web server\\\normalfont\scriptsize 5.5.5.5};
+\pic at (0.00,-1.00) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-1.40) {innocent PC\\\normalfont\scriptsize 1.2.3.4};
+\draw[msgbad] (.6,.85)--(7.8,.2);\draw[msgread] (7.8,-.15)--(.7,-.95);
+\draw[draw=c-mute,fill=c-badbg,line width=.6pt] (2.30,1.00) rectangle (4.20,1.48);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (3.25,1.24) {from \bad{1.2.3.4}};
+\draw[draw=c-mute,fill=white,line width=.6pt] (4.20,1.00) rectangle (5.80,1.48);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (5.00,1.24) {to 5.5.5.5};
+\draw[draw=c-mute,fill=white,line width=.6pt] (2.30,-1.45) rectangle (4.20,-0.97);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (3.25,-1.21) {from 5.5.5.5};
+\draw[draw=c-mute,fill=white,line width=.6pt] (4.20,-1.45) rectangle (5.80,-0.97);
+\node[font=\footnotesize,align=center,inner sep=0pt] at (5.00,-1.21) {to 1.2.3.4};
+\node[small,anchor=west,text=c-bad] at (9.6,.55){The source address is a \textbf{lie}.};\node[small,anchor=west] at (9.6,.1){Nobody checks it.};
+\node[small,anchor=west,text=c-read] at (9.6,-.55){The answer goes to 1.2.3.4,};\node[small,anchor=west,text=c-read] at (9.6,-.95){not to the attacker.};
+\end{tikzpicture}\end{adjustbox}%

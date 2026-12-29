@@ -1,0 +1,5 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic[scale=1.25] at (0,0){doc};\pic[scale=1.25] at (1.55,-.05){key=c-bad};\pic[scale=1.25] at (3.3,0){cert};\pic[scale=1.25] at (5.0,-.05){key=c-read};\pic[scale=1.25] at (6.5,0){lock=c-good};
+\draw[msg] (.5,0)--(1.0,0);\draw[msg] (2.15,0)--(2.65,0);\draw[msg] (4.0,0)--(4.5,0);\draw[msgok] (5.6,0)--(6.05,0);
+\node[small] at (1.55,-.55){sign};\node[small] at (5.0,-.55){check};
+\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,56 @@
+\begin{steps}{4}
+\step{Start: a is infected}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[gv,fill=c-bad,text=white,draw=c-bad](a) at (0,0){a};
+\node[gv,fill=white](b) at (1.5,0.85){b};
+\node[gv,fill=white](c) at (1.5,-0.85){c};
+\node[gv,fill=c-goodbg,draw=c-good](d) at (3.0,1.35){d};
+\node[gv,fill=white](e) at (3.0,0.1){e};
+\node[gv,fill=white](f) at (3.0,-1.35){f};
+\node[gv,fill=white](g) at (4.5,0.85){g};
+\node[gv,fill=c-goodbg,draw=c-good](h) at (4.5,-0.6){h};
+\node[gv,fill=white](i) at (4.5,-1.55){i};
+\end{tikzpicture}\end{adjustbox}\capt{\good{d} and \good{h} have the newest update.}}
+\step{Step 1: 3 infected}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[gv,fill=c-bad,text=white,draw=c-bad](a) at (0,0){a};
+\node[gv,fill=c-badbg,draw=c-bad,line width=1.2pt](b) at (1.5,0.85){b};
+\node[gv,fill=c-badbg,draw=c-bad,line width=1.2pt](c) at (1.5,-0.85){c};
+\node[gv,fill=c-goodbg,draw=c-good](d) at (3.0,1.35){d};
+\node[gv,fill=white](e) at (3.0,0.1){e};
+\node[gv,fill=white](f) at (3.0,-1.35){f};
+\node[gv,fill=white](g) at (4.5,0.85){g};
+\node[gv,fill=c-goodbg,draw=c-good](h) at (4.5,-0.6){h};
+\node[gv,fill=white](i) at (4.5,-1.55){i};
+\draw[msgbad] (a)--(b);
+\draw[msgbad] (a)--(c);
+\end{tikzpicture}\end{adjustbox}\capt{a finds the holes in b and c.}}
+\step{Step 2: 5 infected}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[gv,fill=c-bad,text=white,draw=c-bad](a) at (0,0){a};
+\node[gv,fill=c-bad,text=white,draw=c-bad](b) at (1.5,0.85){b};
+\node[gv,fill=c-bad,text=white,draw=c-bad](c) at (1.5,-0.85){c};
+\node[gv,fill=c-goodbg,draw=c-good](d) at (3.0,1.35){d};
+\node[gv,fill=c-badbg,draw=c-bad,line width=1.2pt](e) at (3.0,0.1){e};
+\node[gv,fill=c-badbg,draw=c-bad,line width=1.2pt](f) at (3.0,-1.35){f};
+\node[gv,fill=white](g) at (4.5,0.85){g};
+\node[gv,fill=c-goodbg,draw=c-good](h) at (4.5,-0.6){h};
+\node[gv,fill=white](i) at (4.5,-1.55){i};
+\draw[msgold,draw=c-gray] (b)--(d);
+\draw[msgbad] (b)--(e);
+\draw[msgbad] (c)--(f);
+\draw[msgbad] (c)--(e);
+\end{tikzpicture}\end{adjustbox}\capt{b fails at \good{d}. Both b and c hit e.}}
+\step{Step 3: 7 infected}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[gv,fill=c-bad,text=white,draw=c-bad](a) at (0,0){a};
+\node[gv,fill=c-bad,text=white,draw=c-bad](b) at (1.5,0.85){b};
+\node[gv,fill=c-bad,text=white,draw=c-bad](c) at (1.5,-0.85){c};
+\node[gv,fill=c-goodbg,draw=c-good](d) at (3.0,1.35){d};
+\node[gv,fill=c-bad,text=white,draw=c-bad](e) at (3.0,0.1){e};
+\node[gv,fill=c-bad,text=white,draw=c-bad](f) at (3.0,-1.35){f};
+\node[gv,fill=c-badbg,draw=c-bad,line width=1.2pt](g) at (4.5,0.85){g};
+\node[gv,fill=c-goodbg,draw=c-good](h) at (4.5,-0.6){h};
+\node[gv,fill=c-badbg,draw=c-bad,line width=1.2pt](i) at (4.5,-1.55){i};
+\draw[msgbad] (e)--(g);
+\draw[msgold,draw=c-gray] (e)--(h);
+\draw[msgbad] (f)--(i);
+\draw[msgbad,dashed] (f)--(c);
+\end{tikzpicture}\end{adjustbox}\capt{e fails at \good{h}. f tries c \textbf{again} (dashed): c is ill already.}}
+\end{steps}%

@@ -1,0 +1,24 @@
+\begin{steps}{3}
+\step{$\gcd(3768,1701)$}{{\footnotesize\renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}r@{\,}c@{\,}r@{\,}c@{\,}r@{\,}c@{\,}r@{\hspace{3mm}}l@{}}3768 & $=$ & 2 & $\cdot$ & \rd{1701} & $+$ & \now{366} & $\gcd(1701,366)$\\
+1701 & $=$ & 4 & $\cdot$ & \rd{366} & $+$ & \now{237} & $\gcd(366,237)$\\
+366 & $=$ & 1 & $\cdot$ & \rd{237} & $+$ & \now{129} & $\gcd(237,129)$\\
+237 & $=$ & 1 & $\cdot$ & \rd{129} & $+$ & \now{108} & $\gcd(129,108)$\\
+129 & $=$ & 1 & $\cdot$ & \rd{108} & $+$ & \now{21} & $\gcd(108,21)$\\
+108 & $=$ & 5 & $\cdot$ & \rd{21} & $+$ & \now{3} & $\gcd(21,3)$\\
+21 & $=$ & 7 & $\cdot$ & \colorbox{c-goodbg}{$\mathbf{3}$} & $+$ & 0 & $\gcd(3,0)=3$\\
+\end{tabular}}\capt{$\gcd=3$}}
+\step{$\gcd(123,34)$}{{\footnotesize\renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}r@{\,}c@{\,}r@{\,}c@{\,}r@{\,}c@{\,}r@{\hspace{3mm}}l@{}}123 & $=$ & 3 & $\cdot$ & \rd{34} & $+$ & \now{21} & $\gcd(34,21)$\\
+34 & $=$ & 1 & $\cdot$ & \rd{21} & $+$ & \now{13} & $\gcd(21,13)$\\
+21 & $=$ & 1 & $\cdot$ & \rd{13} & $+$ & \now{8} & $\gcd(13,8)$\\
+13 & $=$ & 1 & $\cdot$ & \rd{8} & $+$ & \now{5} & $\gcd(8,5)$\\
+8 & $=$ & 1 & $\cdot$ & \rd{5} & $+$ & \now{3} & $\gcd(5,3)$\\
+5 & $=$ & 1 & $\cdot$ & \rd{3} & $+$ & \now{2} & $\gcd(3,2)$\\
+3 & $=$ & 1 & $\cdot$ & \rd{2} & $+$ & \now{1} & $\gcd(2,1)$\\
+2 & $=$ & 2 & $\cdot$ & \colorbox{c-goodbg}{$\mathbf{1}$} & $+$ & 0 & $\gcd(1,0)=1$\\
+\end{tabular}}\capt{$\gcd=1$: relatively prime}}
+\step{$\gcd(103,24)$}{{\footnotesize\renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}r@{\,}c@{\,}r@{\,}c@{\,}r@{\,}c@{\,}r@{\hspace{3mm}}l@{}}103 & $=$ & 4 & $\cdot$ & \rd{24} & $+$ & \now{7} & $\gcd(24,7)$\\
+24 & $=$ & 3 & $\cdot$ & \rd{7} & $+$ & \now{3} & $\gcd(7,3)$\\
+7 & $=$ & 2 & $\cdot$ & \rd{3} & $+$ & \now{1} & $\gcd(3,1)$\\
+3 & $=$ & 3 & $\cdot$ & \colorbox{c-goodbg}{$\mathbf{1}$} & $+$ & 0 & $\gcd(1,0)=1$\\
+\end{tabular}}\capt{$\gcd=1$: relatively prime}}
+\end{steps}%

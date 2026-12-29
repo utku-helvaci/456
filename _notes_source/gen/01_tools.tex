@@ -1,0 +1,63 @@
+\begin{steps}{5}
+\step{\badge{c-head}{C}~Encryption}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){doc};\draw[msg] (.4,0)--(1.0,0);\pic at (1.5,.05){lock};
+\end{tikzpicture}\end{adjustbox}\capt{Unreadable without the key.}}
+\step{\badge{c-head}{C}~Access control}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\draw[msgok] (.5,0)--(1.1,0);\pic at (1.6,0){db};
+\end{tikzpicture}\end{adjustbox}\capt{Only for people with a ``need to know''.}}
+\step{\badge{c-head}{C}~Authentication}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[tag=c-now,anchor=west] at (.5,.05){who are you?};
+\end{tikzpicture}\end{adjustbox}\capt{Have, know, or are (next page).}}
+\step{\badge{c-head}{C}~Authorization}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[tag=c-now,anchor=west] at (.5,.05){may you do it?};
+\end{tikzpicture}\end{adjustbox}\capt{Rules say who may do what.}}
+\step{\badge{c-head}{C}~Physical security}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){server};\draw[c-good,line width=1pt,dash pattern=on 1.2pt off 1.2pt] (-.62,-.52) rectangle (.62,.5);\draw[msgbad] (1.45,0)--(.72,0);
+\end{tikzpicture}\end{adjustbox}\capt{Locks, no windows, \textbf{Faraday cage}: copper net, no signal gets in or out.}}
+\step{\badge{c-head}{I}~Backup}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){doc};\draw[msg] (.4,0)--(1.0,0);\pic at (1.45,0){doc=c-dim};\pic at (1.65,-.08){doc=c-dim};
+\end{tikzpicture}\end{adjustbox}\capt{Save a copy from time to time.}}
+\step{\badge{c-head}{I}~Checksum}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[baseline=-0.8mm]
+\draw[draw=c-mute!60,line width=0.5pt] (-0.210,0.210) rectangle (0.210,-0.210);
+\draw[draw=c-mute!60,line width=0.5pt] (0.210,0.210) rectangle (0.630,-0.210);
+\draw[draw=c-mute!60,line width=0.5pt] (0.630,0.210) rectangle (1.050,-0.210);
+\draw[fill=c-goodbg,draw=c-mute,line width=0.5pt] (1.050,0.210) rectangle (1.470,-0.210);
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (0.000,-0.000){3};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (0.420,-0.000){1};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (0.840,-0.000){4};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (1.260,-0.000){8};
+\end{tikzpicture}\end{adjustbox}\\[1.2mm]\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[baseline=-0.8mm]
+\draw[draw=c-mute!60,line width=0.5pt] (-0.210,0.210) rectangle (0.210,-0.210);
+\draw[fill=c-badbg,draw=c-mute,line width=0.5pt] (0.210,0.210) rectangle (0.630,-0.210);
+\draw[draw=c-mute!60,line width=0.5pt] (0.630,0.210) rectangle (1.050,-0.210);
+\draw[draw=c-mute!60,line width=0.5pt] (1.050,0.210) rectangle (1.470,-0.210);
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (0.000,-0.000){3};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (0.420,-0.000){9};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (0.840,-0.000){4};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (1.260,-0.000){8};
+\end{tikzpicture}\end{adjustbox}\capt{Keep $3{+}1{+}4=8$ with the file. Later the sum is 16, not 8: \bad{changed}.}}
+\step{\badge{c-head}{I}~Correcting code}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[baseline=-0.8mm]
+\draw[draw=c-mute!60,line width=0.5pt] (-0.210,0.210) rectangle (0.210,-0.210);
+\draw[draw=c-mute!60,line width=0.5pt] (0.210,0.210) rectangle (0.630,-0.210);
+\draw[draw=c-mute!60,line width=0.5pt] (0.630,0.210) rectangle (1.050,-0.210);
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (0.000,-0.000){1};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (0.420,-0.000){1};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (0.840,-0.000){1};
+\end{tikzpicture}\end{adjustbox}\\[1.2mm]\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[baseline=-0.8mm]
+\draw[draw=c-mute!60,line width=0.5pt] (-0.210,0.210) rectangle (0.210,-0.210);
+\draw[fill=c-badbg,draw=c-mute,line width=0.5pt] (0.210,0.210) rectangle (0.630,-0.210);
+\draw[draw=c-mute!60,line width=0.5pt] (0.630,0.210) rectangle (1.050,-0.210);
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (0.000,-0.000){1};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (0.420,-0.000){0};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (0.840,-0.000){1};
+\end{tikzpicture}\end{adjustbox}\capt{A bit 1 is stored as 111. One bit flips. Two of three say 1: \good{repaired}.}}
+\step{\badge{c-head}{A}~Physical protection}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){bank};\node[tag=c-good,anchor=west] at (.55,.0){generator};
+\end{tikzpicture}\end{adjustbox}\capt{The building stands a storm, an earthquake, a power cut.}}
+\step{\badge{c-head}{A}~Redundancy}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){server=c-bad};\pic at (.8,0){server};\pic at (1.6,0){server};\draw[c-bad,line width=1.2pt] (-.32,-.4)--(.32,.45);
+\end{tikzpicture}\end{adjustbox}\capt{RAID disks, farms of servers: one fails, the others go on.}}
+\end{steps}%

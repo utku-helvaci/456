@@ -1,0 +1,23 @@
+\begin{steps}{3}
+\step{1. The keys}{\small $N=65=13\cdot5$\\[1mm]$\varphi(N)=12\cdot4=48$\\[1mm]Choose \textbf{5} for one key:\\$\gcd(48,5)=1$ \good{ok}}
+\step[raster multicolumn=2]{2. The partner of 5: extended Euclid}{\footnotesize {\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}c@{\hspace{5mm}}rrr@{\hspace{5mm}}c@{}rrr@{}}\toprule
+\textbf{$Q$} & \textbf{$A_1$} & \textbf{$A_2$} & \textbf{$A_3$} &  & \textbf{$B_1$} & \textbf{$B_2$} & \textbf{$B_3$}\\
+\midrule
+ & $1$ & $0$ & $48$ &  & $0$ & $1$ & $5$\\
+9 & $0$ & $1$ & $5$ &  & $1$ & $-9$ & $3$\\
+1 & $1$ & $-9$ & $3$ &  & $-1$ & $10$ & $2$\\
+1 & $-1$ & $10$ & $2$ &  & $2$ & \colorbox{c-goodbg}{$\mathbf{-19}$} & $\mathbf{1}$\\
+\bottomrule
+\end{tabular}}\\[1mm]$-19\bmod 48=\mathbf{29}$. Check: $5\cdot29=145=3\cdot48+1$ \good{ok}\\[.5mm]\textbf{5 = public key,\enspace 29 = private key}}
+\step{3. Hash the message}{\small $M=4$\\[1mm]$h(4)=(3\cdot4+7)\bmod11$\\[1mm]$=19\bmod11=\mathbf{8}$\capt{The hash is short, so signing is fast.}}
+\step{4. Sign with the \bad{private} key 29}{{\footnotesize $29=16+8+4+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$8^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{8}$}\\
+$8^{2}$ & $=$ & $8^2$ & $\to$ & $64$\\
+$8^{4}$ & $=$ & $64^2=4096$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{1}$}\\
+$8^{8}$ & $=$ & $1^2$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{1}$}\\
+$8^{16}$ & $=$ & $1^2$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{1}$}\\
+\end{tabular}}\\[.8mm]$8\cdot1=8$\\$8\cdot1=8$\\$8\cdot1=8$\\[.8mm]$8^{29}\bmod 65=$ \colorbox{c-goodbg}{$\mathbf{8}$}}}
+\step{5. Check with the \rd{public} key 5}{{\footnotesize $5=4+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$8^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{8}$}\\
+$8^{2}$ & $=$ & $8^2$ & $\to$ & $64$\\
+$8^{4}$ & $=$ & $64^2=4096$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{1}$}\\
+\end{tabular}}\\[.8mm]$8\cdot1=8$\\[.8mm]$8^{5}\bmod 65=$ \colorbox{c-goodbg}{$\mathbf{8}$}}}
+\end{steps}%

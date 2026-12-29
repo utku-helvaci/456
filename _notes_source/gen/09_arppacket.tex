@@ -1,0 +1,12 @@
+{\footnotesize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}lclll@{}}\toprule
+\textbf{Field} & \textbf{Bytes} & \textbf{Meaning} & \textbf{Request} & \textbf{Reply}\\
+\midrule
+HTYPE, PTYPE & 2 + 2 & kind of network, kind of address & Ethernet, IPv4 & Ethernet, IPv4\\
+HLEN, PLEN & 1 + 1 & length of the addresses & 6, 4 & 6, 4\\
+OPER & 2 & operation & \now{1 = request} & \good{2 = reply}\\
+SHA & 6 & MAC of the sender & 12:6e:eb:de:b3:ed & \good{12:6f:56:c0:c4:c1}\\
+SPA & 4 & IP of the sender & 10.12.2.73 & 10.12.2.1\\
+THA & 6 & MAC of the target & \now{00:00:00:00:00:00} & 12:6e:eb:de:b3:ed\\
+TPA & 4 & IP of the target & 10.12.2.1 & 10.12.2.73\\
+\bottomrule
+\end{tabular}}%

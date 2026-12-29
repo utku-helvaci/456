@@ -1,0 +1,11 @@
+{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}c@{\hspace{7mm}}c@{\hspace{7mm}}l@{\hspace{7mm}}l@{\hspace{7mm}}l@{}}\toprule
+\textbf{Login} & \textbf{S sends Counter} & \textbf{A sends} & \textbf{S checks} & \textbf{new record at S}\\
+\midrule
+1 & 6 & $p_{5}=\mathbf{9}$ & $h(9)=11$ \good{ok} & $(A,\ 5,\ 9)$\\
+2 & 5 & $p_{4}=\mathbf{6}$ & $h(6)=9$ \good{ok} & $(A,\ 4,\ 6)$\\
+3 & 4 & $p_{3}=\mathbf{16}$ & $h(16)=6$ \good{ok} & $(A,\ 3,\ 16)$\\
+4 & 3 & $p_{2}=\mathbf{0}$ & $h(0)=16$ \good{ok} & $(A,\ 2,\ 0)$\\
+5 & 2 & $p_{1}=\mathbf{5}$ & $h(5)=0$ \good{ok} & $(A,\ 1,\ 5)$\\
+6 & 1 & \bad{$\mathbf{p_0=2}$ in clear: stop!} &  & \now{start again with a new $\mathbf{p_0}$}\\
+\bottomrule
+\end{tabular}}%

@@ -1,0 +1,5 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){cloud};\node[who] at (0,-.6){Internet};\pic at (2.4,0){wall};\node[who] at (2.4,-.65){firewall};\pic at (4.8,0){router};\draw[wire] (.8,0)--(2.15,0) (2.65,0)--(4.4,0) (5.2,.1)--(7.0,.75) (5.2,-.1)--(7.0,-.75);
+\node[tag=c-now](s1) at (7.8,.75){sensor 1};\node[tag=c-now](s2) at (7.8,-.75){sensor 2};\node[tag=c-read](m) at (11.0,0){\textbf{IDS manager}\\has the rules};\node[tag=c-bad](a) at (14.2,0){\textbf{alarm!}};
+\draw[msg] (s1)--node[tiny,above]{data}(m);\draw[msg] (s2)--node[tiny,below]{data}(m);\draw[msgbad] (m)--(a);
+\end{tikzpicture}\end{adjustbox}%

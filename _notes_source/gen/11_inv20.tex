@@ -1,0 +1,22 @@
+\begin{steps}{2}
+\step{Class table}{{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}rrrr@{\hspace{6mm}}c@{}rrl@{}}\toprule
+\textbf{$q$} & \textbf{$m$} & \textbf{$b$} & \textbf{$r$} &  & \textbf{$t_1$} & \textbf{$t_2$} & \textbf{$t_3=t_1-q\cdot t_2$}\\
+\midrule
+3 & 73 & 20 & 13 &  & $0$ & $1$ & $0-3\cdot1=-3$\\
+1 & 20 & 13 & 7 &  & $1$ & $-3$ & $1-1\cdot(-3)=4$\\
+1 & 13 & 7 & 6 &  & $-3$ & $4$ & $-3-1\cdot4=-7$\\
+1 & 7 & 6 & 1 &  & $4$ & $-7$ & $4-1\cdot(-7)=11$\\
+6 & 6 & \good{1} & 0 &  & $-7$ & \colorbox{c-goodbg}{$\mathbf{11}$} & $-7-6\cdot11=-73$\\
+\bottomrule
+\end{tabular}}\capt{Stop when $b=1$. The answer is $t_2=11$.}}
+\step{The same with $A$ and $B$}{{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}c@{\hspace{5mm}}rrr@{\hspace{5mm}}c@{}rrr@{}}\toprule
+\textbf{$Q$} & \textbf{$A_1$} & \textbf{$A_2$} & \textbf{$A_3$} &  & \textbf{$B_1$} & \textbf{$B_2$} & \textbf{$B_3$}\\
+\midrule
+ & $1$ & $0$ & $73$ &  & $0$ & $1$ & $20$\\
+3 & $0$ & $1$ & $20$ &  & $1$ & $-3$ & $13$\\
+1 & $1$ & $-3$ & $13$ &  & $-1$ & $4$ & $7$\\
+1 & $-1$ & $4$ & $7$ &  & $2$ & $-7$ & $6$\\
+1 & $2$ & $-7$ & $6$ &  & $-3$ & \colorbox{c-goodbg}{$\mathbf{11}$} & $\mathbf{1}$\\
+\bottomrule
+\end{tabular}}\capt{Stop when $B_3=1$. The answer is $B_2=11$.}}
+\end{steps}%

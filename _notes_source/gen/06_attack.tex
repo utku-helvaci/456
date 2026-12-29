@@ -1,0 +1,3 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic[scale=1.2] at (0,0){evil};\node[small,anchor=north] at (0,-.55){knows $e=5$,\\$N=91$, $C=32$};\node[flow] (a) at (3.9,0){$91=7\cdot13$};\node[flow] (b) at (7.4,0){$\varphi=6\cdot12=72$};\node[flow] (c) at (11.1,0){$d=5^{-1}\bmod72=29$};\node[flow,fill=c-badbg,draw=c-bad] (d) at (15.0,0){$32^{29}\bmod91=2$};\draw[msgbad] (.6,0)--(a);\draw[msgbad] (a)--(b);\draw[msgbad] (b)--(c);\draw[msgbad] (c)--(d);\node[lab,anchor=north] (l) at (3.9,-.6){only this step is hard:\\impossible for very large $N$};\draw[labar] (l.north)--(a);
+\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,15 @@
+\begin{steps}{4}
+\step{\textbf{243}: go in}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){evil};\draw[msgbad] (.5,0)--(1.2,0);\pic at (1.65,0){unlock};\pic at (2.5,0){server};
+\end{tikzpicture}\end{adjustbox}\capt{Enter a system without permission, or stay inside.}}
+\step{\textbf{244}: break}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){server=c-bad};\draw[c-bad,line width=1.3pt] (0-.3,-.35)--(0+.3,.35) (0-.3,.35)--(0+.3,-.35);
+\pic at (1.3,0){db=c-bad};\draw[c-bad,line width=1.3pt] (1.3-.3,-.35)--(1.3+.3,.35) (1.3-.3,.35)--(1.3+.3,-.35);
+\end{tikzpicture}\end{adjustbox}\capt{Stop a system. Delete, change, lock or move data.}}
+\step{\textbf{245}: cards}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic[scale=1.15] at (0,0){card=c-bad};\pic at (1.3,0){evil};
+\end{tikzpicture}\end{adjustbox}\capt{Use the bank card of another person, or a false card.}}
+\step{\textbf{245/A}: tools}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){bug};\pic at (.85,0){key=c-bad};\node[tag=c-bad,anchor=west] at (1.4,0){for sale};
+\end{tikzpicture}\end{adjustbox}\capt{Make, sell, buy or keep tools for these crimes.}}
+\end{steps}%

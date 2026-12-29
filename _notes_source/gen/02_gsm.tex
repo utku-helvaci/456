@@ -1,0 +1,42 @@
+\begin{steps}{4}
+\step{1. ``Here I am''}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {phone=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {phone};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut secret key $K$};
+\pic at (2.70,0) {ap=c-head};
+\node[who,text=c-head,anchor=north] at (2.70,-0.42) {base station};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.70,-0.95){\strut finds $K$ of this IMSI};
+\draw[msg] (0.62,0.12)--(2.08,0.12);
+\node[small,anchor=south] at (1.35,0.14) {IMSI};
+\end{tikzpicture}\end{adjustbox}}
+\step{2. Challenge}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {phone=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {phone};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut secret key $K$};
+\pic at (2.70,0) {ap=c-head};
+\node[who,text=c-head,anchor=north] at (2.70,-0.42) {base station};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.70,-0.95){\strut random $R$, 128 bits};
+\draw[msg] (2.08,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (1.35,0.14) {$R$};
+\end{tikzpicture}\end{adjustbox}}
+\step{3. Response}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {phone=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {phone};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut computes $E_K(R)$};
+\pic at (2.70,0) {ap=c-head};
+\node[who,text=c-head,anchor=north] at (2.70,-0.42) {base station};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.70,-0.95){\strut key $K$};
+\draw[msg] (0.62,0.12)--(2.08,0.12);
+\node[small,anchor=south] at (1.35,0.14) {$E_K(R)$};
+\end{tikzpicture}\end{adjustbox}}
+\step{4. Compare}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {phone=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {phone};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut secret key $K$};
+\pic at (2.70,0) {ap=c-head};
+\node[who,text=c-head,anchor=north] at (2.70,-0.42) {base station};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.70,-0.95){\strut own $E_K(R)$: equal};
+\draw[msgok] (2.08,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (1.35,0.14) {welcome};
+\end{tikzpicture}\end{adjustbox}}
+\end{steps}%

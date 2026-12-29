@@ -1,0 +1,6 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tag=c-read](m) at (0,0){\textbf{abc}};
+\node[draw=c-head,fill=c-head,text=white,rounded corners=1mm,font=\bfseries\footnotesize,minimum height=.9cm](s) at (2.1,0){SHA-512};
+\node[tag=c-good](o) at (5.35,0){\texttt{ddaf35a1\dots{}a54ca49f}};
+\draw[msgread] (m)--(s);\draw[msgok] (s)--(o);
+\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,16 @@
+\begin{steps}{3}
+\step{Lebanese loop}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[ic,draw=c-head,fill=c-head!10,rounded corners=.5mm] (-0.55,-0.75) rectangle (0.55,0.7);\draw[ic,draw=c-head,fill=c-readbg] (-0.38,0.15) rectangle (0.38,0.55);\fill[c-head] (-0.36,-0.10) circle (.045);\fill[c-head] (-0.22,-0.10) circle (.045);\fill[c-head] (-0.08,-0.10) circle (.045);\fill[c-head] (-0.36,-0.24) circle (.045);\fill[c-head] (-0.22,-0.24) circle (.045);\fill[c-head] (-0.08,-0.24) circle (.045);\fill[c-head] (-0.36,-0.38) circle (.045);\fill[c-head] (-0.22,-0.38) circle (.045);\fill[c-head] (-0.08,-0.38) circle (.045);\draw[line width=1.6pt,draw=c-ink] (0.1,-0.08)--(0.42,-0.08);
+\draw[line width=2.6pt,draw=c-bad] (.06,-.08)--(.46,-.08);
+\draw[labar] (1.4,.3)--(.52,-.04);\node[lab,anchor=west] at (1.4,.35){a thin sleeve\\in the slot};
+\end{tikzpicture}\end{adjustbox}\capt{The card is stuck. The customer thinks the machine is broken and leaves. The attacker pulls out sleeve \textbf{and card}.}}
+\step{Skimmer}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[ic,draw=c-head,fill=c-head!10,rounded corners=.5mm] (-0.55,-0.75) rectangle (0.55,0.7);\draw[ic,draw=c-head,fill=c-readbg] (-0.38,0.15) rectangle (0.38,0.55);\fill[c-head] (-0.36,-0.10) circle (.045);\fill[c-head] (-0.22,-0.10) circle (.045);\fill[c-head] (-0.08,-0.10) circle (.045);\fill[c-head] (-0.36,-0.24) circle (.045);\fill[c-head] (-0.22,-0.24) circle (.045);\fill[c-head] (-0.08,-0.24) circle (.045);\fill[c-head] (-0.36,-0.38) circle (.045);\fill[c-head] (-0.22,-0.38) circle (.045);\fill[c-head] (-0.08,-0.38) circle (.045);\draw[line width=1.6pt,draw=c-ink] (0.1,-0.08)--(0.42,-0.08);
+\draw[ic,draw=c-bad,fill=c-badbg] (.04,-.2) rectangle (.5,.02);\draw[line width=1.6pt,draw=c-ink] (.1,-.08)--(.42,-.08);
+\draw[labar] (1.4,.3)--(.55,-.05);\node[lab,anchor=west] at (1.4,.35){a second reader\\over the slot};
+\end{tikzpicture}\end{adjustbox}\capt{It copies the \textbf{magnetic stripe} when the card goes in. Later the attacker makes a copy of the card.}}
+\step{Fake ATM}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[ic,draw=c-bad,fill=c-bad!10,rounded corners=.5mm] (-0.55,-0.75) rectangle (0.55,0.7);\draw[ic,draw=c-bad,fill=c-readbg] (-0.38,0.15) rectangle (0.38,0.55);\fill[c-bad] (-0.36,-0.10) circle (.045);\fill[c-bad] (-0.22,-0.10) circle (.045);\fill[c-bad] (-0.08,-0.10) circle (.045);\fill[c-bad] (-0.36,-0.24) circle (.045);\fill[c-bad] (-0.22,-0.24) circle (.045);\fill[c-bad] (-0.08,-0.24) circle (.045);\fill[c-bad] (-0.36,-0.38) circle (.045);\fill[c-bad] (-0.22,-0.38) circle (.045);\fill[c-bad] (-0.08,-0.38) circle (.045);\draw[line width=1.6pt,draw=c-ink] (0.1,-0.08)--(0.42,-0.08);
+\draw[labar] (1.4,.3)--(.62,.2);\node[lab,anchor=west] at (1.4,.35){the whole machine\\is false};
+\end{tikzpicture}\end{adjustbox}\capt{It takes the \textbf{card and the PIN} at the same time.}}
+\end{steps}%

@@ -1,0 +1,26 @@
+\begin{steps}{3}
+\step{$6\otimes6=2$}{\small $(x^{2}+x)(x^{2}+x)$\\$=x^{4}+x^{3}+x^{3}+x^{2}$\\$=x^{4}+x^{2}$\\[1mm]{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}r@{\ }rrrrr@{\hspace{3mm}}l@{}}
+ & \textcolor{c-now}{$\mathbf{x^{4}}$} &  & $+x^{2}$ &  &  & \\
+$\oplus$ & \textcolor{c-now}{$\mathbf{x^{4}}$} &  & $+x^{2}$ & $+x$ &  & \rd{$\mathbf{x}\cdot m(x)$}\\
+\cmidrule(lr){2-6}
+ &  &  &  & \textcolor{c-good}{$\mathbf{x}$} &  & \good{rest}\\
+\end{tabular}}\capt{rest $x$ = \texttt{010} = \good{2}}}
+\step{$7\otimes5=6$}{\small $(x^{2}+x+1)(x^{2}+1)$\\$=x^{4}+x^{2}+x^{3}+x+x^{2}+1$\\$=x^{4}+x^{3}+x+1$\\[1mm]{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}r@{\ }rrrrr@{\hspace{3mm}}l@{}}
+ & \textcolor{c-now}{$\mathbf{x^{4}}$} & $+x^{3}$ &  & $+x$ & $+1$ & \\
+$\oplus$ & \textcolor{c-now}{$\mathbf{x^{4}}$} &  & $+x^{2}$ & $+x$ &  & \rd{$\mathbf{x}\cdot m(x)$}\\
+\cmidrule(lr){2-6}
+ &  & \textcolor{c-now}{$\mathbf{x^{3}}$} & $+x^{2}$ &  & $+1$ & \\
+$\oplus$ &  & \textcolor{c-now}{$\mathbf{x^{3}}$} &  & $+x$ & $+1$ & \rd{$\mathbf{1}\cdot m(x)$}\\
+\cmidrule(lr){2-6}
+ &  &  & \textcolor{c-good}{$\mathbf{x^{2}}$} & \textcolor{c-good}{$\mathbf{+x}$} &  & \good{rest}\\
+\end{tabular}}\capt{rest $x^{2}+x$ = \texttt{110} = \good{6}}}
+\step{$6\otimes4=5$}{\small $(x^{2}+x)(x^{2})$\\$=x^{4}+x^{3}$\\[1mm]{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}r@{\ }rrrrr@{\hspace{3mm}}l@{}}
+ & \textcolor{c-now}{$\mathbf{x^{4}}$} & $+x^{3}$ &  &  &  & \\
+$\oplus$ & \textcolor{c-now}{$\mathbf{x^{4}}$} &  & $+x^{2}$ & $+x$ &  & \rd{$\mathbf{x}\cdot m(x)$}\\
+\cmidrule(lr){2-6}
+ &  & \textcolor{c-now}{$\mathbf{x^{3}}$} & $+x^{2}$ & $+x$ &  & \\
+$\oplus$ &  & \textcolor{c-now}{$\mathbf{x^{3}}$} &  & $+x$ & $+1$ & \rd{$\mathbf{1}\cdot m(x)$}\\
+\cmidrule(lr){2-6}
+ &  &  & \textcolor{c-good}{$\mathbf{x^{2}}$} &  & \textcolor{c-good}{$\mathbf{+1}$} & \good{rest}\\
+\end{tabular}}\capt{rest $x^{2}+1$ = \texttt{101} = \good{5}}}
+\end{steps}%

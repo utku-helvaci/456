@@ -1,0 +1,12 @@
+\begin{steps}{2}
+\step{1. Authentication: who are you?}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){Mike};
+\pic at (6.6,0){server};\draw[msg] (.6,.2)--node[small,above]{``I am Mike'', password}(6.0,.2);\draw[msgok] (6.0,-.1)--node[small,below]{yes, you are Mike}(.6,-.1);
+\end{tikzpicture}\end{adjustbox}\capt{The system makes sure that this is really Mike.}}
+\step{2. Authorization: what may you do?}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){Mike};
+\pic at (6.6,0){doc};\node[small,anchor=north] at (6.6,-.42){\texttt{/etc/passwd}};\draw[msgok] (.6,.2)--node[small,above]{read: \good{yes}}(6.0,.2);\draw[msgbad,dashed] (.6,-.1)--node[small,below]{write: \bad{no}}(6.0,-.1);
+\end{tikzpicture}\end{adjustbox}\capt{The system looks up the rights of Mike.}}
+\end{steps}%

@@ -1,0 +1,11 @@
+\begin{steps}{3}
+\step{1. Read the database of the server}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){db};\pic at (2.2,0){evil};\draw[msgbad] (.5,0)--node[small,above]{$h(x)$}(1.7,0);
+\end{tikzpicture}\end{adjustbox}\capt{Solved by \textbf{storing only $h(x)$}: from $h(x)$ nobody finds $x$.}}
+\step{2. Listen on the line}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\pic at (3,0){server};\draw[msg] (.5,.1)--(2.5,.1);\pic at (1.5,-.45){evil};
+\end{tikzpicture}\end{adjustbox}\capt{Solved by \textbf{a new password every time}.}}
+\step{3. The user is careless}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person};\node[tag=c-bad,anchor=west] at (.5,.1){my password is \texttt{1234}};
+\end{tikzpicture}\end{adjustbox}\capt{Not solved by any protocol. The body itself must be checked (voice, finger).}}
+\end{steps}%

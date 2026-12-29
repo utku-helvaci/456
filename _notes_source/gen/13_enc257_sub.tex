@@ -1,0 +1,6 @@
+\begin{steps}{4}
+\step{1. The slope $\lambda$}{$\displaystyle\lambda=\frac{y_k-y_2}{x_k-x_2}$\\[1.5mm]$\displaystyle=\frac{173-174}{68-246}=\frac{-1}{-178}$\\[1.5mm]$\displaystyle=\frac{256}{79}$ (mod 257)}
+\step{2. Divide = times the inverse}{$79^{-1}\bmod257=\mathbf{244}$\\[1mm](79$\cdot$244 $=$ 19276 $=$ 75$\cdot$257$+$1)\\[1.5mm]$\lambda=256\cdot244=62464$\\[1mm]mod $257=$ \colorbox{c-goodbg}{$\mathbf{13}$}}
+\step{3. $x_R$}{$x_R=\lambda^2-x_2-x_k$\\[1.5mm]$=13^2-246-68$\\[1.5mm]$=-145$\\[1.5mm]mod $257=$ \colorbox{c-goodbg}{$\mathbf{112}$}}
+\step{4. $y_R$}{$y_R=\lambda(x_2-x_R)-y_2$\\[1.5mm]$=13(246-112)-174$\\[1.5mm]$=1568$\\[1.5mm]mod $257=$ \colorbox{c-goodbg}{$\mathbf{26}$}}
+\end{steps}%

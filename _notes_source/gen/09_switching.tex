@@ -1,0 +1,88 @@
+\begin{steps}{4}
+\step{Start: 3 packets at A}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[ge] (0, 0)--(1.05, 0.85);
+\draw[ge] (1.05, 0.85)--(2.45, 0.85);
+\draw[ge] (2.45, 0.85)--(3.45, 0);
+\draw[ge] (0, 0)--(1.75, 0);
+\draw[ge] (1.75, 0)--(3.45, 0);
+\draw[ge] (0, 0)--(1.75, -0.85);
+\draw[ge] (1.75, -0.85)--(3.45, 0);
+\draw[ge] (1.05, 0.85)--(1.75, 0);
+\draw[ge] (1.75, 0)--(1.75, -0.85);
+\node[gW] at (0, 0){A};
+\node[gW] at (1.05, 0.85){B};
+\node[gW] at (2.45, 0.85){C};
+\node[gW] at (1.75, 0){D};
+\node[gW] at (1.75, -0.85){E};
+\node[gW] at (3.45, 0){F};
+\node[tiny] at (-.05,-.55){1 2 3};
+\path (3.45,-.55);
+\path (-.35,-1.2) rectangle (3.8,1.2);
+\end{tikzpicture}\end{adjustbox}\capt{All must go to F.}}
+\step{Packet 1}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[ge] (0, 0)--(1.05, 0.85);
+\draw[ge] (1.05, 0.85)--(2.45, 0.85);
+\draw[ge] (2.45, 0.85)--(3.45, 0);
+\draw[ge] (0, 0)--(1.75, 0);
+\draw[ge] (1.75, 0)--(3.45, 0);
+\draw[ge] (0, 0)--(1.75, -0.85);
+\draw[ge] (1.75, -0.85)--(3.45, 0);
+\draw[ge] (1.05, 0.85)--(1.75, 0);
+\draw[ge] (1.75, 0)--(1.75, -0.85);
+\draw[gdnow,shorten <=2.7mm,shorten >=2.7mm] (0, 0)--(1.05, 0.85);
+\draw[gdnow,shorten <=2.7mm,shorten >=2.7mm] (1.05, 0.85)--(2.45, 0.85);
+\draw[gdnow,shorten <=2.7mm,shorten >=2.7mm] (2.45, 0.85)--(3.45, 0);
+\node[gN] at (0, 0){A};
+\node[gN] at (1.05, 0.85){B};
+\node[gN] at (2.45, 0.85){C};
+\node[gW] at (1.75, 0){D};
+\node[gW] at (1.75, -0.85){E};
+\node[gN] at (3.45, 0){F};
+\node[tiny] at (-.05,-.55){2 3};
+\node[tiny,text=c-good] at (3.45,-.55){\textbf{1}};
+\path (-.35,-1.2) rectangle (3.8,1.2);
+\end{tikzpicture}\end{adjustbox}\capt{over B and C}}
+\step{Packet 2}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[ge] (0, 0)--(1.05, 0.85);
+\draw[ge] (1.05, 0.85)--(2.45, 0.85);
+\draw[ge] (2.45, 0.85)--(3.45, 0);
+\draw[ge] (0, 0)--(1.75, 0);
+\draw[ge] (1.75, 0)--(3.45, 0);
+\draw[ge] (0, 0)--(1.75, -0.85);
+\draw[ge] (1.75, -0.85)--(3.45, 0);
+\draw[ge] (1.05, 0.85)--(1.75, 0);
+\draw[ge] (1.75, 0)--(1.75, -0.85);
+\draw[gdnow,shorten <=2.7mm,shorten >=2.7mm] (0, 0)--(1.75, 0);
+\draw[gdnow,shorten <=2.7mm,shorten >=2.7mm] (1.75, 0)--(3.45, 0);
+\node[gN] at (0, 0){A};
+\node[gW] at (1.05, 0.85){B};
+\node[gW] at (2.45, 0.85){C};
+\node[gN] at (1.75, 0){D};
+\node[gW] at (1.75, -0.85){E};
+\node[gN] at (3.45, 0){F};
+\node[tiny] at (-.05,-.55){3};
+\node[tiny,text=c-good] at (3.45,-.55){\textbf{1 2}};
+\path (-.35,-1.2) rectangle (3.8,1.2);
+\end{tikzpicture}\end{adjustbox}\capt{over D}}
+\step{Packet 3}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[ge] (0, 0)--(1.05, 0.85);
+\draw[ge] (1.05, 0.85)--(2.45, 0.85);
+\draw[ge] (2.45, 0.85)--(3.45, 0);
+\draw[ge] (0, 0)--(1.75, 0);
+\draw[ge] (1.75, 0)--(3.45, 0);
+\draw[ge] (0, 0)--(1.75, -0.85);
+\draw[ge] (1.75, -0.85)--(3.45, 0);
+\draw[ge] (1.05, 0.85)--(1.75, 0);
+\draw[ge] (1.75, 0)--(1.75, -0.85);
+\draw[gdnow,shorten <=2.7mm,shorten >=2.7mm] (0, 0)--(1.75, -0.85);
+\draw[gdnow,shorten <=2.7mm,shorten >=2.7mm] (1.75, -0.85)--(3.45, 0);
+\node[gN] at (0, 0){A};
+\node[gW] at (1.05, 0.85){B};
+\node[gW] at (2.45, 0.85){C};
+\node[gW] at (1.75, 0){D};
+\node[gN] at (1.75, -0.85){E};
+\node[gN] at (3.45, 0){F};
+\node[tiny,text=c-good] at (3.45,-.55){\textbf{1 2 3}};
+\path (-.35,-1.2) rectangle (3.8,1.2);
+\end{tikzpicture}\end{adjustbox}\capt{over E. F puts them in order.}}
+\end{steps}%

@@ -1,0 +1,19 @@
+\begin{steps}{4}
+\step{Aggregation}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tag=c-line] at (0.0,0){3};
+\node[tag=c-line] at (0.8,0){5};
+\node[tag=c-line] at (1.6,0){4};
+\draw[msg] (2.0,0)--(2.6,0);\node[tag=c-good] at (3.1,0){\textbf{4}};
+\end{tikzpicture}\end{adjustbox}\capt{Publish only the average (or sum, count, max), not the single salaries.}}
+\step{Mixing}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic[scale=.8] at (0,.35){mail};\pic[scale=.8] at (0,-.35){mail};\draw[msg] (.4,.3)--(1.1,.08);\draw[msg] (.4,-.3)--(1.1,-.08);\node[tag=c-now] at (1.65,0){mix};\draw[msg] (2.2,.08)--(2.9,.3);\draw[msg] (2.2,-.08)--(2.9,-.3);\pic[scale=.8] at (3.25,.35){mail=c-dim};\pic[scale=.8] at (3.25,-.35){mail=c-dim};
+\end{tikzpicture}\end{adjustbox}\capt{Many messages go in. Nobody sees which one comes out.}}
+\step{Proxy}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\draw[msg] (.45,0)--(1.1,0);\pic at (1.6,0){server};\draw[msg] (2.05,0)--(2.7,0);\pic at (3.2,0){cloud};
+\end{tikzpicture}\end{adjustbox}\capt{A trusted helper does it for you. The website sees only the helper.}}
+\step{Pseudonym}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\draw[msg] (.45,0)--(1.1,0);\node[tag=c-now,anchor=west] at (1.15,0){\texttt{blue\_cat7}};
+\end{tikzpicture}\end{adjustbox}\capt{An invented name. Only a trusted service knows the real one.}}
+\end{steps}%

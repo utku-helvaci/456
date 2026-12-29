@@ -1,0 +1,10 @@
+{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}llccl@{}}\toprule
+\textbf{MAC address} & \textbf{First byte} & \textbf{$b_1$} & \textbf{$b_0$} & \textbf{So it is}\\
+\midrule
+\texttt{00-1A-92-D4-BF-86} & \texttt{0000 00\now{0}\rd{0}} & \now{0} & \rd{0} & global (factory), one machine (00-1A-92 = ASUSTek)\\
+\texttt{06-00-00-00-00-00} & \texttt{0000 01\now{1}\rd{0}} & \now{1} & \rd{0} & locally administered, one machine\\
+\texttt{62-C4-42-A1-DB-E4} & \texttt{0110 00\now{1}\rd{0}} & \now{1} & \rd{0} & locally administered, one machine\\
+\texttt{01-00-5E-00-00-02} & \texttt{0000 00\now{0}\rd{1}} & \now{0} & \rd{1} & global (factory), a group\\
+\texttt{FF-FF-FF-FF-FF-FF} & \texttt{1111 11\now{1}\rd{1}} & \now{1} & \rd{1} & sent to \textbf{everybody}\\
+\bottomrule
+\end{tabular}}%

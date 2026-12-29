@@ -1,0 +1,21 @@
+\begin{steps}{12}
+\step[raster multicolumn=4]{1. The numbers}{\small $N=17\cdot11=\mathbf{187}$\\[1.2mm]$\varphi(N)=16\cdot10=\mathbf{160}$\\[1.2mm]choose $e=\mathbf{7}$:\\$\gcd(7,160)=1$ \good{ok}}
+\step[raster multicolumn=8]{2. $d=7^{-1}\bmod160$ with extended Euclid}{{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}c@{\hspace{5mm}}rrr@{\hspace{5mm}}c@{}rrr@{}}\toprule
+\textbf{$Q$} & \textbf{$A_1$} & \textbf{$A_2$} & \textbf{$A_3$} &  & \textbf{$B_1$} & \textbf{$B_2$} & \textbf{$B_3$}\\
+\midrule
+ & $1$ & $0$ & $160$ &  & $0$ & $1$ & $7$\\
+22 & $0$ & $1$ & $7$ &  & $1$ & $-22$ & $6$\\
+1 & $1$ & $-22$ & $6$ &  & $-1$ & \colorbox{c-goodbg}{$\mathbf{23}$} & $\mathbf{1}$\\
+\bottomrule
+\end{tabular}}\\[1mm]$d=\mathbf{23}$.\enspace Check: $7\cdot23=161=1\cdot160+1$ \good{ok}\\[.8mm]\rd{public key $\mathbf{(7,187)}$},\enspace \bad{private key $\mathbf{(23,187)}$}}
+\step[raster multicolumn=6]{3. Encrypt $M=88$ with the \rd{public} key}{{\footnotesize $7=4+2+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$88^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{88}$}\\
+$88^{2}$ & $=$ & $88^2=7744$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{77}$}\\
+$88^{4}$ & $=$ & $77^2=5929$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{132}$}\\
+\end{tabular}}\\[.8mm]$88\cdot77=6776\to44$\\$44\cdot132=5808\to11$\\[.8mm]$88^{7}\bmod 187=$ \colorbox{c-goodbg}{$\mathbf{11}$}}}
+\step[raster multicolumn=6]{4. Decrypt $C=11$ with the \bad{private} key}{{\footnotesize $23=16+4+2+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$11^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{11}$}\\
+$11^{2}$ & $=$ & $11^2$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{121}$}\\
+$11^{4}$ & $=$ & $121^2=14641$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{55}$}\\
+$11^{8}$ & $=$ & $55^2=3025$ & $\to$ & $33$\\
+$11^{16}$ & $=$ & $33^2=1089$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{154}$}\\
+\end{tabular}}\\[.8mm]$11\cdot121=1331\to22$\\$22\cdot55=1210\to88$\\$88\cdot154=13552\to88$\\[.8mm]$11^{23}\bmod 187=$ \colorbox{c-goodbg}{$\mathbf{88}$}}}
+\end{steps}%

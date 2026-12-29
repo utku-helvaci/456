@@ -1,0 +1,10 @@
+\begin{steps}{2}
+\step{Pick: work on the lock}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[ic,draw=c-mute,fill=k4!50] (0,-.7) rectangle (1.5,.7);\draw[ic,draw=c-mute,fill=k2] (0.95,0) circle (.46);\draw[ic,draw=c-mute,fill=k5] (0.95,0) circle (.31);\draw[line width=2.4pt,draw=c-ink] ([shift={(0.95,0)}]52:.2)--([shift={(0.95,0)}]232:.2);
+\draw[msgok,line width=1pt] ([shift={(0.95,0)}]120:.58) arc (120:40:.58);
+\draw[line width=1.4pt,draw=c-mute] (-.6,-.35)--(.8,-.05);
+\end{tikzpicture}\end{adjustbox}\capt{Do inside the lock what the right key does.}}
+\step{Bypass: go around the lock}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[ic,draw=c-mute,fill=k4!50] (0,-.7) rectangle (1.5,.7);\draw[ic,draw=c-mute,fill=c-soft] (1.6,-.7) rectangle (2.2,.7);\draw[ic,draw=c-ink,fill=c-mute] (1.3,-.12) rectangle (1.85,.12);\draw[line width=2pt,draw=c-bad] (2.6,.75)--(1.55,.05);\node[lab,anchor=west] at (2.7,.6){a thin card pushes the bolt back};\path (-1.2,0);
+\end{tikzpicture}\end{adjustbox}\capt{Move the \textbf{bolt} without using the lock.}}
+\end{steps}%

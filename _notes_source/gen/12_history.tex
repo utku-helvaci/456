@@ -1,0 +1,9 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[line width=1.2pt,draw=c-mute!60,-{Stealth[length=2.4mm]}] (-1.2,0)--(16.1,0);
+\fill[c-now] (0,0) circle (.1);\node[small,anchor=south] at (0,.1){\textbf{1977}};\node[tiny,anchor=north] at (0,-.14){\textbf{DES}\\56-bit key:\\too short today};
+\fill[c-now] (3.2,0) circle (.1);\node[small,anchor=south] at (3.2,.1){\textbf{1997}};\node[tiny,anchor=north] at (3.2,-.14){\textbf{NIST} asks for\\a new cipher:\\\textbf{AES}};
+\fill[c-now] (6.5,0) circle (.1);\node[small,anchor=south] at (6.5,.1){\textbf{1999}};\node[tiny,anchor=north] at (6.5,-.14){\textbf{3DES} (3 times DES)\\168-bit key, but\\\bad{slow}, 64-bit block};
+\fill[c-now] (9.4,0) circle (.1);\node[small,anchor=south] at (9.4,.1){\textbf{round 1}};\node[tiny,anchor=north] at (9.4,-.14){\textbf{15}\\proposals};
+\fill[c-now] (11.6,0) circle (.1);\node[small,anchor=south] at (11.6,.1){\textbf{round 2}};\node[tiny,anchor=north] at (11.6,-.14){\textbf{5}\\are left};
+\fill[c-good] (14.3,0) circle (.1);\node[small,anchor=south] at (14.3,.1){\textbf{Nov 2001}};\node[tiny,anchor=north] at (14.3,-.14){\good{Rijndael} wins:\\FIPS PUB 197\\(Daemen, Rijmen)};
+\end{tikzpicture}\end{adjustbox}%

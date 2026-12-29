@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 · DES: Data Encryption Standard – CMPE455 notes</title>
+<meta name="description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Midterm topic. DES: Data Encryption Standard: One round with every bit, S-boxes, all round keys from the exams, decryption, the avalanche effect.">
+<meta property="og:title" content="5 · DES: Data Encryption Standard – CMPE455 notes">
+<meta property="og:description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Midterm topic. DES: Data Encryption Standard: One round with every bit, S-boxes, all round keys from the exams, decryption, the avalanche effect.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%237ddc9a' stroke-width='5'/%3E%3Crect x='14' y='29' width='36' height='24' rx='5' fill='white'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23e07a00'/%3E%3Cpath d='M32 40v7' stroke='%23e07a00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="badge mid">midterm topic</span><span class="title">5 · DES: Data Encryption Standard</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../05_DES/05_DES_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>5 · DES: Data Encryption Standard</h1>
+  <p><span class="badge mid">midterm topic</span> 16 pages. On a phone, turn it sideways or pinch to zoom.</p>
+
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="section"><a href="#part-1"><span class="n">The whole machine</span><span class="p">1</span></a></li>
+    <li class="section"><a href="#part-2"><span class="n">How to read a permutation table</span><span class="p">1</span></a></li>
+    <li class="subsection"><a href="#sub-1"><span class="n">The initial permutation IP</span><span class="p">2</span></a></li>
+    <li class="problem"><a href="#problem-5-1"><span class="n">5.1 Apply IP to the plaintext 02468aceeca86420</span><span class="p">2</span></a></li>
+    <li class="section"><a href="#part-3"><span class="n">One round</span><span class="p">2</span></a></li>
+    <li class="subsection"><a href="#sub-2"><span class="n">Step 1: E makes 48 bits from 32 bits</span><span class="p">3</span></a></li>
+    <li class="problem"><a href="#problem-5-2"><span class="n">5.2 Expand the right half 0xabcdef9a</span><span class="p">3</span></a></li>
+    <li class="problem"><a href="#problem-5-3"><span class="n">5.3 Right half 0x12345678. What is bit 27 after E?</span><span class="p">4</span></a></li>
+    <li class="subsection"><a href="#sub-3"><span class="n">Step 2: XOR with the round key</span><span class="p">4</span></a></li>
+    <li class="subsection"><a href="#sub-4"><span class="n">Step 3: the <span class="nb">S-boxes</span></span><span class="p">4</span></a></li>
+    <li class="problem"><a href="#problem-5-4"><span class="n">5.4 S₁(101110), S₁(011001) and S₄(011001)</span><span class="p">4</span></a></li>
+    <li class="problem"><a href="#problem-5-5"><span class="n">5.5 After the XOR we have 0x12dcbd560abc. What does S₂ give? What do all <span class="nb">S-boxes</span> give? <span class="pill">Midterm 2018, Q5</span></span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-5-6"><span class="n">5.6 Plaintext 0x0123456789abcdef. Expand the right half. Which <span class="nb">S-boxes</span> get its first four bits? What does S₁ give?</span><span class="p">6</span></a></li>
+    <li class="subsection"><a href="#sub-5"><span class="n">Step 4: the permutation P</span><span class="p">6</span></a></li>
+    <li class="problem"><a href="#problem-5-7"><span class="n">5.7 Apply P to 0xACDBFA49. Then go back with P⁻¹ <span class="pill">Final 2018, Q4</span></span><span class="p">6</span></a></li>
+    <li class="problem"><a href="#problem-5-8"><span class="n">5.8 Exercise: apply P to the <span class="nb">S-box</span> output of example 6</span><span class="p">7</span></a></li>
+    <li class="problem"><a href="#problem-5-9"><span class="n">5.9 The XOR result is 0x56234112abcd. How many bits does S₂ give, and which? At which place of the output is its first bit? <span class="pill">Midterm 2019, Q4</span></span><span class="p">7</span></a></li>
+    <li class="section"><a href="#part-4"><span class="n">Round 1 with every bit</span><span class="p">8</span></a></li>
+    <li class="problem"><a href="#problem-5-10"><span class="n">5.10 Plaintext 02468aceeca86420, key 0f1571c947d9e859: do the first round</span><span class="p">8</span></a></li>
+    <li class="section"><a href="#part-5"><span class="n">From one <span class="nb">S-box</span> to six <span class="nb">S-boxes</span></span><span class="p">9</span></a></li>
+    <li class="problem"><a href="#problem-5-11"><span class="n">5.11 Which <span class="nb">S-boxes</span> of the next round are affected by S₃? <span class="pill">Final 2019, Q3</span></span><span class="p">9</span></a></li>
+    <li class="section"><a href="#part-6"><span class="n">The round keys</span><span class="p">10</span></a></li>
+    <li class="problem"><a href="#problem-5-12"><span class="n">5.12 Key bccee66789992222: find the first round key K₁</span><span class="p">10</span></a></li>
+    <li class="problem"><a href="#problem-5-13"><span class="n">5.13 Apply <span class="nb">PC-1</span> to 0xabcdeffedcba0110 <span class="pill">Midterm 2022, Q3</span></span><span class="p">11</span></a></li>
+    <li class="problem"><a href="#problem-5-14"><span class="n">5.14 The result of <span class="nb">PC-1</span> is 0x12344321acddca. Do the shift and <span class="nb">PC-2</span> for round 1</span><span class="p">11</span></a></li>
+    <li class="problem"><a href="#problem-5-15"><span class="n">5.15 Key 0x12bcde8932781121: find K₁ <span class="pill">Midterm 2018, Q4</span></span><span class="p">12</span></a></li>
+    <li class="section"><a href="#part-7"><span class="n">Decryption</span><span class="p">12</span></a></li>
+    <li class="section"><a href="#part-8"><span class="n">The complete example</span><span class="p">13</span></a></li>
+    <li class="subsection"><a href="#sub-6"><span class="n">The avalanche effect</span><span class="p">14</span></a></li>
+    <li class="section"><a href="#part-9"><span class="n">Is DES secure?</span><span class="p">14</span></a></li>
+    <li class="section"><a href="#part-10"><span class="n">Exam questions</span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-5-1"><span class="n">How is DES encryption organized? <span class="pill">Midterm session 2025, Q7</span></span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-5-2"><span class="n">Why is decryption possible without inverting F? <span class="pill">Midterm session 2025, Q7</span></span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-5-3"><span class="n">How is DES related to the Feistel structure? What part is encrypted in each round? Why swaps?</span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-5-4"><span class="n">What does F consist of?</span><span class="p">15</span></a></li>
+    <li class="qa"><a href="#question-5-5"><span class="n">How do <span class="nb">S-boxes</span> work? <span class="pill">Midterm session 2025, Q8</span></span><span class="p">15</span></a></li>
+    <li class="qa"><a href="#question-5-6"><span class="n">What is a middle bit? What is an end bit? <span class="pill">Midterm session 2025, Q9–Q10</span></span><span class="p">15</span></a></li>
+    <li class="qa"><a href="#question-5-7"><span class="n">How are the round keys generated? What do <span class="nb">PC-1</span> and <span class="nb">PC-2</span> do? <span class="pill">Midterm session 2025, Q11</span></span><span class="p">15</span></a></li>
+    <li class="qa"><a href="#question-5-8"><span class="n">What is the initial permutation? How do you get its inverse?</span><span class="p">15</span></a></li>
+    <li class="subsection"><a href="#sub-7"><span class="n">All eight <span class="nb">S-boxes</span></span><span class="p">16</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>this step; a message on its way</li>
+    <li><span class="sw old"></span>a value we read; a public key</li>
+    <li><span class="sw good"></span>the answer; right, allowed</li>
+    <li><span class="sw bad"></span>wrong; an attacker; a private key</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/05-des/p01.webp" width="1401" height="1485" alt="Page 1 of 16: The whole machine; How to read a permutation table" decoding="async"><span class="t" id="part-1" style="top:20.94%"></span><span class="t" id="part-2" style="top:67.87%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/05-des/p02.webp" width="1401" height="1833" alt="Page 2 of 16: The initial permutation IP; Problem 5.1 Apply IP to the plaintext 02468aceeca86420; One round" loading="lazy" decoding="async"><span class="t" id="sub-1" style="top:0.30%"></span><span class="t" id="problem-5-1" style="top:26.77%"></span><span class="t" id="part-3" style="top:55.43%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/05-des/p03.webp" width="1401" height="1306" alt="Page 3 of 16: Step 1: E makes 48 bits from 32 bits; Problem 5.2 Expand the right half 0xabcdef9a" loading="lazy" decoding="async"><span class="t" id="sub-2" style="top:15.25%"></span><span class="t" id="problem-5-2" style="top:51.34%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/05-des/p04.webp" width="1401" height="1762" alt="Page 4 of 16: Problem 5.3 Right half 0x12345678. What is bit 27 after E?; Step 2: XOR with the round key; Step 3: the S-boxes; Problem 5.4 S₁(101110), S₁(011001) and S₄(011001)" loading="lazy" decoding="async"><span class="t" id="problem-5-3" style="top:0.62%"></span><span class="t" id="sub-3" style="top:28.88%"></span><span class="t" id="sub-4" style="top:36.61%"></span><span class="t" id="problem-5-4" style="top:56.54%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/05-des/p05.webp" width="1401" height="1018" alt="Page 5 of 16: Problem 5.5 After the XOR we have 0x12dcbd560abc. What does S₂ give? What do all S-boxes give?" loading="lazy" decoding="async"><span class="t" id="problem-5-5" style="top:1.08%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/05-des/p06.webp" width="1401" height="1686" alt="Page 6 of 16: Problem 5.6 Plaintext 0x0123456789abcdef. Expand the right half. Which S-boxes get its first four bits? What does S₁ give?; Step 4: the permutation P; Problem 5.7 Apply P to 0xACDBFA49. Then go back with P⁻¹" loading="lazy" decoding="async"><span class="t" id="problem-5-6" style="top:0.65%"></span><span class="t" id="sub-5" style="top:50.59%"></span><span class="t" id="problem-5-7" style="top:58.90%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/05-des/p07.webp" width="1401" height="1124" alt="Page 7 of 16: Problem 5.8 Exercise: apply P to the S-box output of example 6; Problem 5.9 The XOR result is 0x56234112abcd. How many bits does S₂ give, and which? At which place of the output is its first bit?" loading="lazy" decoding="async"><span class="t" id="problem-5-8" style="top:0.98%"></span><span class="t" id="problem-5-9" style="top:30.80%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/05-des/p08.webp" width="1401" height="1580" alt="Page 8 of 16: Round 1 with every bit; Problem 5.10 Plaintext 02468aceeca86420, key 0f1571c947d9e859: do the first round" loading="lazy" decoding="async"><span class="t" id="part-4" style="top:0.69%"></span><span class="t" id="problem-5-10" style="top:4.20%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/05-des/p09.webp" width="1401" height="1423" alt="Page 9 of 16: From one S-box to six S-boxes; Problem 5.11 Which S-boxes of the next round are affected by S₃?" loading="lazy" decoding="async"><span class="t" id="part-5" style="top:0.77%"></span><span class="t" id="problem-5-11" style="top:4.06%"></span></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/05-des/p10.webp" width="1401" height="1851" alt="Page 10 of 16: The round keys; Problem 5.12 Key bccee66789992222: find the first round key K₁" loading="lazy" decoding="async"><span class="t" id="part-6" style="top:0.59%"></span><span class="t" id="problem-5-12" style="top:25.77%"></span></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/05-des/p11.webp" width="1401" height="1558" alt="Page 11 of 16: Problem 5.13 Apply PC-1 to 0xabcdeffedcba0110; Problem 5.14 The result of PC-1 is 0x12344321acddca. Do the shift and PC-2 for round 1" loading="lazy" decoding="async"><span class="t" id="problem-5-13" style="top:0.70%"></span><span class="t" id="problem-5-14" style="top:38.74%"></span></div><span class="no" aria-hidden="true">11</span></div>
+  <div class="pg" id="p12"><div class="im"><img src="img/05-des/p12.webp" width="1401" height="1518" alt="Page 12 of 16: Problem 5.15 Key 0x12bcde8932781121: find K₁; Decryption" loading="lazy" decoding="async"><span class="t" id="problem-5-15" style="top:0.72%"></span><span class="t" id="part-7" style="top:72.82%"></span></div><span class="no" aria-hidden="true">12</span></div>
+  <div class="pg" id="p13"><div class="im"><img src="img/05-des/p13.webp" width="1401" height="1317" alt="Page 13 of 16: The complete example" loading="lazy" decoding="async"><span class="t" id="part-8" style="top:41.50%"></span></div><span class="no" aria-hidden="true">13</span></div>
+  <div class="pg" id="p14"><div class="im"><img src="img/05-des/p14.webp" width="1401" height="1730" alt="Page 14 of 16: The avalanche effect; Is DES secure?; Exam questions; How is DES encryption organized?; Why is decryption possible without inverting F?; How is DES related to the Feistel structure? What part is encrypted in each round? Why swaps?" loading="lazy" decoding="async"><span class="t" id="sub-6" style="top:0.32%"></span><span class="t" id="part-9" style="top:36.14%"></span><span class="t" id="part-10" style="top:60.42%"></span><span class="t" id="question-5-1" style="top:65.19%"></span><span class="t" id="question-5-2" style="top:75.18%"></span><span class="t" id="question-5-3" style="top:85.17%"></span></div><span class="no" aria-hidden="true">14</span></div>
+  <div class="pg" id="p15"><div class="im"><img src="img/05-des/p15.webp" width="1401" height="1800" alt="Page 15 of 16: What does F consist of?; How do S-boxes work?; What is a middle bit? What is an end bit?; How are the round keys generated? What do PC-1 and PC-2 do?; What is the initial permutation? How do you get its inverse?" loading="lazy" decoding="async"><span class="t" id="question-5-4" style="top:0.08%"></span><span class="t" id="question-5-5" style="top:7.84%"></span><span class="t" id="question-5-6" style="top:17.30%"></span><span class="t" id="question-5-7" style="top:28.56%"></span><span class="t" id="question-5-8" style="top:41.63%"></span></div><span class="no" aria-hidden="true">15</span></div>
+  <div class="pg" id="p16"><div class="im"><img src="img/05-des/p16.webp" width="1401" height="685" alt="Page 16 of 16: All eight S-boxes" loading="lazy" decoding="async"><span class="t" id="sub-7" style="top:0.81%"></span></div><span class="no" aria-hidden="true">16</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="04-modular.html"><small>‹ Previous</small>4 · Modular arithmetic</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="06-rsa.html"><small>Next ›</small>6 · RSA</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 · Elliptic curve cryptography (ECC) – CMPE455 notes</title>
+<meta name="description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Final exam topic. Elliptic curve cryptography (ECC): Adding points in pictures and with formulas, mod p and in GF(2⁴), key exchange, encryption, ECDSA.">
+<meta property="og:title" content="13 · Elliptic curve cryptography (ECC) – CMPE455 notes">
+<meta property="og:description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Final exam topic. Elliptic curve cryptography (ECC): Adding points in pictures and with formulas, mod p and in GF(2⁴), key exchange, encryption, ECDSA.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%237ddc9a' stroke-width='5'/%3E%3Crect x='14' y='29' width='36' height='24' rx='5' fill='white'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23e07a00'/%3E%3Cpath d='M32 40v7' stroke='%23e07a00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="badge fin">FINAL EXAM</span><span class="title">13 · Elliptic curve cryptography (ECC)</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../13_Elliptic_Curves/13_Elliptic_Curves_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>13 · Elliptic curve cryptography (ECC)</h1>
+  <p><span class="badge fin">FINAL EXAM</span> 14 pages. On a phone, turn it sideways or pinch to zoom.</p>
+
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="section"><a href="#part-1"><span class="n">Why elliptic curves?</span><span class="p">1</span></a></li>
+    <li class="section"><a href="#part-2"><span class="n">Curves over the real numbers</span><span class="p">1</span></a></li>
+    <li class="subsection"><a href="#sub-1"><span class="n">The same with formulas</span><span class="p">3</span></a></li>
+    <li class="problem"><a href="#problem-13-1"><span class="n">13.1 Add points with real numbers <span class="extra">not in the lecture notes</span></span><span class="p">3</span></a></li>
+    <li class="section"><a href="#part-3"><span class="n">Curves&nbsp;mod&nbsp;a prime number: Eₚ(a,b)</span><span class="p">3</span></a></li>
+    <li class="problem"><a href="#problem-13-2"><span class="n">13.2 Is (9,7) a point of E₂₃(1,1)?</span><span class="p">4</span></a></li>
+    <li class="problem"><a href="#problem-13-3"><span class="n">13.3 Find all points of E₂₃(1,1)</span><span class="p">4</span></a></li>
+    <li class="problem"><a href="#problem-13-4"><span class="n">13.4 The negative of P&nbsp;=&nbsp;(13,7)</span><span class="p">4</span></a></li>
+    <li class="problem"><a href="#problem-13-5"><span class="n">13.5 P+Q for P&nbsp;=&nbsp;(3,10) and Q&nbsp;=&nbsp;(9,7) on E₂₃(1,1)</span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-13-6"><span class="n">13.6 2P for P&nbsp;=&nbsp;(3,10) on E₂₃(1,1)</span><span class="p">5</span></a></li>
+    <li class="section"><a href="#part-4"><span class="n">Curves over GF(2ᵐ)</span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-13-7"><span class="n">13.7 Is (g⁵,g³) a point of y²+xy&nbsp;=&nbsp;x³+g⁴x²+1?</span><span class="p">6</span></a></li>
+    <li class="problem"><a href="#problem-13-8"><span class="n">13.8 2P for P&nbsp;=&nbsp;(g⁵,g³)</span><span class="p">7</span></a></li>
+    <li class="problem"><a href="#problem-13-9"><span class="n">13.9 P+Q for P&nbsp;=&nbsp;(g⁵,g³) and Q&nbsp;=&nbsp;(g⁹,g¹³) on the same curve <span class="extra">not in the lecture notes</span></span><span class="p">7</span></a></li>
+    <li class="section"><a href="#part-5"><span class="n">The hard problem: from Q&nbsp;=&nbsp;kP back to k</span><span class="p">8</span></a></li>
+    <li class="problem"><a href="#problem-13-10"><span class="n">13.10 Find k with (4,5)&nbsp;=&nbsp;k·(16,5) on E₂₃(9,17)</span><span class="p">8</span></a></li>
+    <li class="section"><a href="#part-6"><span class="n">Diffie–Hellman with elliptic curves (ECDH)</span><span class="p">9</span></a></li>
+    <li class="problem"><a href="#problem-13-11"><span class="n">13.11 Key exchange on y²&nbsp;=&nbsp;x³−4&nbsp;mod&nbsp;211 with G&nbsp;=&nbsp;(2,2), n<sub>A</sub>&nbsp;=&nbsp;121, n<sub>B</sub>&nbsp;=&nbsp;203 <span class="pill">Final session 2026, Q11</span></span><span class="p">9</span></a></li>
+    <li class="problem"><a href="#problem-13-12"><span class="n">13.12 A small one for paper: E₂₃(9,17), G&nbsp;=&nbsp;(16,5), n<sub>A</sub>&nbsp;=&nbsp;3, n<sub>B</sub>&nbsp;=&nbsp;5 <span class="extra">not in the lecture notes</span></span><span class="p">9</span></a></li>
+    <li class="section"><a href="#part-7"><span class="n">Encryption and decryption</span><span class="p">10</span></a></li>
+    <li class="problem"><a href="#problem-13-13"><span class="n">13.13 Encrypt Pₘ&nbsp;=&nbsp;(112,26) on y²&nbsp;=&nbsp;x³−4&nbsp;mod&nbsp;257, G&nbsp;=&nbsp;(2,2), n<sub>B</sub>&nbsp;=&nbsp;101, k&nbsp;=&nbsp;41 <span class="pill">Final session 2026, Q11</span></span><span class="p">10</span></a></li>
+    <li class="problem"><a href="#problem-13-14"><span class="n">13.14 E₇₅₁(−1,188), G&nbsp;=&nbsp;(0,376), Pₘ&nbsp;=&nbsp;(562,201), k&nbsp;=&nbsp;386, P<sub>B</sub>&nbsp;=&nbsp;(201,5)</span><span class="p">11</span></a></li>
+    <li class="problem"><a href="#problem-13-15"><span class="n">13.15 A small one for paper: E₂₃(9,17), G&nbsp;=&nbsp;(16,5), n<sub>B</sub>&nbsp;=&nbsp;5, Pₘ&nbsp;=&nbsp;(20,20), k&nbsp;=&nbsp;3 <span class="extra">not in the lecture notes</span></span><span class="p">11</span></a></li>
+    <li class="section"><a href="#part-8"><span class="n">ECDSA: signatures with elliptic curves</span><span class="p">12</span></a></li>
+    <li class="problem"><a href="#problem-13-16"><span class="n">13.16 Sign z&nbsp;=&nbsp;100 and check it: y²&nbsp;=&nbsp;x³−4&nbsp;mod&nbsp;211, G&nbsp;=&nbsp;(2,2), n&nbsp;=&nbsp;241, d<sub>A</sub>&nbsp;=&nbsp;121, k&nbsp;=&nbsp;57 <span class="extra">not in the lecture notes</span></span><span class="p">12</span></a></li>
+    <li class="section"><a href="#part-9"><span class="n">Exam questions</span><span class="p">13</span></a></li>
+    <li class="qa"><a href="#question-13-1"><span class="n">Elliptic curve definition <span class="pill">Final session 2026, Q11</span></span><span class="p">13</span></a></li>
+    <li class="qa"><a href="#question-13-2"><span class="n">Elliptic curve group over real numbers</span><span class="p">13</span></a></li>
+    <li class="qa"><a href="#question-13-3"><span class="n">Elliptic curve group over GF(p) and GF(2ᵐ)</span><span class="p">13</span></a></li>
+    <li class="qa"><a href="#question-13-4"><span class="n">ECC Diffie–Hellman key exchange</span><span class="p">13</span></a></li>
+    <li class="qa"><a href="#question-13-5"><span class="n">ECC encryption/decryption</span><span class="p">14</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>this step; a message on its way</li>
+    <li><span class="sw old"></span>a value we read; a public key</li>
+    <li><span class="sw good"></span>the answer; right, allowed</li>
+    <li><span class="sw bad"></span>wrong; an attacker; a private key</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/13-elliptic-curves/p01.webp" width="1401" height="1567" alt="Page 1 of 14: Why elliptic curves?; Curves over the real numbers" decoding="async"><span class="t" id="part-1" style="top:19.85%"></span><span class="t" id="part-2" style="top:72.61%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/13-elliptic-curves/p02.webp" width="1401" height="1287" alt="Page 2 of 14" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/13-elliptic-curves/p03.webp" width="1401" height="1816" alt="Page 3 of 14: The same with formulas; Problem 13.1 Add points with real numbers; Curves mod a prime number: Eₚ(a,b)" loading="lazy" decoding="async"><span class="t" id="sub-1" style="top:0.31%"></span><span class="t" id="problem-13-1" style="top:23.79%"></span><span class="t" id="part-3" style="top:79.53%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/13-elliptic-curves/p04.webp" width="1401" height="1729" alt="Page 4 of 14: Problem 13.2 Is (9,7) a point of E₂₃(1,1)?; Problem 13.3 Find all points of E₂₃(1,1); Problem 13.4 The negative of P = (13,7)" loading="lazy" decoding="async"><span class="t" id="problem-13-2" style="top:0.63%"></span><span class="t" id="problem-13-3" style="top:11.35%"></span><span class="t" id="problem-13-4" style="top:86.40%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/13-elliptic-curves/p05.webp" width="1401" height="1783" alt="Page 5 of 14: Problem 13.5 P+Q for P = (3,10) and Q = (9,7) on E₂₃(1,1); Problem 13.6 2P for P = (3,10) on E₂₃(1,1); Curves over GF(2ᵐ)" loading="lazy" decoding="async"><span class="t" id="problem-13-5" style="top:0.62%"></span><span class="t" id="problem-13-6" style="top:25.33%"></span><span class="t" id="part-4" style="top:54.28%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/13-elliptic-curves/p06.webp" width="1401" height="1189" alt="Page 6 of 14: Problem 13.7 Is (g⁵,g³) a point of y²+xy = x³+g⁴x²+1?" loading="lazy" decoding="async"><span class="t" id="problem-13-7" style="top:0.92%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/13-elliptic-curves/p07.webp" width="1401" height="1382" alt="Page 7 of 14: Problem 13.8 2P for P = (g⁵,g³); Problem 13.9 P+Q for P = (g⁵,g³) and Q = (g⁹,g¹³) on the same curve" loading="lazy" decoding="async"><span class="t" id="problem-13-8" style="top:0.79%"></span><span class="t" id="problem-13-9" style="top:64.29%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/13-elliptic-curves/p08.webp" width="1401" height="1379" alt="Page 8 of 14: The hard problem: from Q = kP back to k; Problem 13.10 Find k with (4,5) = k·(16,5) on E₂₃(9,17)" loading="lazy" decoding="async"><span class="t" id="part-5" style="top:0.80%"></span><span class="t" id="problem-13-10" style="top:10.78%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/13-elliptic-curves/p09.webp" width="1401" height="1724" alt="Page 9 of 14: Diffie–Hellman with elliptic curves (ECDH); Problem 13.11 Key exchange on y² = x³−4 mod 211 with G = (2,2), n_A = 121, n_B = 203; Problem 13.12 A small one for paper: E₂₃(9,17), G = (16,5), n_A = 3, n_B = 5" loading="lazy" decoding="async"><span class="t" id="part-6" style="top:0.64%"></span><span class="t" id="problem-13-11" style="top:32.96%"></span><span class="t" id="problem-13-12" style="top:84.36%"></span></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/13-elliptic-curves/p10.webp" width="1401" height="1732" alt="Page 10 of 14: Encryption and decryption; Problem 13.13 Encrypt Pₘ = (112,26) on y² = x³−4 mod 257, G = (2,2), n_B = 101, k = 41" loading="lazy" decoding="async"><span class="t" id="part-7" style="top:0.63%"></span><span class="t" id="problem-13-13" style="top:55.74%"></span></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/13-elliptic-curves/p11.webp" width="1401" height="1333" alt="Page 11 of 14: Problem 13.14 E₇₅₁(−1,188), G = (0,376), Pₘ = (562,201), k = 386, P_B = (201,5); Problem 13.15 A small one for paper: E₂₃(9,17), G = (16,5), n_B = 5, Pₘ = (20,20), k = 3" loading="lazy" decoding="async"><span class="t" id="problem-13-14" style="top:31.72%"></span><span class="t" id="problem-13-15" style="top:73.38%"></span></div><span class="no" aria-hidden="true">11</span></div>
+  <div class="pg" id="p12"><div class="im"><img src="img/13-elliptic-curves/p12.webp" width="1401" height="1507" alt="Page 12 of 14: ECDSA: signatures with elliptic curves; Problem 13.16 Sign z = 100 and check it: y² = x³−4 mod 211, G = (2,2), n = 241, d_A = 121, k = 57" loading="lazy" decoding="async"><span class="t" id="part-8" style="top:0.73%"></span><span class="t" id="problem-13-16" style="top:41.20%"></span></div><span class="no" aria-hidden="true">12</span></div>
+  <div class="pg" id="p13"><div class="im"><img src="img/13-elliptic-curves/p13.webp" width="1401" height="1762" alt="Page 13 of 14: Exam questions; Elliptic curve definition; Elliptic curve group over real numbers; Elliptic curve group over GF(p) and GF(2ᵐ); ECC Diffie–Hellman key exchange" loading="lazy" decoding="async"><span class="t" id="part-9" style="top:53.43%"></span><span class="t" id="question-13-1" style="top:57.33%"></span><span class="t" id="question-13-2" style="top:67.34%"></span><span class="t" id="question-13-3" style="top:77.15%"></span><span class="t" id="question-13-4" style="top:89.02%"></span></div><span class="no" aria-hidden="true">13</span></div>
+  <div class="pg" id="p14"><div class="im"><img src="img/13-elliptic-curves/p14.webp" width="1401" height="983" alt="Page 14 of 14: ECC encryption/decryption" loading="lazy" decoding="async"><span class="t" id="question-13-5" style="top:0.14%"></span></div><span class="no" aria-hidden="true">14</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="12-aes.html"><small>‹ Previous</small>12 · Advanced Encryption Standard (AES)</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="14-authentication.html"><small>Next ›</small>14 · Authentication procedures</a>
+</nav>
+</body>
+</html>

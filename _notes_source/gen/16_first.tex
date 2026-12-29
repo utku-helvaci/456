@@ -1,0 +1,14 @@
+\begin{steps}{4}
+\step{1. Do not touch}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc=c-bad};\node[tag=c-bad,anchor=west] at (.55,.05){no restart, no format};
+\end{tikzpicture}\end{adjustbox}\capt{Every change can destroy evidence.}}
+\step{2. Save the traces}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){db=c-good};\node[tag=c-good,anchor=west] at (.45,0){logs, e-mail headers};
+\end{tikzpicture}\end{adjustbox}\capt{Logs of server and firewall, accounts, backups.}}
+\step{3. Separate the system}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc=c-bad};\draw[wire,dashed] (.5,0)--(1.7,0);\pic at (2.2,0){pc=c-good};\draw[c-bad,line width=1.2pt] (.95,-.2)--(1.25,.2);
+\end{tikzpicture}\end{adjustbox}\capt{So the damage does not grow.}}
+\step{4. Tell the right people}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){bank};\pic at (1.0,0){person};\pic at (1.9,0){mail};
+\end{tikzpicture}\end{adjustbox}\capt{Prosecutor, bank (block the card), lawyer, and the persons whose data is gone.}}
+\end{steps}%

@@ -1,0 +1,46 @@
+\begin{steps}{3}
+\step{1. A sends to C. Table is empty}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){switch};
+\pic at (-2.0,0.75){pc=c-head};\node[who,text=c-head] at (-2.62,0.85){A};
+\draw[msg] (-1.5,0.75)--(-0.5,0.12);
+\pic at (2.0,0.75){pc=c-head};\node[who,text=c-head] at (2.62,0.85){B};
+\draw[msgbad] (0.5,0.12)--(1.5,0.75);
+\pic at (2.0,-0.95){pc=c-head};\node[who,text=c-head] at (2.62,-0.85){C};
+\draw[msgok] (0.5,-0.12)--(1.5,-0.95);
+\pic at (-2.0,-0.95){pc=c-head};\node[who,text=c-head] at (-2.62,-0.85){D};
+\draw[msgbad] (-0.5,-0.12)--(-1.5,-0.95);
+\node[tiny,anchor=south] at (0,.28){port $\to$ MAC};
+\node[draw=c-now,fill=c-nowbg,font=\scriptsize,inner sep=.8mm,rounded corners=.4mm] at (0,-0.52){1: A};
+\path (-2.8,-1.45) rectangle (2.8,1.2);
+\end{tikzpicture}\end{adjustbox}\capt{The switch learns: A is at port 1. It does not know C, so it sends to all, like a hub.}}
+\step{2. C answers to A}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){switch};
+\pic at (-2.0,0.75){pc=c-head};\node[who,text=c-head] at (-2.62,0.85){A};
+\draw[msgok] (-0.5,0.12)--(-1.5,0.75);
+\pic at (2.0,0.75){pc=c-dim};\node[who,text=c-dim] at (2.62,0.85){B};
+\draw[wire] (0.5,0.12)--(1.5,0.75);
+\pic at (2.0,-0.95){pc=c-head};\node[who,text=c-head] at (2.62,-0.85){C};
+\draw[msg] (1.5,-0.95)--(0.5,-0.12);
+\pic at (-2.0,-0.95){pc=c-dim};\node[who,text=c-dim] at (-2.62,-0.85){D};
+\draw[wire] (-0.5,-0.12)--(-1.5,-0.95);
+\node[tiny,anchor=south] at (0,.28){port $\to$ MAC};
+\node[draw=c-line,fill=white,font=\scriptsize,inner sep=.8mm,rounded corners=.4mm] at (0,-0.52){1: A};
+\node[draw=c-now,fill=c-nowbg,font=\scriptsize,inner sep=.8mm,rounded corners=.4mm] at (0,-0.94){3: C};
+\path (-2.8,-1.45) rectangle (2.8,1.2);
+\end{tikzpicture}\end{adjustbox}\capt{A is known: only port 1. And the switch learns C at port 3.}}
+\step{3. A sends to C again}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){switch};
+\pic at (-2.0,0.75){pc=c-head};\node[who,text=c-head] at (-2.62,0.85){A};
+\draw[msg] (-1.5,0.75)--(-0.5,0.12);
+\pic at (2.0,0.75){pc=c-dim};\node[who,text=c-dim] at (2.62,0.85){B};
+\draw[wire] (0.5,0.12)--(1.5,0.75);
+\pic at (2.0,-0.95){pc=c-head};\node[who,text=c-head] at (2.62,-0.85){C};
+\draw[msgok] (0.5,-0.12)--(1.5,-0.95);
+\pic at (-2.0,-0.95){pc=c-dim};\node[who,text=c-dim] at (-2.62,-0.85){D};
+\draw[wire] (-0.5,-0.12)--(-1.5,-0.95);
+\node[tiny,anchor=south] at (0,.28){port $\to$ MAC};
+\node[draw=c-line,fill=white,font=\scriptsize,inner sep=.8mm,rounded corners=.4mm] at (0,-0.52){1: A};
+\node[draw=c-line,fill=white,font=\scriptsize,inner sep=.8mm,rounded corners=.4mm] at (0,-0.94){3: C};
+\path (-2.8,-1.45) rectangle (2.8,1.2);
+\end{tikzpicture}\end{adjustbox}\capt{Now only port 3.}}
+\end{steps}%

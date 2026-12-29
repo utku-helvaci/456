@@ -1,0 +1,12 @@
+\begin{steps}{2}
+\step{Encrypt $M=5$ with the \rd{public} key $(5,91)$}{{\footnotesize $5=4+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$5^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{5}$}\\
+$5^{2}$ & $=$ & $5^2$ & $\to$ & $25$\\
+$5^{4}$ & $=$ & $25^2=625$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{79}$}\\
+\end{tabular}}\\[.8mm]$5\cdot79=395\to31$\\[.8mm]$5^{5}\bmod 91=$ \colorbox{c-goodbg}{$\mathbf{31}$}}}
+\step{Decrypt $C=31$ with the \bad{private} key $(29,91)$}{{\footnotesize $29=16+8+4+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$31^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{31}$}\\
+$31^{2}$ & $=$ & $31^2=961$ & $\to$ & $51$\\
+$31^{4}$ & $=$ & $51^2=2601$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{53}$}\\
+$31^{8}$ & $=$ & $53^2=2809$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{79}$}\\
+$31^{16}$ & $=$ & $79^2=6241$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{53}$}\\
+\end{tabular}}\\[.8mm]$31\cdot53=1643\to5$\\$5\cdot79=395\to31$\\$31\cdot53=1643\to5$\\[.8mm]$31^{29}\bmod 91=$ \colorbox{c-goodbg}{$\mathbf{5}$}}}
+\end{steps}%

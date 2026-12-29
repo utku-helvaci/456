@@ -1,0 +1,24 @@
+\begin{steps}{3}
+\step{\badge{c-head}{C}~Confidentiality: who reads it?}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){Alice};
+\pic at (4.2,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (4.2,-0.42){Bob};
+\draw[msgok] (.55,.08)--(3.65,.08);\pic[scale=.9] at (2.1,.45){lock};
+\pic at (2.1,-0.75){evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.1,-1.17){Eve};
+\node[small,anchor=west,text=c-bad] at (2.5,-.7){\texttt{x7\#q!}};
+\end{tikzpicture}\end{adjustbox}\capt{Only the allowed people can \textbf{read} the information. Others learn nothing, best not even that it exists.}}
+\step{\badge{c-head}{I}~Integrity: is it unchanged?}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){Alice};
+\pic at (4.2,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (4.2,-0.42){Bob};
+\draw[msgok] (.55,.08)--node[small,above]{pay 10}(3.65,.08);\node[small] at (2.1,-1.05){sent: pay 10 \good{=} received: pay 10};\path (2.1,-1.35);
+\end{tikzpicture}\end{adjustbox}\capt{Nobody can \textbf{change} the information without permission.}}
+\step{\badge{c-head}{A}~Availability: is it there in time?}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){Bob};
+\pic at (4.2,0){server};\draw[msgok] (.55,.18)--(3.65,.18);\draw[msgok] (3.65,-.1)--(.55,-.1);\pic at (2.1,.68){clock};\node[small] at (2.1,-1.05){asked 10:00, answer 10:00};\path (2.1,-1.35);
+\end{tikzpicture}\end{adjustbox}\capt{Allowed people can read and change the information \textbf{when they need it}.}}
+\end{steps}%

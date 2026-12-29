@@ -1,0 +1,7 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\draw[draw=c-line,fill=c-readbg] (0,0) rectangle (6.2,.62);\node[small] at (3.1,.31){message};
+\draw[draw=c-line,fill=c-nowbg] (6.2,0) rectangle (10.0,.62);\node[small] at (8.1,.31){\texttt{1000\dots0}};
+\draw[draw=c-line,fill=c-goodbg] (10.0,0) rectangle (12.6,.62);\node[small] at (11.3,.31){length (64 bits)};
+\draw[decorate,decoration={brace,amplitude=1.5mm},c-name] (0,.75)--(10.0,.75) node[midway,above=1.6mm,lab]{length $\equiv448\pmod{512}$};
+\draw[decorate,decoration={brace,mirror,amplitude=1.5mm},c-name] (0,-.13)--(12.6,-.13) node[midway,below=1.6mm,lab]{a multiple of 512 bits: blocks $Y_0,Y_1,\dots,Y_{L-1}$};\end{tikzpicture}\end{adjustbox}%

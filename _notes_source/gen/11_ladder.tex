@@ -1,0 +1,15 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-mute,fill=c-soft,line width=.6pt,rounded corners=.6mm] (0.00,-0.00) rectangle (15.9,-0.56);
+\node[small,anchor=west] at (0.10,-0.28){\textbf{group}};\node[small,text=c-name] at (5.9,-0.28){A1--A4};\node[small,anchor=west] at (6.9,-0.28){one operation: closed, associative, has 0, every $a$ has $-a$};
+\draw[draw=c-mute,fill=k1,line width=.6pt,rounded corners=.6mm] (0.45,-0.62) rectangle (15.9,-1.18);
+\node[small,anchor=west] at (0.55,-0.90){\textbf{abelian group}};\node[small,text=c-name] at (5.9,-0.90){A5};\node[small,anchor=west] at (6.9,-0.90){$a+b=b+a$};
+\draw[draw=c-mute,fill=k5,line width=.6pt,rounded corners=.6mm] (0.90,-1.24) rectangle (15.9,-1.80);
+\node[small,anchor=west] at (1.00,-1.52){\textbf{ring}};\node[small,text=c-name] at (5.9,-1.52){M1--M3};\node[small,anchor=west] at (6.9,-1.52){a second operation $\cdot$: closed, associative, $a(b+c)=ab+ac$};
+\draw[draw=c-mute,fill=k2,line width=.6pt,rounded corners=.6mm] (1.35,-1.86) rectangle (15.9,-2.42);
+\node[small,anchor=west] at (1.45,-2.14){\textbf{commutative ring}};\node[small,text=c-name] at (5.9,-2.14){M4};\node[small,anchor=west] at (6.9,-2.14){$ab=ba$};
+\draw[draw=c-mute,fill=k4,line width=.6pt,rounded corners=.6mm] (1.80,-2.48) rectangle (15.9,-3.04);
+\node[small,anchor=west] at (1.90,-2.76){\textbf{integral domain}};\node[small,text=c-name] at (5.9,-2.76){M5, M6};\node[small,anchor=west] at (6.9,-2.76){has 1; if $ab=0$ then $a=0$ or $b=0$};
+\draw[draw=c-mute,fill=c-goodbg,line width=.6pt,rounded corners=.6mm] (2.25,-3.10) rectangle (15.9,-3.66);
+\node[small,anchor=west] at (2.35,-3.38){\textbf{field}};\node[small,text=c-name] at (5.9,-3.38){M7};\node[small,anchor=west] at (6.9,-3.38){every $a\ne0$ has an inverse $a^{-1}$};
+\draw[msg] (-.55,-.1)--(-.55,-3.6);\node[tiny,rotate=90,anchor=south] at (-.6,-1.85){more and more rules};
+\end{tikzpicture}\end{adjustbox}%

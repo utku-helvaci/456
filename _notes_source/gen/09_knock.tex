@@ -1,0 +1,38 @@
+\begin{steps}{4}
+\step{1. All ports closed}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {user};
+\pic at (2.70,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (2.70,-0.42) {server};
+\draw[msgbad] (0.62,0.12)--(2.08,0.12);
+\node[small,anchor=south] at (1.35,0.14) {port 22?};
+\end{tikzpicture}\end{adjustbox}\capt{The firewall says nothing.}}
+\step{2. The secret knock}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {user};
+\pic at (2.70,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (2.70,-0.42) {server};
+\draw[msg] (0.62,0.92)--(2.08,0.92);
+\node[small,anchor=south] at (1.35,0.94) {7000};
+\draw[msg] (0.62,0.52)--(2.08,0.52);
+\node[small,anchor=south] at (1.35,0.54) {1234};
+\draw[msg] (0.62,0.12)--(2.08,0.12);
+\node[small,anchor=south] at (1.35,0.14) {9050};
+\end{tikzpicture}\end{adjustbox}\capt{Right ports, right order.}}
+\step{3. The port opens}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {user};
+\pic at (2.70,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (2.70,-0.42) {server};
+\draw[msgok] (0.62,0.12)--(2.08,0.12);
+\node[small,anchor=south] at (1.35,0.14) {port 22};
+\end{tikzpicture}\end{adjustbox}\capt{Only for this user.}}
+\step{Weak point: replay}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (0.00,-0.42) {attacker};
+\pic at (2.70,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (2.70,-0.42) {server};
+\draw[msgbad] (0.62,0.62)--(2.08,0.62);
+\node[small,anchor=south] at (1.35,0.64) {7000, 1234, 9050};
+\end{tikzpicture}\end{adjustbox}\capt{Who heard the knock can repeat it.}}
+\end{steps}%

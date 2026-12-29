@@ -1,0 +1,10 @@
+\begin{steps}{2}
+\step{\bad{Without a certificate}}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\pic at (0,0){pc};\node[who,anchor=north] at (0,-.42){client C};\pic at (3.6,0){evil};\node[who,text=c-bad,anchor=north] at (3.6,-.42){Eve};\pic at (6.2,0){bank=c-mute};\node[who,text=c-mute,anchor=north] at (6.2,-.42){bank};
+\node[small] at (1.8,.78){``I am the bank. My key is $P_E$''};\draw[msgbad] (3.0,.30)--(.6,.30);\draw[msg] (.6,-.05)--node[small,below]{$E_{P_E}$[card number]}(3.0,-.05);\end{tikzpicture}\end{adjustbox}\capt{C cannot see that the key is Eve's. Eve reads the card number.}}
+\step{\good{With a certificate}}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\pic at (0,0){pc};\node[who,anchor=north] at (0,-.42){client C};\pic at (4.4,0){bank};\node[who,anchor=north] at (4.4,-.42){bank};
+\draw[msgok] (3.8,.30)--(.6,.30);\pic[scale=.8] at (2.2,.68){cert};\draw[msgok] (.6,-.05)--node[small,below]{$E_{P_B}$[card number]}(3.8,-.05);\path (0,1.02);\end{tikzpicture}\end{adjustbox}\capt{The CA signed ``the bank has the key $P_B$''. Eve cannot make this signature.}}
+\end{steps}%

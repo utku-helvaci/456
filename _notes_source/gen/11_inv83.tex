@@ -1,0 +1,32 @@
+\begin{steps}{2}
+\step{Iteration 1: $A_3:B_3$, quotient $Q=x$}{\begin{adjustbox}{max width=\linewidth}{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}r@{\ }rrrrrrrrr@{\hspace{3mm}}l@{}}
+ & \textcolor{c-now}{$\mathbf{x^{8}}$} &  &  &  & $+x^{4}$ & $+x^{3}$ &  & $+x$ & $+1$ & \\
+$\oplus$ & \textcolor{c-now}{$\mathbf{x^{8}}$} &  &  &  &  &  & $+x^{2}$ & $+x$ &  & \rd{$\mathbf{x}\cdot B_3$}\\
+\cmidrule(lr){2-10}
+ &  &  &  &  & \textcolor{c-good}{$\mathbf{x^{4}}$} & \textcolor{c-good}{$\mathbf{+x^{3}}$} & \textcolor{c-good}{$\mathbf{+x^{2}}$} &  & \textcolor{c-good}{$\mathbf{+1}$} & \good{rest}\\
+\end{tabular}}\end{adjustbox}\\[1.2mm]\small new $B_2=A_2+Q\cdot B_2$\\$=0+(x)\cdot1$\\$=x$}
+\step{Iteration 2: $A_3:B_3$, quotient $Q=x^{3}+x^{2}+1$}{\begin{adjustbox}{max width=\linewidth}{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}r@{\ }rrrrrrrr@{\hspace{3mm}}l@{}}
+ & \textcolor{c-now}{$\mathbf{x^{7}}$} &  &  &  &  &  & $+x$ & $+1$ & \\
+$\oplus$ & \textcolor{c-now}{$\mathbf{x^{7}}$} & $+x^{6}$ & $+x^{5}$ &  & $+x^{3}$ &  &  &  & \rd{$\mathbf{x^{3}}\cdot B_3$}\\
+\cmidrule(lr){2-9}
+ &  & \textcolor{c-now}{$\mathbf{x^{6}}$} & $+x^{5}$ &  & $+x^{3}$ &  & $+x$ & $+1$ & \\
+$\oplus$ &  & \textcolor{c-now}{$\mathbf{x^{6}}$} & $+x^{5}$ & $+x^{4}$ &  & $+x^{2}$ &  &  & \rd{$\mathbf{x^{2}}\cdot B_3$}\\
+\cmidrule(lr){2-9}
+ &  &  &  & \textcolor{c-now}{$\mathbf{x^{4}}$} & $+x^{3}$ & $+x^{2}$ & $+x$ & $+1$ & \\
+$\oplus$ &  &  &  & \textcolor{c-now}{$\mathbf{x^{4}}$} & $+x^{3}$ & $+x^{2}$ &  & $+1$ & \rd{$\mathbf{1}\cdot B_3$}\\
+\cmidrule(lr){2-9}
+ &  &  &  &  &  &  & \textcolor{c-good}{$\mathbf{x}$} &  & \good{rest}\\
+\end{tabular}}\end{adjustbox}\\[1.2mm]\small new $B_2=A_2+Q\cdot B_2$\\$=1+(x^{3}+x^{2}+1)\cdot(x)$\\$=x^{4}+x^{3}+x+1$}
+\step[raster multicolumn=2]{Iteration 3: $A_3:B_3$, quotient $Q=x^{3}+x^{2}+x$}{\begin{adjustbox}{max width=\linewidth}{\footnotesize\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{1.1pt}\begin{tabular}{@{}r@{\ }rrrrr@{\hspace{3mm}}l@{}}
+ & \textcolor{c-now}{$\mathbf{x^{4}}$} & $+x^{3}$ & $+x^{2}$ &  & $+1$ & \\
+$\oplus$ & \textcolor{c-now}{$\mathbf{x^{4}}$} &  &  &  &  & \rd{$\mathbf{x^{3}}\cdot B_3$}\\
+\cmidrule(lr){2-6}
+ &  & \textcolor{c-now}{$\mathbf{x^{3}}$} & $+x^{2}$ &  & $+1$ & \\
+$\oplus$ &  & \textcolor{c-now}{$\mathbf{x^{3}}$} &  &  &  & \rd{$\mathbf{x^{2}}\cdot B_3$}\\
+\cmidrule(lr){2-6}
+ &  &  & \textcolor{c-now}{$\mathbf{x^{2}}$} &  & $+1$ & \\
+$\oplus$ &  &  & \textcolor{c-now}{$\mathbf{x^{2}}$} &  &  & \rd{$\mathbf{x}\cdot B_3$}\\
+\cmidrule(lr){2-6}
+ &  &  &  &  & \textcolor{c-good}{$\mathbf{1}$} & \good{rest}\\
+\end{tabular}}\end{adjustbox}\\[1.2mm]\small new $B_2=A_2+Q\cdot B_2$\\$=x+(x^{3}+x^{2}+x)\cdot(x^{4}+x^{3}+x+1)$\\$=\mathbf{x^{7}}$}
+\end{steps}%

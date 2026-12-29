@@ -1,0 +1,9 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\pic at (0,0){doc};\node[small,anchor=north] at (0,-.42){new file};\draw[msg] (.5,0)--(1.5,0);
+\node[flow,draw=c-now,fill=c-nowbg](s) at (3.0,0){scan \emph{before}\\it is written};\draw[msgread] (3.0,1.15)--(s);\node[tag=c-read] at (3.0,1.4){database of signatures};
+\draw[msgok] (s)--node[small,above]{no match}(7.0,0);\pic at (7.6,0){db=c-good};\node[small,anchor=north] at (7.6,-.42){disk};
+\draw[msgbad] (s)|-(6.2,-1.55);\node[small,anchor=south,text=c-bad] at (4.6,-1.55){match};
+\node[tag=c-bad,minimum height=.9cm](q) at (7.6,-1.55){\textbf{quarantine}\\(protected place)};
+\node[tag=c-line,anchor=west](a) at (10.6,-.75){delete it};\node[tag=c-line,anchor=west](b) at (10.6,-1.55){replace it with the clean original};\node[tag=c-line,anchor=west](c) at (10.6,-2.35){cut out the virus code};
+\draw[msgold] (q.east)--(a.west);\draw[msgold] (q.east)--(b.west);\draw[msgold] (q.east)--(c.west);\end{tikzpicture}\end{adjustbox}%

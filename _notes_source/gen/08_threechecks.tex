@@ -1,0 +1,8 @@
+\begin{steps}{3}
+\step{1. The signature of the CA is right}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){cert};\draw[msgread] (.55,0)--node[tiny,above]{public key of CA}(2.6,0);\node[small,text=c-good] at (3.1,0){\large\checkmark};\end{tikzpicture}\end{adjustbox}\capt{Hash of the fields = opened signature. Nobody changed the certificate.}}
+\step{2. Today is inside the dates}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[line width=1pt,c-mute] (0,0)--(4,0);\draw[line width=3pt,c-good] (.7,0)--(3.2,0);\node[tiny,above=1mm] at (.7,0){first day};\node[tiny,above=1mm] at (3.2,0){last day};\draw[msg] (2.1,-.55)--(2.1,-.06);\node[tiny,below] at (2.1,-.5){today};\end{tikzpicture}\end{adjustbox}\capt{Period of validity.}}
+\step{3. It is not cancelled}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){doc=c-bad};\node[small,anchor=west] at (.45,.12){\textbf{CRL}: list of cancelled};\node[small,anchor=west] at (.45,-.2){certificates of the CA};\end{tikzpicture}\end{adjustbox}\capt{CRL = certificate revocation list. For example when a private key was stolen.}}
+\end{steps}%

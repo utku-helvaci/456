@@ -1,0 +1,18 @@
+\begin{steps}{2}
+\step{A chooses $X_A=4$}{{\footnotesize {\small $Y_A=2^{4}\bmod11$}\\[1mm]$4=4$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$2^{1}$ & $=$ &  &  & $2$\\
+$2^{2}$ & $=$ & $2^2$ & $\to$ & $4$\\
+$2^{4}$ & $=$ & $4^2=16$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{5}$}\\
+\end{tabular}}\\[.8mm]$2^{4}\bmod 11=$ \colorbox{c-goodbg}{$\mathbf{5}$}}}
+\step{B chooses $X_B=7$}{{\footnotesize {\small $Y_B=2^{7}\bmod11$}\\[1mm]$7=4+2+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$2^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{2}$}\\
+$2^{2}$ & $=$ & $2^2$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{4}$}\\
+$2^{4}$ & $=$ & $4^2=16$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{5}$}\\
+\end{tabular}}\\[.8mm]$2\cdot4=8$\\$8\cdot5=40\to7$\\[.8mm]$2^{7}\bmod 11=$ \colorbox{c-goodbg}{$\mathbf{7}$}}}
+\step{A gets $Y_B=7$}{{\footnotesize {\small $K=(Y_B)^{X_A}=7^{4}\bmod11$}\\[1mm]$4=4$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$7^{1}$ & $=$ &  &  & $7$\\
+$7^{2}$ & $=$ & $7^2=49$ & $\to$ & $5$\\
+$7^{4}$ & $=$ & $5^2=25$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{3}$}\\
+\end{tabular}}\\[.8mm]$7^{4}\bmod 11=$ \colorbox{c-goodbg}{$\mathbf{3}$}}}
+\step{B gets $Y_A=5$}{{\footnotesize {\small $K=(Y_A)^{X_B}=5^{7}\bmod11$}\\[1mm]$7=4+2+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$5^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{5}$}\\
+$5^{2}$ & $=$ & $5^2=25$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{3}$}\\
+$5^{4}$ & $=$ & $3^2$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{9}$}\\
+\end{tabular}}\\[.8mm]$5\cdot3=15\to4$\\$4\cdot9=36\to3$\\[.8mm]$5^{7}\bmod 11=$ \colorbox{c-goodbg}{$\mathbf{3}$}}}
+\end{steps}%

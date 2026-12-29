@@ -1,0 +1,307 @@
+% Shared style for the CMPE455-CMSE456 study notes: few words, one picture per step.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cmpe455}[2026/12/28 CMPE455 visual lecture notes]
+
+\RequirePackage[a4paper,margin=1.7cm,headheight=14pt,includehead,includefoot]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{textcomp}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{tgheros}                       % Helvetica-like letters for text ...
+\renewcommand{\familydefault}{\sfdefault}
+\RequirePackage[italic,defaultmathsizes]{mathastext}  % ... and the same letters inside formulas
+\RequirePackage[dvipsnames,table]{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem,booktabs,array,tabularx,multicol}
+\newcolumntype{L}{>{\raggedright\arraybackslash\hyphenpenalty=10000\exhyphenpenalty=10000}X}   % a wide column without broken words
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,decorations.pathmorphing,patterns,backgrounds,fit,shapes.geometric}
+\RequirePackage{adjustbox}
+\RequirePackage[expansion=false]{microtype}
+\RequirePackage{fancyhdr,needspace,xparse}
+\RequirePackage[colorlinks=true,linkcolor=c-head,urlcolor=c-read]{hyperref}
+
+\pdfstringdefDisableCommands{\def\lg{lg }\def\enspace{ }\def\textbf#1{#1}}
+
+% ---------- colours: every colour always means the same thing ----------
+\definecolor{c-ink}{HTML}{1B2430}      % text, finished (black) vertices
+\definecolor{c-head}{HTML}{14365D}     % headings
+\definecolor{c-now}{HTML}{E07A00}      % the thing we do NOW
+\definecolor{c-nowbg}{HTML}{FFE2BD}
+\definecolor{c-good}{HTML}{15803D}     % taken, tree edge, answer
+\definecolor{c-goodbg}{HTML}{CDEFD6}
+\definecolor{c-bad}{HTML}{C62828}      % rejected
+\definecolor{c-badbg}{HTML}{FBD9D7}
+\definecolor{c-read}{HTML}{1D62B5}     % the older values we look at
+\definecolor{c-readbg}{HTML}{D3E5FA}
+\definecolor{c-gray}{HTML}{AEB8C3}     % gray vertices
+\definecolor{c-soft}{HTML}{F2F5F9}
+\definecolor{c-line}{HTML}{C9D2DC}
+\definecolor{c-mute}{HTML}{5C6976}
+\colorlet{c-dim}{c-mute!55}            % pictures that do nothing at the moment
+\definecolor{c-name}{HTML}{A8186F}     % names written on formulas
+\definecolor{c-extra}{HTML}{6B3FA0}    % extra: not in the lecture notes
+\definecolor{c-mid}{HTML}{4B6178}      % title box of a midterm topic
+\definecolor{c-plain}{HTML}{8A6A1C}    % "in plain words"
+\definecolor{c-plainbg}{HTML}{FFF8E3}
+% one colour per split point k (matrix chain)
+\definecolor{k1}{HTML}{BBD7F8}\definecolor{k2}{HTML}{C8EBCB}\definecolor{k3}{HTML}{E2CFF5}\definecolor{k4}{HTML}{FFD9C7}
+\definecolor{k5}{HTML}{FFF0A8}\definecolor{k6}{HTML}{BFEDEA}\definecolor{k7}{HTML}{F6C9DF}
+
+% ---------- page ----------
+\color{c-ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlist{itemsep=2pt,topsep=2pt,parsep=0pt,leftmargin=1.3em}
+\setlist[itemize,1]{label=\textcolor{c-now}{$\bullet$}}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\AtBeginDocument{\renewcommand{\neq}{\mathrel{\ooalign{\hss$/$\hss\cr$=$\cr}}}\let\ne\neq
+  \thickmuskip=5mu\relax\medmuskip=4mu\relax}   % no stretching around = and +
+\clubpenalty=10000 \widowpenalty=10000 \relpenalty=6000 \binoppenalty=8000
+\newcommand{\topicnumber}{}\newcommand{\topicname}{}\newcommand{\topicbadge}{}\newif\iffinaltopic
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{c-mute}CMPE455 \textperiodcentered{} Security of Computer Systems and Networks}
+\fancyhead[R]{\footnotesize\color{c-mute}\topicbadge\enspace\topicnumber{} \topicname}
+\fancyfoot[C]{\footnotesize\color{c-mute}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\color{c-mute}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\makeatletter
+\renewcommand\section{\Needspace{10\baselineskip}\@startsection{section}{1}{\z@}{-2.6ex plus -.6ex minus -.2ex}{1.1ex plus .2ex}{\normalfont\Large\bfseries\color{c-head}}}
+\renewcommand\subsection{\Needspace{8\baselineskip}\@startsection{subsection}{2}{\z@}{-2.0ex plus -.5ex minus -.2ex}{.8ex plus .2ex}{\normalfont\large\bfseries\color{c-head}}}
+\makeatother
+
+% ---------- labels ----------
+% extra = not in the lecture notes: a violet label. gen/00_extra.tex says which problems are extra (list EXTRA in data.py)
+\newcommand{\markextra}[1]{\expandafter\let\csname extra:#1\endcsname\empty}
+\newcommand{\markfinal}[1]{\expandafter\let\csname final:#1\endcsname\empty}      % topics of the final exam (list TOPICS in data.py)
+\input{gen/00_extra.tex}
+\newcommand{\bmtitle}[2]{\expandafter\def\csname title:#1\endcsname{#2}}\input{gen/00_titles.tex}      % the problem titles in the bookmarks of the PDF
+\newcommand{\ifextra}[3]{\ifcsname extra:#1\endcsname#2\else#3\fi}      % \ifextra{11.6}{yes}{no}
+\DeclareRobustCommand{\badge}[3][]{\tcbox[enhanced,on line,colback=#2,colframe=#2,coltext=white,arc=.9mm,boxrule=0pt,
+  left=1.2mm,right=1.2mm,top=.55mm,bottom=.55mm,boxsep=0pt,fontupper=\scriptsize\bfseries,#1]{#3}}
+\DeclareRobustCommand{\extralabel}[2][]{\badge[#1]{c-extra}{#2}}
+\DeclareRobustCommand{\finalbadge}[1][]{\badge[#1]{c-good}{FINAL EXAM}}
+\DeclareRobustCommand{\midbadge}[1][]{\badge[#1]{c-mute}{midterm}}
+\DeclareRobustCommand{\readlabel}[1][for reading]{\badge{c-mute!80}{#1}}          % the slides call this part "for reading"
+\newcommand{\extranote}[1]{{\footnotesize\extralabel{not in the lecture notes}\enspace\color{c-mute}#1}}      % a short remark that is not from class
+
+% ---------- title ----------
+\newcommand{\topichook}{}            % all_final.tex and all_midterm.tex use it for the contents list
+% \maketopic{number}{title}{one line}{sources}
+\newcommand{\maketopic}[4]{%
+  \renewcommand{\topicnumber}{#1}\renewcommand{\topicname}{#2}\thispagestyle{plain}%
+  \ifcsname final:\number#1\endcsname\finaltopictrue\else\finaltopicfalse\fi
+  \iffinaltopic\colorlet{c-topic}{c-head}\renewcommand{\topicbadge}{\finalbadge}\def\topickind{final exam topic}%
+  \else\colorlet{c-topic}{c-mid}\renewcommand{\topicbadge}{\midbadge}\def\topickind{midterm topic}\fi
+  \hypersetup{pdftitle={CMPE455 - #1 #2 (\topickind)}}%
+  \setcounter{problem}{0}\setcounter{qa}{0}\setlength{\examneed}{8.5cm}\topichook\vspace*{-14mm}%
+  \begin{tcolorbox}[enhanced,colback=c-topic,colframe=c-topic,coltext=white,arc=2mm,boxrule=0pt,left=5mm,right=5mm,top=3.5mm,bottom=3.5mm,after skip=2mm]
+    {\footnotesize CMPE455--CMSE456 Security of Computer Systems and Networks \,\textperiodcentered\, 2026--27 Fall\hfill
+     \iffinaltopic\finalbadge[colframe=white,boxrule=.5pt]\else\badge[colframe=white,boxrule=.5pt]{c-mute}{MIDTERM TOPIC}\fi}\par\vspace{1mm}
+    {\LARGE\bfseries #1\enspace #2}\par\vspace{1mm}{\normalsize #3}
+  \end{tcolorbox}
+  {\footnotesize\color{c-mute}\raggedright\hyphenpenalty=10000 Made from: #4\par}\vspace{1mm}}
+% a dashed remark box under the title: \topicnote{text}
+\newcommand{\topicnote}[1]{\begin{tcolorbox}[enhanced,colback=c-now!6,frame hidden,borderline={1pt}{0pt}{c-now,dashed},arc=1.4mm,boxrule=0pt,
+  left=4mm,right=4mm,top=1.6mm,bottom=1.6mm,before skip=1mm,after skip=2mm,fontupper=\small]#1\end{tcolorbox}}
+
+% ---------- boxes (never split over two pages) ----------
+\tcbset{coltext=c-ink,nb/.style={enhanced,arc=1.4mm,boxrule=.7pt,left=3mm,right=3mm,top=2mm,bottom=2mm,fonttitle=\bfseries\small,
+  attach boxed title to top left={xshift=3mm,yshift=-\tcboxedtitleheight/2,yshifttext=-\tcboxedtitleheight/2+1.1mm},
+  boxed title style={arc=1mm,boxrule=0pt,top=.6mm,bottom=.6mm},before skip=9pt,after skip=7pt}}
+\newtcolorbox{methodbox}[1][Method]{nb,colback=c-good!4,colframe=c-good,boxed title style={colback=c-good},title={#1}}
+\newtcolorbox{ideabox}[1][The idea]{nb,colback=c-read!4,colframe=c-read,boxed title style={colback=c-read},title={#1}}
+\newtcolorbox{formulabox}[1][The formula]{nb,colback=white,colframe=c-name,boxed title style={colback=c-name},title={#1}}
+\newtcolorbox{trapbox}[1][Watch out]{nb,colback=c-bad!4,colframe=c-bad,boxed title style={colback=c-bad},title={#1}}
+\newtcolorbox{sumbox}[1][One-look summary]{nb,colback=c-head!4,colframe=c-head,boxed title style={colback=c-head},title={#1}}
+\newtcolorbox{keybox}{enhanced,colback=c-soft,colframe=c-line,arc=1.4mm,boxrule=.5pt,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+  fontupper=\footnotesize,before skip=5pt,after skip=6pt}
+
+\newtcolorbox{plainbox}[1][In plain words]{nb,colback=c-plainbg,colframe=c-plain!70,boxed title style={colback=c-plain},title={#1}}
+\newtcolorbox{exambox}[1][Write this in the exam]{nb,colback=c-good!4,colframe=c-good,boxed title style={colback=c-good},title={#1}}
+% the heading over the exam questions: never alone at the bottom of a page
+\newlength{\examneed}                 % the room for the heading and the first question
+\newcommand{\examsection}[1][Exam questions]{\Needspace{\examneed}\section{#1}}
+% exam question with the answer to write: \qa[room]{question}{where it was asked}{answer}
+\newcounter{qa}\renewcommand{\theHqa}{\topicnumber.\arabic{qa}}
+\newcommand{\qa}[4][6\baselineskip]{\Needspace{#1}\refstepcounter{qa}\begin{tcolorbox}[enhanced,
+  overlay={\node[anchor=south west,inner sep=0pt] at ([yshift=1mm]frame.north west){\phantomsection\label{q:\number\topicnumber.\theqa}\hypertarget{q.\number\topicnumber.\theqa}{}};},colback=white,colframe=c-line,arc=1.2mm,boxrule=.6pt,left=3mm,right=3mm,top=1.6mm,bottom=1.6mm,
+  colbacktitle=c-head!7,coltitle=c-head,fonttitle=\bfseries\small,toptitle=.9mm,bottomtitle=.9mm,titlerule=0pt,borderline west={1.2mm}{0pt}{c-now},
+  before skip=5pt,after skip=6pt,title={\boldmath\hyphenpenalty=10000\emergencystretch=2em #2\srcright{#3}}]\small #4\end{tcolorbox}}
+
+\newcommand{\srcright}[1]{{\unskip\nobreak\hfil\penalty50\hskip4mm\hbox{}\nobreak\hfil\mbox{\normalfont\footnotesize\color{c-mute}#1}\parfillskip=0pt\finalhyphendemerits=0\par}}
+
+% ---------- problems ----------
+\newcounter{problem}\renewcommand{\theHproblem}{\topicnumber.\arabic{problem}}
+\makeatletter\newcommand*{\l@problem}[2]{}\def\toclevel@problem{2}\makeatother      % contents and bookmarks: a problem is on the level of a subsection
+% \problem[room needed on this page]{title}{source}
+\newcommand{\problem}[3][11\baselineskip]{\Needspace{#1}\refstepcounter{problem}\phantomsection\label{p:\number\topicnumber.\theproblem}%
+  \colorlet{c-strip}{c-extra!11}\colorlet{c-side}{c-extra}\def\problemtoc{}%
+  \ifextra{\number\topicnumber.\theproblem}%
+    {\def\problemlabel{\extralabel{not in the lecture notes}\enspace}\def\problemtoc{\texorpdfstring{\enspace\extralabel{extra}}{ (extra)}}}%
+    {\def\problemlabel{}\colorlet{c-strip}{c-head!7}\colorlet{c-side}{c-now}}%
+  \addcontentsline{toc}{problem}{Problem \number\topicnumber.\theproblem\texorpdfstring{\enspace#2}{: \csname title:\number\topicnumber.\theproblem\endcsname}\problemtoc}\par\vspace{3.2mm}%
+  \begin{tcolorbox}[enhanced,colback=c-strip,colframe=c-strip,arc=1mm,boxrule=0pt,borderline west={1.2mm}{0pt}{c-side},left=4mm,right=3mm,top=1.2mm,bottom=1.2mm,after skip=2.2mm,before skip=0pt]
+  {\bfseries\boldmath\color{c-head}Problem \number\topicnumber.\theproblem\enspace #2}\srcright{\problemlabel#3}\end{tcolorbox}}
+\newcommand{\answer}[1]{\tcbox[enhanced,on line,colback=c-goodbg,colframe=c-good,arc=1mm,boxrule=.8pt,left=1.8mm,right=1.8mm,top=.9mm,bottom=.9mm]{\textbf{Answer:}\enspace #1}}
+\newcommand{\checked}[1]{{\centering\footnotesize\color{c-good}\textbf{\checkmark{} Check:} #1\par}}
+\newcommand{\src}[1]{{\footnotesize\color{c-mute}(#1)}}
+\newcommand{\now}[1]{\textcolor{c-now}{\textbf{#1}}}
+\newcommand{\good}[1]{\textcolor{c-good}{\textbf{#1}}}
+\newcommand{\bad}[1]{\textcolor{c-bad}{\textbf{#1}}}
+\newcommand{\rd}[1]{\textcolor{c-read}{\textbf{#1}}}
+\newcommand{\muted}[1]{{\color{c-mute}#1}}
+
+% ---------- step pictures: \begin{steps}{columns} \step{title}{picture and words} ... \end{steps} ----------
+\newenvironment{steps}[1]{\par\vspace{1mm}\begin{tcbraster}[raster columns=#1,raster equal height=rows,raster column skip=1.8mm,raster row skip=1.8mm,
+  raster left skip=0pt,raster right skip=0pt]}{\end{tcbraster}\par\vspace{1mm}}
+\newcommand{\step}[3][]{\begin{tcolorbox}[enhanced,colback=white,colframe=c-line,arc=1.1mm,boxrule=.5pt,left=.8mm,right=.8mm,top=1mm,bottom=1mm,
+  colbacktitle=c-soft,coltitle=c-head,fonttitle=\bfseries\boldmath\footnotesize,toptitle=.2mm,bottomtitle=.2mm,titlerule=.4pt,halign title=flush left,
+  halign=center,fontupper=\footnotesize,title={\strut\hyphenpenalty=10000 #2},#1]#3\end{tcolorbox}}
+% one box of a table that is written as a line of text (see lcs_panel in gen_dp.py): \hc[width in boxes]{text}
+\newdimen\hcw\newcommand{\hc}[2][1]{\hbox to#1\hcw{\hss#2\hss}}
+% small heading before the panels that belong together
+\newcommand{\steprow}[1]{\Needspace{6cm}\par\vspace{1.5mm}{\small\bfseries\color{c-head}#1\par}\nopagebreak\vspace{-.5mm}}
+\newcommand{\capt}[1]{\par\vspace{.8mm}{\footnotesize\hyphenpenalty=10000\exhyphenpenalty=10000 #1\par}}
+
+% ---------- graph drawing ----------
+\tikzset{
+  gv/.style={circle,draw=c-ink,line width=.7pt,inner sep=0pt,minimum size=5.4mm,font=\bfseries\footnotesize},
+  gW/.style={gv,fill=white},
+  gG/.style={gv,fill=c-gray},
+  gB/.style={gv,fill=c-ink,text=white},
+  gT/.style={gv,fill=c-goodbg,draw=c-good,line width=1pt},
+  gN/.style={gv,fill=c-nowbg,draw=c-now,line width=1.3pt},
+  gR/.style={gv,fill=white,draw=c-line,text=c-mute},
+  ring/.style={circle,draw=c-now,line width=1.5pt,inner sep=0pt,minimum size=7.4mm},
+  ge/.style={line width=.7pt,draw=c-mute!75},
+  gd/.style={ge,-{Stealth[length=1.8mm,width=1.5mm]}},
+  gtree/.style={line width=1.9pt,draw=c-good},
+  gdtree/.style={line width=1.7pt,draw=c-good,-{Stealth[length=2.3mm,width=2.1mm]}},
+  gnow/.style={line width=1.9pt,draw=c-now},
+  gdnow/.style={line width=1.7pt,draw=c-now,-{Stealth[length=2.3mm,width=2.1mm]}},
+  gbad/.style={line width=1.4pt,draw=c-bad,dashed},
+  gcut/.style={line width=1.3pt,draw=c-read},
+  gfade/.style={line width=.6pt,draw=c-mute!48},
+  gdfade/.style={gfade,-{Stealth[length=1.5mm]}},
+  gw/.style={font=\bfseries\scriptsize,inner sep=.8pt,fill=white,text=c-ink},
+  gl/.style={font=\bfseries\scriptsize,inner sep=.6pt,text=c-read},
+  cell/.style={draw=c-line,line width=.5pt},
+  cellt/.style={font=\footnotesize,inner sep=0pt},
+}
+
+% ---------- one formula, its parts named by a wavy line ----------
+\NewDocumentCommand{\squig}{O{0.45cm} O{0pt} O{3cm} m m}{\tikz[baseline=(sq.base)]{%
+  \node[inner sep=0.6pt,outer sep=0pt](sq){$\displaystyle #4$};
+  \draw[c-name,semithick,decorate,decoration={snake,amplitude=0.38mm,segment length=1.6mm}]([yshift=-1.0mm]sq.south west)--([yshift=-1.0mm]sq.south east);
+  \node[overlay,anchor=north,inner sep=1pt,align=center,text width=#3,font=\footnotesize,text=c-name,execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+     (lab) at ([xshift=#2,yshift=-1.9mm-#1]sq.south) {#5};
+  \draw[overlay,c-name,{Stealth[length=1.5mm]}-] ([yshift=-1.9mm]sq.south)--(lab.north);\path (sq.south |- lab.south);}}
+\NewDocumentCommand{\squigup}{O{0.4cm} O{0pt} O{3cm} m m}{\tikz[baseline=(sq.base)]{%
+  \node[inner sep=0.6pt,outer sep=0pt](sq){$\displaystyle #4$};
+  \draw[c-name,semithick,decorate,decoration={snake,amplitude=0.38mm,segment length=1.6mm}]([yshift=1.0mm]sq.north west)--([yshift=1.0mm]sq.north east);
+  \node[overlay,anchor=south,inner sep=1pt,align=center,text width=#3,font=\footnotesize,text=c-name,execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}]
+     (lab) at ([xshift=#2,yshift=1.9mm+#1]sq.north) {#5};
+  \draw[overlay,c-name,{Stealth[length=1.5mm]}-] ([yshift=1.9mm]sq.north)--(lab.south);\path (sq.north |- lab.north);}}
+
+% ---------- pseudocode: \begin{code} \cl{indent}{text}{comment} ... \end{code} ----------
+\newcounter{codeline}
+\newenvironment{code}{\setcounter{codeline}{0}\begin{tcolorbox}[enhanced,colback=c-soft,colframe=c-line,arc=1.2mm,boxrule=.5pt,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,before skip=5pt,after skip=6pt]%
+  \renewcommand{\arraystretch}{1.12}\small\begin{tabular}{@{}r@{\hspace{2.5mm}}l@{\hspace{5mm}}l@{}}}{\end{tabular}\end{tcolorbox}}
+\newcommand{\cl}[3]{\stepcounter{codeline}\textcolor{c-mute}{\scriptsize\thecodeline} & \hspace*{#1em}#2 & {\footnotesize\color{c-read}#3}\\}
+\newcommand{\kw}[1]{\textbf{\color{c-head}#1}}
+
+% a last picture together with the answer, never split
+\newcommand{\result}[2]{\par\vspace{1mm}\begin{minipage}{\linewidth}\centering #1\par\vspace{1.5mm}\answer{#2}\end{minipage}\par\vspace{1mm}}
+
+% ---------- generated pictures (gen/*.tex, written by make_figures.py) ----------
+\newcommand{\fig}[1]{\input{gen/#1.tex}}
+\newcommand{\cfig}[1]{\par\vspace{1mm}{\centering\input{gen/#1.tex}\par}\vspace{1mm}}
+% pictures next to each other: \side{width}{title}{content}
+\newcommand{\side}[3]{\begin{minipage}[t]{#1\linewidth}\centering{\footnotesize\bfseries\color{c-head}#2\par}\vspace{1.2mm}#3\par\end{minipage}}
+
+% ---------- little pictures: \pic at (x,y) {pc}; or {pc=c-bad}. Each one is about 0.8 cm wide, middle at (0,0) ----------
+\tikzset{
+  ic/.style={line width=.7pt,line cap=round,line join=round},
+  pics/pc/.style={code={\draw[ic,draw=#1,fill=white,rounded corners=.5mm](-.40,-.12)rectangle(.40,.40);
+    \fill[#1!16](-.33,-.05)rectangle(.33,.33);\draw[ic,draw=#1](0,-.12)--(0,-.26)(-.20,-.27)--(.20,-.27);}},
+  pics/pc/.default=c-head,
+  pics/server/.style={code={\foreach\y in{-.36,-.09,.18}{\draw[ic,draw=#1,fill=#1!10,rounded corners=.3mm](-.30,\y)rectangle(.30,\y+.23);
+    \fill[#1](-.20,\y+.115)circle(.032);\draw[ic,line width=.5pt,draw=#1](-.04,\y+.115)--(.20,\y+.115);}}},
+  pics/server/.default=c-head,
+  pics/router/.style={code={\draw[ic,draw=#1,fill=#1!14](0,0)circle(.34);
+    \foreach\a in{45,225}{\draw[ic,draw=#1,-{Stealth[length=1.1mm,width=1.1mm]}](\a:.05)--(\a:.29);}
+    \foreach\a in{135,315}{\draw[ic,draw=#1,-{Stealth[length=1.1mm,width=1.1mm]}](\a:.30)--(\a:.06);}}},
+  pics/router/.default=c-head,
+  pics/switch/.style={code={\draw[ic,draw=#1,fill=#1!14,rounded corners=.4mm](-.46,-.20)rectangle(.46,.20);
+    \draw[ic,draw=#1,-{Stealth[length=1.1mm,width=1.1mm]}](-.30,.08)--(.32,.08);\draw[ic,draw=#1,-{Stealth[length=1.1mm,width=1.1mm]}](.30,-.08)--(-.32,-.08);}},
+  pics/switch/.default=c-head,
+  pics/hub/.style={code={\draw[ic,draw=#1,fill=white,rounded corners=.4mm](-.46,-.20)rectangle(.46,.20);\fill[#1](0,0)circle(.055);
+    \foreach\a in{0,60,120,180,240,300}{\draw[ic,line width=.5pt,draw=#1](0,0)--(\a:.17);}}},
+  pics/hub/.default=c-mute,
+  pics/ap/.style={code={\draw[ic,draw=#1,fill=#1!14,rounded corners=.4mm](-.34,-.30)rectangle(.34,-.08);\fill[#1](-.2,-.19)circle(.03);\draw[ic,draw=#1](0,-.08)--(0,.06);
+    \foreach\r in{.13,.24,.35}{\draw[ic,draw=#1]([shift={(0,.06)}]35:\r)arc(35:145:\r);}}},
+  pics/ap/.default=c-head,
+  pics/cloud/.style={code={\foreach\x/\y/\r in{-.42/-.02/.24,-.12/.16/.30,.26/.10/.26,.52/-.06/.20,.05/-.08/.28}{\draw[ic,draw=#1](\x,\y)circle(\r);}
+    \foreach\x/\y/\r in{-.42/-.02/.24,-.12/.16/.30,.26/.10/.26,.52/-.06/.20,.05/-.08/.28}{\fill[#1!10](\x,\y)circle(\r-.012);}}},
+  pics/cloud/.default=c-mute,
+  pics/person/.style={code={\draw[ic,draw=#1,fill=#1!16](-.30,-.36)..controls(-.30,.02)and(-.14,.06)..(0,.06)..controls(.14,.06)and(.30,.02)..(.30,-.36)--cycle;
+    \draw[ic,draw=#1,fill=white](0,.20)circle(.165);}},
+  pics/person/.default=c-head,
+  pics/evil/.style={code={\draw[ic,draw=#1,fill=#1!22](-.30,-.36)..controls(-.30,.02)and(-.14,.06)..(0,.06)..controls(.14,.06)and(.30,.02)..(.30,-.36)--cycle;
+    \draw[ic,draw=#1,fill=white](0,.20)circle(.165);\fill[#1](-.30,.265)rectangle(.30,.305);\fill[#1](-.17,.29)--(-.13,.47)--(.13,.47)--(.17,.29)--cycle;
+    \fill[#1](-.06,.20)circle(.022)(.06,.20)circle(.022);}},
+  pics/evil/.default=c-bad,
+  pics/phone/.style={code={\draw[ic,draw=#1,fill=white,rounded corners=.5mm](-.18,-.34)rectangle(.18,.36);\fill[#1!16](-.13,-.20)rectangle(.13,.28);\fill[#1](0,-.27)circle(.03);}},
+  pics/phone/.default=c-head,
+  pics/db/.style={code={\draw[ic,draw=#1,fill=#1!12](-.30,.22)--(-.30,-.26)arc(180:360:.30 and .10)--(.30,.22);\draw[ic,draw=#1,fill=#1!25](0,.22)ellipse(.30 and .10);
+    \draw[ic,draw=#1](-.30,.06)arc(180:360:.30 and .10)(-.30,-.10)arc(180:360:.30 and .10);}},
+  pics/db/.default=c-head,
+  pics/doc/.style={code={\draw[ic,draw=#1,fill=white](-.24,-.34)--(-.24,.34)--(.10,.34)--(.24,.20)--(.24,-.34)--cycle;\draw[ic,line width=.5pt,draw=#1](.10,.34)--(.10,.20)--(.24,.20);
+    \foreach\y in{.08,-.04,-.16}{\draw[ic,line width=.5pt,draw=#1!70](-.14,\y)--(.14,\y);}}},
+  pics/doc/.default=c-head,
+  pics/cert/.style={code={\draw[ic,draw=#1,fill=white,rounded corners=.3mm](-.38,-.26)rectangle(.38,.30);
+    \foreach\y in{.18,.07,-.04}{\draw[ic,line width=.5pt,draw=#1!70](-.27,\y)--(.27,\y);}\draw[ic,draw=c-now,fill=c-nowbg](.20,-.20)circle(.10);\draw[ic,draw=c-now](.15,-.28)--(.12,-.40)--(.20,-.35)--(.28,-.40)--(.25,-.28);}},
+  pics/cert/.default=c-head,
+  pics/key/.style={code={\draw[line width=1.2pt,line cap=round,draw=#1](-.22,0)circle(.13);\draw[line width=1.2pt,line cap=round,draw=#1](-.09,0)--(.36,0)(.24,0)--(.24,-.12)(.35,0)--(.35,-.13);}},
+  pics/key/.default=c-now,
+  pics/lock/.style={code={\draw[line width=1.1pt,draw=#1](-.14,.02)--(-.14,.16)arc(180:0:.14)--(.14,.02);\draw[ic,draw=#1,fill=#1!25,rounded corners=.4mm](-.22,-.28)rectangle(.22,.04);
+    \fill[#1](0,-.09)circle(.04);\draw[ic,draw=#1](0,-.10)--(0,-.18);}},
+  pics/lock/.default=c-good,
+  pics/unlock/.style={code={\draw[line width=1.1pt,draw=#1](-.14,.02)--(-.14,.20)arc(180:0:.14)--(.14,.15);\draw[ic,draw=#1,fill=white,rounded corners=.4mm](-.22,-.28)rectangle(.22,.04);
+    \fill[#1](0,-.09)circle(.04);\draw[ic,draw=#1](0,-.10)--(0,-.18);}},
+  pics/unlock/.default=c-bad,
+  pics/mail/.style={code={\draw[ic,draw=#1,fill=white](-.34,-.22)rectangle(.34,.22);\draw[ic,draw=#1](-.34,.22)--(0,-.04)--(.34,.22);}},
+  pics/mail/.default=c-head,
+  pics/wall/.style={code={\draw[ic,draw=#1,fill=#1!18](-.22,-.42)rectangle(.22,.42);\foreach\y in{-.28,-.14,0,.14,.28}{\draw[ic,line width=.5pt,draw=#1](-.22,\y)--(.22,\y);}
+    \foreach\y in{-.42,-.14,.14}{\draw[ic,line width=.5pt,draw=#1](-.07,\y)--(-.07,\y+.14)(.12,\y+.14)--(.12,\y+.28);}}},
+  pics/wall/.default=c-now,
+  pics/bug/.style={code={\foreach\s in{-1,1}{\draw[ic,draw=#1](\s*.13,.10)--(\s*.30,.20)(\s*.16,-.02)--(\s*.34,-.02)(\s*.13,-.14)--(\s*.30,-.26)(\s*.05,.24)--(\s*.13,.36);}
+    \draw[ic,draw=#1,fill=#1!30](0,-.04)ellipse(.17 and .24);\draw[ic,draw=#1,fill=#1](0,.20)circle(.08);\draw[ic,line width=.5pt,draw=#1](0,.18)--(0,-.27);}},
+  pics/bug/.default=c-bad,
+  pics/clock/.style={code={\draw[ic,draw=#1,fill=white](0,0)circle(.28);\draw[ic,draw=#1](0,.17)--(0,0)--(.12,-.07);}},
+  pics/clock/.default=c-now,
+  pics/bank/.style={code={\draw[ic,draw=#1,fill=#1!16](-.38,.12)--(0,.38)--(.38,.12)--cycle;\foreach\x in{-.26,-.08,.10,.28}{\draw[ic,line width=1.4pt,draw=#1](\x-.01,.08)--(\x-.01,-.20);}\draw[ic,line width=1.2pt,draw=#1](-.38,-.27)--(.38,-.27);}},
+  pics/bank/.default=c-head,
+  pics/card/.style={code={\draw[ic,draw=#1,fill=#1!10,rounded corners=.5mm](-.38,-.24)rectangle(.38,.24);\fill[#1](-.38,.06)rectangle(.38,.15);\draw[ic,line width=.5pt,draw=#1](-.28,-.10)--(.05,-.10);}},
+  pics/card/.default=c-head,
+  % names and arrows
+  who/.style={font=\bfseries\footnotesize,inner sep=1pt,align=center},
+  small/.style={font=\footnotesize,inner sep=1.5pt,align=center},
+  tiny/.style={font=\scriptsize,inner sep=1pt,align=center},
+  msg/.style={line width=1.1pt,-{Stealth[length=2.2mm,width=2mm]},draw=c-now},
+  msgold/.style={line width=.8pt,-{Stealth[length=2mm,width=1.7mm]},draw=c-mute!70},
+  msgbad/.style={line width=1.1pt,-{Stealth[length=2.2mm,width=2mm]},draw=c-bad},
+  msgok/.style={line width=1.1pt,-{Stealth[length=2.2mm,width=2mm]},draw=c-good},
+  msgread/.style={line width=1.1pt,-{Stealth[length=2.2mm,width=2mm]},draw=c-read},
+  wire/.style={line width=.9pt,draw=c-mute!70},
+  tag/.style={draw=#1,fill=#1!9,rounded corners=.6mm,line width=.6pt,font=\footnotesize,inner xsep=1.6mm,inner ysep=1mm,align=center},
+  tag/.default=c-read,
+  flow/.style={draw=c-head,fill=c-head!6,rounded corners=.8mm,line width=.7pt,font=\footnotesize,inner xsep=2mm,inner ysep=1.3mm,align=center},
+  lab/.style={font=\footnotesize,inner sep=1.2pt,align=center,text=c-name},
+  labar/.style={line width=.7pt,draw=c-name,-{Stealth[length=1.6mm]}},
+}
+\newcommand{\hex}[1]{\ifmmode\{\text{#1}\}\else\{#1\}\fi}                             % a byte: \hex{2A}
+\newcommand{\xor}{\oplus}
+\newcommand{\bitm}[1]{\mathtt{#1}}

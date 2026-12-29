@@ -1,0 +1,33 @@
+\begin{steps}{3}
+\step{1. B has a key pair}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-read,fill=c-readbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut message $P_m$, $P_B$};
+\pic at (3.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (3.00,-0.42) {B};
+\node[draw=c-read,fill=c-readbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-0.95){\strut secret $n_B$};
+\draw[msg] (2.38,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (1.50,0.14) {$P_B=n_B\cdot G$};
+\end{tikzpicture}\end{adjustbox}\capt{The message is written as a point $P_m$ of the curve.}}
+\step{2. A hides the message with a mask}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut random $k$};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-1.47){\strut $C_1=k\cdot G$};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-1.98){\strut $C_2=P_m+k\cdot P_B$};
+\pic at (3.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (3.00,-0.42) {B};
+\node[draw=c-read,fill=c-readbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-0.95){\strut secret $n_B$};
+\draw[msg] (0.62,0.12)--(2.38,0.12);
+\node[small,anchor=south] at (1.50,0.14) {$C_1$, $C_2$};
+\end{tikzpicture}\end{adjustbox}\capt{The mask is $kP_B$. $C_1$ is the clue to remove it.}}
+\step{3. B makes the same mask}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $k$ is deleted};
+\pic at (3.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (3.00,-0.42) {B};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-0.95){\strut $n_B\cdot C_1=k\cdot P_B$};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-1.47){\strut $C_2-n_BC_1=P_m$};
+\end{tikzpicture}\end{adjustbox}\capt{$n_B(kG)=k(n_BG)=kP_B$: the same mask.}}
+\end{steps}%

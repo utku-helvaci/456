@@ -1,0 +1,7 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\node[flow,anchor=west](a) at (0,0){$s=k^{-1}(H+x\,r)$};\node[flow,anchor=west](b) at (4.5,0){$k=s^{-1}(H+x\,r)$};\node[flow,anchor=west](c) at (9.0,0){$k=w\,H+w\,r\,x=u_1+x\,u_2$};
+\node[small,text=c-mute] at (1.5,-.62){how $s$ was made};\node[small,text=c-mute] at (6.0,-.62){times $k$, times $s^{-1}$};\node[small,text=c-mute] at (11.6,-.62){$w=s^{-1}$};
+\node[flow,anchor=west](d) at (0,-1.45){$g^k=g^{u_1+x\,u_2}=g^{u_1}\cdot(g^{x})^{u_2}=g^{u_1}\cdot y^{u_2}$};\node[flow,draw=c-good,fill=c-goodbg,anchor=west](e) at (9.0,-1.45){$\bmod\ p$, then $\bmod\ q$:\enspace $r=v$};
+\draw[msg,draw=c-head] (a)--(b);\draw[msg,draw=c-head] (b)--(c);\draw[msg,draw=c-head] (d)--(e);
+\draw[msg,draw=c-head] (c.east)--++(.5,0)|-([yshift=.30cm]d.north)-|([xshift=-2cm]d.north);\end{tikzpicture}\end{adjustbox}%

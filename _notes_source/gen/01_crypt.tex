@@ -1,0 +1,7 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[tag=c-head](p) at (0,0){meet me};\node[draw=c-now,fill=c-nowbg,rounded corners=.8mm,minimum width=1.5cm,minimum height=.9cm,font=\small\bfseries](e) at (3.4,0){encrypt};\node[tag=c-bad](c) at (7.0,0){PHHW PH};
+\node[draw=c-now,fill=c-nowbg,rounded corners=.8mm,minimum width=1.5cm,minimum height=.9cm,font=\small\bfseries](d) at (10.6,0){decrypt};\node[tag=c-head](q) at (14.0,0){meet me};
+\draw[msg] (p)--(e);\draw[msg] (e)--(c);\draw[msg] (c)--(d);\draw[msg] (d)--(q);
+\pic at (3.4,1.35){key};\draw[msg] (3.4,1.1)--(e.north);\pic at (10.6,1.35){key};\draw[msg] (10.6,1.1)--(d.north);
+\node[lab,anchor=north] at (0,-.45){plaintext:\\the original message};\node[lab,anchor=north] at (3.4,-.5){enciphering};\node[lab,anchor=north] at (7.0,-.45){ciphertext:\\the coded message};\node[lab,anchor=north] at (10.6,-.5){deciphering};\node[lab,anchor=north] at (14.0,-.45){plaintext again};
+\end{tikzpicture}\end{adjustbox}%

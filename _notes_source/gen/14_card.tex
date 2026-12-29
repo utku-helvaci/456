@@ -1,0 +1,10 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\pic at (5.60,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (5.60,-0.42) {B};
+\draw[msg] (0.62,0.74)--(4.98,0.74);
+\node[small,anchor=south] at (2.80,0.76) {A$\{\,t_A,\,r_A,\,ID_B\,\}$};
+\draw[msgok] (4.98,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (2.80,0.14) {B$\{\,t_B,\,r_B,\,ID_A,\,r_A\,\}$};
+\end{tikzpicture}\end{adjustbox}%

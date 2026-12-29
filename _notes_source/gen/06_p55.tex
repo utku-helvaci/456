@@ -1,0 +1,19 @@
+\begin{steps}{12}
+\step[raster multicolumn=4]{1. The numbers}{\small $N=11\cdot5=\mathbf{55}$\\[1.2mm]$\varphi(N)=10\cdot4=\mathbf{40}$\\[1.2mm]choose $e=\mathbf{3}$:\\$\gcd(3,40)=1$ \good{ok}}
+\step[raster multicolumn=8]{2. $d=3^{-1}\bmod40$ with extended Euclid}{{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}rrrr@{\hspace{6mm}}c@{}rrl@{}}\toprule
+\textbf{$q$} & \textbf{$m$} & \textbf{$b$} & \textbf{$r$} &  & \textbf{$t_1$} & \textbf{$t_2$} & \textbf{$t_3=t_1-q\cdot t_2$}\\
+\midrule
+13 & 40 & 3 & 1 &  & $0$ & $1$ & $0-13\cdot1=-13$\\
+3 & 3 & \good{1} & 0 &  & $1$ & \colorbox{c-goodbg}{$\mathbf{-13}$} & $1-3\cdot(-13)=40$\\
+\bottomrule
+\end{tabular}}\\[1mm]$-13\bmod 40=-13+40=\mathbf{27}$.\enspace Check: $3\cdot27=81=2\cdot40+1$ \good{ok}\\[.8mm]\rd{public key $\mathbf{(3,55)}$},\enspace \bad{private key $\mathbf{(27,55)}$}}
+\step[raster multicolumn=6]{3. Encrypt $M=16$ with the \rd{public} key}{{\footnotesize $3=2+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$16^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{16}$}\\
+$16^{2}$ & $=$ & $16^2=256$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{36}$}\\
+\end{tabular}}\\[.8mm]$16\cdot36=576\to26$\\[.8mm]$16^{3}\bmod 55=$ \colorbox{c-goodbg}{$\mathbf{26}$}}}
+\step[raster multicolumn=6]{4. Decrypt $C=26$ with the \bad{private} key}{{\footnotesize $27=16+8+2+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$26^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{26}$}\\
+$26^{2}$ & $=$ & $26^2=676$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{16}$}\\
+$26^{4}$ & $=$ & $16^2=256$ & $\to$ & $36$\\
+$26^{8}$ & $=$ & $36^2=1296$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{31}$}\\
+$26^{16}$ & $=$ & $31^2=961$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{26}$}\\
+\end{tabular}}\\[.8mm]$26\cdot16=416\to31$\\$31\cdot31=961\to26$\\$26\cdot26=676\to16$\\[.8mm]$26^{27}\bmod 55=$ \colorbox{c-goodbg}{$\mathbf{16}$}}}
+\end{steps}%

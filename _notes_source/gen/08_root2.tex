@@ -1,0 +1,22 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[gT,minimum size=6.4mm](n1) at (0.00,1.45){1};
+\node[gT,minimum size=6.4mm](n2) at (0.85,1.17){2};
+\node[gT,minimum size=6.4mm](n3) at (1.38,0.45){3};
+\node[gT,minimum size=6.4mm](n4) at (1.38,-0.45){4};
+\node[gT,minimum size=6.4mm](n5) at (0.85,-1.17){5};
+\node[gT,minimum size=6.4mm](n6) at (0.00,-1.45){6};
+\node[gT,minimum size=6.4mm](n7) at (-0.85,-1.17){7};
+\node[gT,minimum size=6.4mm](n8) at (-1.38,-0.45){8};
+\node[gT,minimum size=6.4mm](n9) at (-1.38,0.45){9};
+\node[gT,minimum size=6.4mm](n10) at (-0.85,1.17){10};
+\draw[gdnow,line width=1.1pt] (n1)--(n2);
+\draw[gdnow,line width=1.1pt] (n2)--(n4);
+\draw[gdnow,line width=1.1pt] (n4)--(n8);
+\draw[gdnow,line width=1.1pt] (n8)--(n5);
+\draw[gdnow,line width=1.1pt] (n5)--(n10);
+\draw[gdnow,line width=1.1pt] (n10)--(n9);
+\draw[gdnow,line width=1.1pt] (n9)--(n7);
+\draw[gdnow,line width=1.1pt] (n7)--(n3);
+\draw[gdnow,line width=1.1pt] (n3)--(n6);
+\draw[gdnow,line width=1.1pt] (n6)--(n1);
+\end{tikzpicture}\end{adjustbox}%

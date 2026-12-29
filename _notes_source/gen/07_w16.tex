@@ -1,0 +1,25 @@
+\begin{steps}{3}
+\step{$W_{16}$: look 2, 7, 15, 16 places back}{{\footnotesize\renewcommand{\arraystretch}{1.1}\begin{tabular}{@{}r@{\hspace{3mm}}l@{}}$\sigma_1(W_{14})$ & 0\\
+$W_9$ & 0\\
+$\sigma_0(W_1)$ & 0\\
+$W_0$ & \texttt{6162\,6380\,0000\,0000}\\
+\midrule
+$W_{16}$ & \colorbox{c-goodbg}{\texttt{6162\,6380\,0000\,0000}}\\
+\end{tabular}}\capt{Three of the four are 0.}}
+\step{$W_{17}$ needs $\sigma_1(W_{15})$}{{\scriptsize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}r@{\hspace{2mm}}l@{}}$x$ = $W_{15}$ & \texttt{0000\,0000\,0000\,0018}\\
+\midrule
+ROTR$^{19}$ & \texttt{0003\,0000\,0000\,0000}\\
+ROTR$^{61}$ & \texttt{0000\,0000\,0000\,00c0}\\
+SHR$^6$ & \texttt{0000\,0000\,0000\,0000}\\
+\midrule
+XOR & \colorbox{c-goodbg}{\texttt{0003\,0000\,0000\,00c0}}\\
+\end{tabular}}\capt{$W_{10}=0$, $\sigma_0(W_2)=0$, $W_1=0$. So $W_{17}=\sigma_1(W_{15})$.}}
+\step{$W_{18}$ needs $\sigma_1(W_{16})$}{{\scriptsize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}r@{\hspace{2mm}}l@{}}$x$ = $W_{16}$ & \texttt{6162\,6380\,0000\,0000}\\
+\midrule
+ROTR$^{19}$ & \texttt{0000\,0c2c\,4c70\,0000}\\
+ROTR$^{61}$ & \texttt{0b13\,1c00\,0000\,0003}\\
+SHR$^6$ & \texttt{0185\,898e\,0000\,0000}\\
+\midrule
+XOR & \colorbox{c-goodbg}{\texttt{0a96\,99a2\,4c70\,0003}}\\
+\end{tabular}}\capt{$W_{11}=0$, $\sigma_0(W_3)=0$, $W_2=0$. So $W_{18}=\sigma_1(W_{16})$.}}
+\end{steps}%

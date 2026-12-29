@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{05}{DES: Data Encryption Standard}{A 64-bit block, a 56-bit key, 16 equal rounds. Every table is only ``which bit comes here?''}
+  {Ch08\_2 DES, DES examples 1--9 (partly handwritten), midterm problem session 27.10.2025 (Q7--Q11), problem session 6.11.2023 (Q18--Q26), midterms 2018, 2019, 2022, finals 2018 and 2019}
+
+\section{The whole machine}
+DES is from 1977 (NIST, FIPS 46). It is \textbf{symmetric}: the same key encrypts and decrypts. It works on \textbf{blocks of 64 bits}. The key has 64 bits, but every 8th bit is not used. So the real key has \textbf{56 bits}.
+\cfig{05_overview}
+\begin{keybox}
+\textbf{IP} = initial permutation: the bits change their places. \textbf{Round} = mix half of the block with a round key. \textbf{Swap} = left and right half change places. \textbf{IP$^{-1}$} = the bits go back. \textbf{PC-1, PC-2} = ``permuted choice'': choose key bits and change their places. PC-1 is used once, PC-2 in every round.
+\end{keybox}
+
+\Needspace{8cm}
+\section{How to read a permutation table}
+The table says for every new place: \textbf{which old bit comes here?} (More about it in topic 4.)
+
+\fig{05_small}
+\Needspace{9cm}
+\subsection{The initial permutation IP}
+\cfig{05_iptab}
+IP starts with \now{58}: the first new bit is the old bit 58. In IP$^{-1}$ the number 1 stands at place \good{58}: the bit goes back to its old place. You do not have to learn the table. Every row of IP is one \textbf{column} of the input, read from the bottom to the top. First the columns 2, 4, 6, 8, then 1, 3, 5, 7:
+
+\problem[9cm]{Apply IP to the plaintext \texttt{02468aceeca86420}}{example of the handout, p.~18--19}
+\cfig{05_ip}
+{\centering\answer{$L_0=\texttt{5a005a00}$ (rows 1--4),\enspace $R_0=\texttt{3cf03c0f}$ (rows 5--8)}\par}
+
+\Needspace{10cm}
+\section{One round}
+\cfig{05_round}
+\begin{formulabox}[One round in two lines]
+\centering$L_i=R_{i-1}\qquad\qquad R_i=L_{i-1}\oplus F(R_{i-1},K_i)$
+\end{formulabox}
+\begin{center}\begin{tabular}{@{}m{4cm}@{\hspace{8mm}}m{11.5cm}@{}}
+\fig{05_xor} & $\oplus$ (XOR): equal bits give 0, different bits give 1. It is $+$ mod 2. And $a\oplus b\oplus b=a$: do it two times and it is gone. Example: $110101010\oplus101010101=011111111$.
+\end{tabular}\end{center}
+
+\Needspace{8.5cm}
+\subsection{Step 1: E makes 48 bits from 32 bits}
+Write the 32 bits in 8 rows of 4. Every row also takes one bit from each neighbour: the \rd{last bit of the row above} and the \now{first bit of the row below}. Row 1 and row 8 are neighbours too.
+\cfig{05_Etab}
+Each row of 6 bits goes to one S-box. The same with letters: \texttt{efgh ijkl mnop} becomes \texttt{\dots\ \rd{h}ijkl\now{m} \dots}
+
+\problem[10.5cm]{Expand the right half \texttt{0xabcdef9a}}{DES example 8}
+\cfig{05_Eabc}
+Write the 48 bits in one line and take groups of 4:
+\cfig{05_Eabchex}
+{\centering\answer{\texttt{0x557e5bf5fcf5}}\par}
+
+\problem[8.5cm]{Right half \texttt{0x12345678}. What is bit 27 after E?}{DES example 7}
+\cfig{05_bit27}
+Place 27 is in row 5 (places 25--30), third number: \textbf{18}. Bit 18 of the right half is 1.\par\vspace{1mm}
+{\centering\answer{Bit 27 after E is bit 18 of the right half: \textbf{1}}\par}
+
+\Needspace{3cm}
+\subsection{Step 2: XOR with the round key}
+Now both have 48 bits. $E(R_{i-1})\oplus K_i$, bit by bit. This is the only place where the key comes in.
+
+\Needspace{8cm}
+\subsection{Step 3: the S-boxes}
+Cut the 48 bits into 8 groups of 6. Group 1 goes into S$_1$, group 2 into S$_2$, \dots{} Each S-box is a table with 4 rows and 16 columns:
+\begin{methodbox}[From 6 bits to 4 bits]
+\textbf{1.}\enspace The \now{first and the last bit} together are the \textbf{row} (0 to 3).\\
+\textbf{2.}\enspace The \rd{four bits in the middle} are the \textbf{column} (0 to 15).\\
+\textbf{3.}\enspace Take the number there. Write it with \good{4 bits}.
+\end{methodbox}
+\problem[8.5cm]{S$_1$(101110), S$_1$(011001) and S$_4$(011001)}{Ch08\_2, p.~15}
+\cfig{05_s1_101110}
+\cfig{05_s1_011001}
+\cfig{05_s4_011001}
+{\centering\answer{1011,\enspace 1001,\enspace 0001}\par}
+
+\problem[7cm]{After the XOR we have \texttt{0x12dcbd560abc}. What does S$_2$ give? What do all S-boxes give?}{DES example 6 = midterm 2018, Q5}
+\cfig{05_res12}
+\cfig{05_s2_101101}
+{\centering\answer{S$_2(101101)=4=\texttt{0100}$}\par}
+\Needspace{7cm}
+\textbf{All eight:}\par\vspace{1mm}
+{\centering\fig{05_res12all}\par}
+\vspace{1.5mm}
+{\centering\answer{\texttt{1101 0100 0001 0010 1111 1001 0011 0101} = \texttt{0xd412f935}}\par}
+
+\problem[12cm]{Plaintext \texttt{0x0123456789abcdef}. Expand the right half. Which S-boxes get its first four bits? What does S$_1$ give?}{DES example 5, handwritten}
+The example takes the right half directly (without IP): \texttt{89abcdef}.
+\cfig{05_E89}
+Bits 1, 2, 3, 4 stand in row 1. But bit 1 also stands at the end of row 8, and bit 4 at the start of row 2.
+\cfig{05_s1_110001}
+{\centering\answer{Bits 1--4 go to S$_1$; bit 4 also to S$_2$; bit 1 also to S$_8$.\enspace S$_1(110001)=5=\texttt{0101}$}\par}
+\extranote{In real DES the halves are taken after IP. Then the right half is \texttt{f0aaf0aa}.}
+
+\Needspace{8cm}
+\subsection{Step 4: the permutation P}
+The 32 bits from the S-boxes change their places. So the four bits of one S-box go to \emph{different} S-boxes in the next round.
+
+\problem[9cm]{Apply P to \texttt{0xACDBFA49}. Then go back with P$^{-1}$}{DES example 1; final 2018, Q4}
+\cfig{05_P1}
+First place: bit 16. Second place: bit 7. Then bits 20 and 21, and so on.\par\vspace{1mm}
+{\centering\answer{\texttt{0xBDFD0BD0}}\par}
+\vspace{1mm}
+\textbf{Back:} P$^{-1}$ has 9 at the first place, because P has 1 at place 9.
+\cfig{05_P1back}
+
+\problem[8cm]{Exercise: apply P to the S-box output of example 6}{DES examples, p.~8}
+\cfig{05_P6}
+{\centering\answer{$\texttt{0xd412f935}\to\texttt{0x37c4acb2}$}\par}
+
+\problem[7.5cm]{The XOR result is \texttt{0x56234112abcd}. How many bits does S$_2$ give, and which? At which place of the output is its first bit?}{midterm 2019, Q4}
+\cfig{05_res56}
+\cfig{05_s2_100010}
+\Needspace{4.5cm}
+S$_2$ gives \textbf{4 bits}. They are the bits 5, 6, 7, 8 of all S-box bits (S$_1$ gives 1--4). Where is the 5 in P? At place 13 (row 2, column 5):
+\cfig{05_P5}
+{\centering\answer{(a) 4 bits \enspace (b) 14 = 1110 \enspace (c) bit 5 goes to place 13}\par}
+
+\Needspace{12cm}
+\section{Round 1 with every bit}
+\problem[11.5cm]{Plaintext \texttt{02468aceeca86420}, key \texttt{0f1571c947d9e859}: do the first round}{numbers of Table 4.2, p.~19}
+We have $L_0=\texttt{5a005a00}$ and $R_0=\texttt{3cf03c0f}$ from Problem 5.1, and $K_1=\texttt{1e 03 0f 03 08 0d 29 30}$ (two digits = 6 bits).
+
+\steprow{Step 1: E}
+\cfig{05_r1E}
+\Needspace{7cm}
+\steprow{Steps 2 and 3: XOR with the key, then the S-boxes}
+{\centering\fig{05_r1F}\par}
+\Needspace{5.5cm}
+\steprow{Step 4: P}
+\cfig{05_r1P}
+\Needspace{4cm}
+\steprow{Last step: XOR with the left half}
+{\centering\fig{05_r1X}\par}
+\vspace{1.5mm}
+{\centering\answer{$L_1=R_0=\texttt{3cf03c0f}$,\enspace $R_1=\texttt{bad22845}$ (as in Table 4.2)}\par}
+
+\Needspace{9cm}
+\section{From one S-box to six S-boxes}
+\problem[8.5cm]{Which S-boxes of the next round are affected by S$_3$?}{final 2019, Q3; problem session 6.11.2023, Q25}
+S$_3$ gives the bits 9, 10, 11, 12. \textbf{First P:} where are these numbers in the P table? \textbf{Then E:} in which rows is this place?
+\cfig{05_reach3}
+{\centering\answer{S$_6$, S$_7$ (bit 9),\enspace S$_4$, S$_5$ (bit 10),\enspace S$_8$ (bit 11),\enspace S$_2$ (bit 12)}\par}
+\Needspace{6cm}
+\textbf{All S-boxes.} It is always six different ones:\par\vspace{1mm}
+{\centering\fig{05_reachall}\par}
+\Needspace{5cm}
+\textbf{Middle bits and end bits.} The six input bits of one S-box:
+\cfig{05_middle}
+This is the meaning in the older DES notes. In the table above: an output bit that reaches \textbf{two} S-boxes is an end bit there; a bit that reaches only \textbf{one} S-box is a middle bit. Every S-box has two of each kind.\\
+The solution of midterm 2019 uses the words in a second way: the two ``end bits'' $b_1,b_6$ give the row, the four ``middle bits'' $b_2\dots b_5$ give the column.
+
+\Needspace{9cm}
+\section{The round keys}
+\begin{methodbox}[From the 64-bit key to 16 round keys with 48 bits]
+\textbf{1.}\enspace \textbf{PC-1} (once): drop the bits 8, 16, \dots, 64. Reorder the other 56. Cut: C$_0$ and D$_0$, 28 bits each.\\
+\textbf{2.}\enspace \textbf{Shift} (every round): turn C and D to the left by 1 or 2 places. Each half alone.\\
+\textbf{3.}\enspace \textbf{PC-2} (every round): choose 48 of the 56 bits. This is $K_i$. The next round goes on with C$_i$ and D$_i$.
+\end{methodbox}
+{\centering\fig{05_shifts}\par}
+\vspace{1mm}
+\extranote{All shifts together are 28. So after round 16 the halves are the same as at the start.}
+
+\problem[10.5cm]{Key \texttt{bccee66789992222}: find the first round key $K_1$}{DES example 2, handwritten}
+\textbf{PC-1:} C$_0$ takes the columns 1, 2, 3 and half of 4, each from the bottom to the top. D$_0$ takes the columns 7, 6, 5 and the other half of 4.
+\cfig{05_k1pc1}
+\Needspace{5.5cm}
+\textbf{Round 1: turn by 1 place.} The first bit goes to the end:
+\cfig{05_k1shift}
+\Needspace{6.5cm}
+\textbf{PC-2:} C$_1$ and D$_1$ together have the places 1 to 56. Take 14, 17, 11, 24, \dots{} (Rows 1--3 use only C, rows 4--6 only D.)
+\cfig{05_k1pc2}
+{\centering\answer{$K_1=\texttt{0xc66ab78da1bb}$}\par}
+\begin{keybox}
+\textbf{Attention:} the handwritten solution has \texttt{b1} instead of \texttt{a1} in the 5th byte. Bit 29 of the key is \textbf{0} (row 4: \texttt{0110\,0111}), but it was copied as 1.
+\end{keybox}
+
+\problem[9.5cm]{Apply PC-1 to \texttt{0xabcdeffedcba0110}}{midterm 2022, Q3}
+\cfig{05_k3pc1}
+Write the 56 bits in one line, groups of 4:
+\cfig{05_k3hex}
+{\centering\answer{\texttt{0x3f1e2db2d1e3f8}}\par}
+
+\problem[14cm]{The result of PC-1 is \texttt{0x12344321acddca}. Do the shift and PC-2 for round 1}{DES example 9}
+\cfig{05_k4hex}
+The first 28 bits are C$_0$, the last 28 bits are D$_0$. Turn each half by 1:
+\cfig{05_k4shift}
+\Needspace{6cm}
+\textbf{PC-2:}
+\cfig{05_k4pc2}
+{\centering\answer{$K_1=\texttt{0x625882f95c85}$}\par}
+
+\problem[10cm]{Key \texttt{0x12bcde8932781121}: find $K_1$}{midterm 2018, Q4}
+\cfig{05_k2pc1}
+\cfig{05_k2shift}
+\Needspace{6cm}
+\textbf{PC-2:}
+\cfig{05_k2pc2}
+{\centering\answer{$K_1=\texttt{0x0455aaa43478}$}\par}
+
+\Needspace{9cm}
+\section{Decryption}
+The \textbf{same} machine. Only the round keys come in the other order: $K_{16},K_{15},\dots,K_1$.
+\cfig{05_decflow}
+\Needspace{5cm}
+\textbf{Why does it work?} We know $L_i$ and $R_i$ and want to go one round back:
+\begin{formulabox}[One round back]
+\centering$R_{i-1}=L_i\qquad\qquad L_{i-1}=R_i\oplus F(L_i,K_i)\qquad$ because $\;L_{i-1}\oplus F\oplus F=L_{i-1}$
+\end{formulabox}
+We calculate $F$ \emph{forward} again, with the same input. The XOR removes it. So \textbf{$F$ never has to be inverted}. This is why $F$ may be nonlinear. With the numbers of round 1:
+
+\fig{05_dec}
+
+\Needspace{8cm}
+\section{The complete example}
+Plaintext \texttt{02468aceeca86420}, key \texttt{0f1571c947d9e859}. In every line \rd{$L_i$} is the $R$ of the line before:\par\vspace{1.5mm}
+{\centering\fig{05_full}\par}
+\vspace{1.5mm}
+\Needspace{3.5cm}
+\textbf{After round 16:} swap the halves, then IP$^{-1}$.
+\cfig{05_last}
+
+\Needspace{8cm}
+\subsection{The avalanche effect}
+Change \emph{one} bit of the plaintext or of the key. After a few rounds about \textbf{half} of the 64 bits are different:
+\cfig{05_avalanche}
+\begin{keybox}
+Plaintext \texttt{02468ace\dots} $\to$ \texttt{12468ace\dots}: the new ciphertext is \texttt{057cde97d7683f2a}, 32 bits differ. Key \texttt{0f1571c9\dots} $\to$ \texttt{1f1571c9\dots}: \texttt{ee92b50606b62b0b}, 30 bits differ. If only a few bits changed, the attacker could come nearer and nearer to the key.
+\end{keybox}
+
+\Needspace{6cm}
+\section{Is DES secure?}
+\textbf{No.} 56 bits are too short: $2^{56}=72\,057\,594\,037\,927\,936$ keys. In January 1999 a DES key was found in \textbf{22 hours and 15 minutes} by trying keys (Distributed.Net and the EFF). Since 1999 only \textbf{triple DES} is allowed (and DES for old systems). Since 2001 there is \textbf{AES} (topic 12).
+\cfig{05_triple}
+Triple DES: DES three times, with two or three different keys ($2\cdot56=112$ or $3\cdot56=168$ bits).
+
+\examsection
+\qa{How is DES encryption organized?}{midterm session, Q7; session 2023, Q18}{%
+64-bit block, 56-bit key. (1) IP, (2) 16 rounds $L_i=R_{i-1}$, $R_i=L_{i-1}\oplus F(R_{i-1},K_i)$ with 16 round keys of 48 bits, (3) 32-bit swap and IP$^{-1}$.}
+\qa{Why is decryption possible without inverting $F$?}{midterm session, Q7; session 2023, Q18}{%
+$R_{i-1}=L_i$ is known. So $F(R_{i-1},K_i)=F(L_i,K_i)$ can be calculated again, and $L_{i-1}=R_i\oplus F(L_i,K_i)$, because $F\oplus F=0$. Decryption uses the same algorithm with the keys in reversed order.}
+\qa{How is DES related to the Feistel structure? What part is encrypted in each round? Why swaps?}{session 2023, Q19}{%
+DES \emph{is} a Feistel cipher: two halves, in each round only the \textbf{left} half is changed, by XOR with $F$ of the right half. Then the halves swap, so the other half is changed in the next round. The last 32-bit swap makes it possible to use the same algorithm for decryption.}
+\qa{What does $F$ consist of?}{Ch08\_2, p.~10--13}{E (32 $\to$ 48 bits), XOR with $K_i$, eight S-boxes (6 $\to$ 4 bits each), P (32 $\to$ 32 bits).}
+\qa{How do S-boxes work?}{midterm session, Q8; session 2023, Q23}{%
+6 bits in, 4 bits out. The first and the last bit give the row (0--3), the middle four bits give the column (0--15). The number at this place, written with 4 bits, is the output.}
+\qa{What is a middle bit? What is an end bit?}{midterm session, Q9--Q10; session 2023, Q23}{%
+Input bits $b_1\dots b_6$ of an S-box. \textbf{Middle bits} $b_3,b_4$: only this S-box gets them. \textbf{End bits} $b_1,b_2$ and $b_5,b_6$: also the neighbour S-box gets them, because E copies them. (For the row and the column: $b_1b_6$ = row, $b_2b_3b_4b_5$ = column.)}
+\qa{How are the round keys generated? What do PC-1 and PC-2 do?}{midterm session, Q11; session 2023, Q21 and Q26}{%
+PC-1 removes every 8th bit and reorders the other 56 bits: C$_0$, D$_0$. In every round C and D are turned left by 1 place (rounds 1, 2, 9, 16) or 2 places (all others). PC-2 chooses 48 bits: the round key $K_i$. The shifted C$_i$, D$_i$ are also the input of the next round.}
+\qa{What is the initial permutation? How do you get its inverse?}{session 2023, Q20}{%
+IP reorders the 64 bits before round 1: new bit 1 = old bit 58, new bit 2 = old bit 50, \dots{} Inverse: exchange number and place. 58 stands at place 1, so 1 stands at place 58.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item Numbering bits from 0 or from the right. In DES the first bit on the \emph{left} is bit 1.
+\item S-box: rows and columns start with \textbf{0}. Row = bits 1 and 6, not bits 1 and 2.
+\item Shifting all 56 bits together. C and D are turned \emph{alone}.
+\item Forgetting the swap after round 16.
+\item Hex to bits: every digit has exactly 4 bits, also 1 = 0001.
+\end{itemize}
+\end{trapbox}
+\begin{keybox}
+\textbf{Slips in the class material (all checked by program).}\enspace Ch08\_2, p.~10 and 17: ``$L(i-1)=R_i$ XOR $F(R(i),K_i)$'' must be $F(R_{i-1},K_i)=F(L_i,K_i)$. p.~8: the table of positions prints 28 two times; the second one is 29. p.~20: the text says 34 and 35 different bits, but for this example the tables (and our program) give 32 and 30. p.~22, Table 4.4, round 15: 33 must be 27. Example 2: bit 29 of the key is 0, so $K_1$ has \texttt{a1}, not \texttt{b1}. Example 5: the first four bits go not only to S$_1$ but also to S$_2$ and S$_8$.
+\end{keybox}
+
+\begin{sumbox}
+\small\renewcommand{\arraystretch}{1.3}\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{Sizes} & block 64, key 56 (written as 64), round key 48, halves 32, rounds 16\\
+\textbf{Round} & $L_i=R_{i-1}$,\enspace $R_i=L_{i-1}\oplus F(R_{i-1},K_i)$;\enspace $F$ = E, $\oplus K_i$, S-boxes, P\\
+\textbf{S-box} & bits 1 and 6 = row, bits 2--5 = column, result 4 bits\\
+\textbf{Keys} & PC-1 once; shift 1 in rounds 1, 2, 9, 16, else 2; PC-2 every round\\
+\textbf{Back} & same algorithm, keys $K_{16}\dots K_1$; $F$ is not inverted\\
+\textbf{Security} & broken by brute force in 1999; triple DES; today AES\\
+\end{tabularx}
+\end{sumbox}
+
+\Needspace{9.5cm}
+\subsection{All eight S-boxes}
+{\centering\fig{05_allS}\par}
+\end{document}

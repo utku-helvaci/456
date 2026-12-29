@@ -1,0 +1,51 @@
+\begin{steps}{4}
+\step{The word before: $w_{35}$}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[baseline=(current bounding box.center)]
+\draw[draw=c-mute!55,line width=0.5pt] (-0.310,0.250) rectangle (0.310,-0.250);
+\draw[draw=c-mute!55,line width=0.5pt] (0.310,0.250) rectangle (0.930,-0.250);
+\draw[draw=c-mute!55,line width=0.5pt] (0.930,0.250) rectangle (1.550,-0.250);
+\draw[draw=c-mute!55,line width=0.5pt] (1.550,0.250) rectangle (2.170,-0.250);
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (0.000,-0.000){7F};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (0.620,-0.000){8D};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (1.240,-0.000){29};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (1.860,-0.000){2F};
+\end{tikzpicture}\end{adjustbox}}
+\step{1. RotWord}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[baseline=(current bounding box.center)]
+\draw[fill=k2,draw=c-mute!55,line width=0.5pt] (-0.310,0.250) rectangle (0.310,-0.250);
+\draw[fill=k2,draw=c-mute!55,line width=0.5pt] (0.310,0.250) rectangle (0.930,-0.250);
+\draw[fill=k2,draw=c-mute!55,line width=0.5pt] (0.930,0.250) rectangle (1.550,-0.250);
+\draw[fill=k2,draw=c-mute!55,line width=0.5pt] (1.550,0.250) rectangle (2.170,-0.250);
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (0.000,-0.000){8D};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (0.620,-0.000){29};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (1.240,-0.000){2F};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (1.860,-0.000){7F};
+\end{tikzpicture}\end{adjustbox}\capt{The first byte goes to the end.}}
+\step{2. SubWord}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[baseline=(current bounding box.center)]
+\draw[fill=k1,draw=c-mute!55,line width=0.5pt] (-0.310,0.250) rectangle (0.310,-0.250);
+\draw[fill=k1,draw=c-mute!55,line width=0.5pt] (0.310,0.250) rectangle (0.930,-0.250);
+\draw[fill=k1,draw=c-mute!55,line width=0.5pt] (0.930,0.250) rectangle (1.550,-0.250);
+\draw[fill=k1,draw=c-mute!55,line width=0.5pt] (1.550,0.250) rectangle (2.170,-0.250);
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (0.000,-0.000){5D};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (0.620,-0.000){A5};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (1.240,-0.000){15};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (1.860,-0.000){D2};
+\end{tikzpicture}\end{adjustbox}\capt{Every byte through the S-box.}}
+\step{3. $\oplus$ Rcon[9]}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[baseline=(current bounding box.center)]
+\draw[draw=c-mute!55,line width=0.5pt] (-0.310,0.250) rectangle (0.310,-0.250);
+\draw[draw=c-mute!55,line width=0.5pt] (0.310,0.250) rectangle (0.930,-0.250);
+\draw[draw=c-mute!55,line width=0.5pt] (0.930,0.250) rectangle (1.550,-0.250);
+\draw[draw=c-mute!55,line width=0.5pt] (1.550,0.250) rectangle (2.170,-0.250);
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (0.000,-0.000){1B};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (0.620,-0.000){00};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (1.240,-0.000){00};
+\node[font=\footnotesize\ttfamily,inner sep=0pt] at (1.860,-0.000){00};
+\end{tikzpicture}\end{adjustbox}\\[.8mm]\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[baseline=(current bounding box.center)]
+\draw[fill=c-goodbg,draw=c-mute!55,line width=0.5pt] (-0.310,0.250) rectangle (0.310,-0.250);
+\draw[fill=c-goodbg,draw=c-mute!55,line width=0.5pt] (0.310,0.250) rectangle (0.930,-0.250);
+\draw[fill=c-goodbg,draw=c-mute!55,line width=0.5pt] (0.930,0.250) rectangle (1.550,-0.250);
+\draw[fill=c-goodbg,draw=c-mute!55,line width=0.5pt] (1.550,0.250) rectangle (2.170,-0.250);
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (0.000,-0.000){46};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (0.620,-0.000){A5};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (1.240,-0.000){15};
+\node[font=\footnotesize\ttfamily\bfseries,inner sep=0pt] at (1.860,-0.000){D2};
+\end{tikzpicture}\end{adjustbox}\capt{Only the first byte changes.}}
+\end{steps}%

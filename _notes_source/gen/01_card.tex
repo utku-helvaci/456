@@ -1,0 +1,4 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\foreach\x/\t/\f in{0/C/k1,1.5/I/k2,3.0/A/k5}{\node[circle,draw=c-head,fill=\f,line width=.9pt,minimum size=1.15cm,font=\Large\bfseries] at (\x,0){\t};}
+\pic at (0,.98){lock};\pic at (1.5,.98){cert};\pic at (3.0,.98){clock};\pic[scale=1.25] at (5.2,.2){evil};\draw[msgbad] (4.6,.2)--(3.8,.2);
+\end{tikzpicture}\end{adjustbox}%

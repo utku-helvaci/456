@@ -1,0 +1,11 @@
+\begin{steps}{3}
+\step{Without a rootkit}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[flow](a) at (0,0){task list};\node[flow](b) at (3.0,0){system};\draw[msg] ([yshift=1mm]a.east)--node[tiny,above]{what runs?}([yshift=1mm]b.west);\draw[msgread] ([yshift=-1mm]b.west)--([yshift=-1mm]a.east);\node[tag=c-line] at (1.5,-.85){browser, mail, \bad{evil.exe}};
+\end{tikzpicture}\end{adjustbox}\capt{You can see the bad program.}}
+\step{With a rootkit}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[flow](a) at (0,0){task list};\node[flow,draw=c-bad,fill=c-badbg](b) at (3.0,0){system\,+\,rootkit};\draw[msg] ([yshift=1mm]a.east)--([yshift=1mm]b.west);\draw[msgbad] ([yshift=-1mm]b.west)--([yshift=-1mm]a.east);\node[tag=c-line] at (1.5,-.85){browser, mail};
+\end{tikzpicture}\end{adjustbox}\capt{The system \textbf{lies}: the rootkit removes its own name.}}
+\step{Same trick for files}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[flow](a) at (0,0){Explorer};\node[flow,draw=c-bad,fill=c-badbg](b) at (3.0,0){system\,+\,rootkit};\draw[msg] ([yshift=1mm]a.east)--([yshift=1mm]b.west);\draw[msgbad] ([yshift=-1mm]b.west)--([yshift=-1mm]a.east);\node[tag=c-line] at (1.5,-.85){``this folder is empty''};
+\end{tikzpicture}\end{adjustbox}\capt{Often used to hide a Trojan horse or a virus.}}
+\end{steps}%

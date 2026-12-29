@@ -1,0 +1,10 @@
+\begin{steps}{2}
+\step{Remote access VPN}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0.00) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.40) {worker at home};
+\draw[line width=2.4pt,draw=c-good] (.6,0)--node[small,above]{tunnel over the Internet}(4.5,0);\pic at (5.0,0){server};\node[who] at (5.0,-.6){NAS};\draw[wire] (5.4,0)--(6.0,0);\pic at (6.6,0){bank};\node[who] at (6.6,-.6){company};
+\end{tikzpicture}\end{adjustbox}\capt{NAS = network access server. The worker looks like a local machine.}}
+\step{Site-to-site VPN}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){bank};\node[who] at (0,-.6){office 1};\draw[line width=2.4pt,draw=c-good] (.6,0)--node[small,above]{tunnel over the Internet}(5.6,0);\pic at (6.2,0){bank};\node[who] at (6.2,-.6){office 2};
+\end{tikzpicture}\end{adjustbox}\capt{Two far networks become one. Cheaper than an own cable.}}
+\end{steps}%

@@ -1,0 +1,10 @@
+\begin{steps}{4}
+\step{1. Letters to numbers}{\small ``\texttt{go}'' $\to\ \begin{pmatrix}6\\14\end{pmatrix}$}
+\step{2. Multiply: row $\times$ column}{$ \begin{pmatrix}1&2\\3&5\end{pmatrix}\begin{pmatrix}6\\14\end{pmatrix}=\begin{pmatrix}34\\88\end{pmatrix}$\capt{$1\cdot6+2\cdot14=34$\\$3\cdot6+5\cdot14=88$}}
+\step{3. Take mod 30}{$\begin{pmatrix}34\\88\end{pmatrix}\to\begin{pmatrix}4\\28\end{pmatrix}$\\[1.2mm]\small ciphertext \good{``\texttt{e!}''}}
+\step{4. Is the key allowed?}{$\det K=1\cdot5-2\cdot3=-1$\\[1mm]$-1\bmod 30=29$\\[1mm]$\gcd(29,30)=1$: \good{yes}}
+\step{5. Inverse of 29 mod 30}{$29\cdot29=841=28\cdot30+1$\\[1.2mm]so $\det^{-1}=\mathbf{29}$}
+\step{6. Inverse key}{$29\cdot\begin{pmatrix}5&-2\\-3&1\end{pmatrix}$\\[1mm]$\to K^{-1}=\begin{pmatrix}25&2\\3&29\end{pmatrix}$}
+\step{7. Check $K\cdot K^{-1}$}{$\begin{pmatrix}31&60\\90&151\end{pmatrix}$\\[1mm]$\to\begin{pmatrix}1&0\\0&1\end{pmatrix}$ \good{right}}
+\step{8. Decrypt}{$\begin{pmatrix}25&2\\3&29\end{pmatrix}\begin{pmatrix}4\\28\end{pmatrix}=\begin{pmatrix}156\\824\end{pmatrix}$\\[1mm]$\to\begin{pmatrix}6\\14\end{pmatrix}=$ \good{``\texttt{go}''}}
+\end{steps}%

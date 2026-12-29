@@ -1,0 +1,49 @@
+% The common part of all_final.tex and all_midterm.tex (\allkind = final or midterm).
+\usepackage{cmpe455}
+\usepackage{docmute}            % \input skips the preamble of the topic files
+\newif\ifallfinal\ifnum\pdfstrcmp{\allkind}{final}=0 \allfinaltrue\else\allfinalfalse\fi
+\hypersetup{pdftitle={CMPE455 - all \allkind\space exam topics}}
+\makeatletter
+\renewcommand{\theHsection}{\topicnumber.\arabic{section}}
+\renewcommand{\topichook}{\setcounter{section}{0}\phantomsection\addcontentsline{toc}{part}{\topicnumber\texorpdfstring{\enspace}{ }\topicname}}
+\newcommand{\tocline}[4]{\par{\noindent#1\hspace*{#4}\parbox[t]{\dimexpr\linewidth-8mm-#4}{\raggedright\hangindent=1.5em #2\strut}\hfill #3\par}}
+\renewcommand*\l@part[2]{\Needspace{3\baselineskip}\par\vspace{2.6mm}\tocline{\small\bfseries}{#1}{#2}{0mm}\nopagebreak\vspace{.4mm}}
+\renewcommand*\l@section[2]{\begingroup\def\numberline##1{\makebox[5mm][l]{##1}}\tocline{\footnotesize\color{c-head}}{#1}{#2}{0mm}\endgroup}
+\renewcommand*\l@subsection[2]{}
+\renewcommand*\l@problem[2]{\tocline{\scriptsize}{#1}{#2}{5mm}}
+\makeatother
+\begin{document}
+\pagestyle{plain}\vspace*{-14mm}
+\ifallfinal\colorlet{c-topic}{c-head}\else\colorlet{c-topic}{c-mid}\fi
+\begin{tcolorbox}[enhanced,colback=c-topic,colframe=c-topic,coltext=white,arc=2mm,boxrule=0pt,left=5mm,right=5mm,top=3.5mm,bottom=3.5mm,after skip=2mm]
+  {\footnotesize CMPE455--CMSE456 Security of Computer Systems and Networks \,\textperiodcentered\, 2026--27 Fall\hfill
+   \ifallfinal\finalbadge[colframe=white,boxrule=.5pt]\else\badge[colframe=white,boxrule=.5pt]{c-mute}{MIDTERM TOPICS}\fi}\par\vspace{1mm}
+  {\LARGE\bfseries \ifallfinal Final exam topics\else Midterm topics\fi, all in one}\par\vspace{1mm}
+  {\normalsize Few words, many pictures. Every method step by step, with the solved questions of old exams.}
+\end{tcolorbox}
+\newcommand{\swatch}[2]{\tikz[baseline=.3mm]\draw[draw=c-#1,fill=c-#1bg,line width=.8pt](0,0)rectangle(.45,.25);~#2}
+\begin{keybox}
+\ifallfinal\textbf{The lecturer's list for the final:} SHA-512, Digital Signatures, Network Security 1 and 2, AES, Elliptic Curve Cryptography, Authentication Procedures, Malware, Cybercrimes. \textbf{Topic 11} (finite fields) is the mathematics for AES and for elliptic curves. The midterm topics have their own PDF.\par\vspace{1.5mm}\fi
+\raggedright\textbf{The colours:}
+\mbox{\swatch{now}{this step; a message on its way}}\quad
+\mbox{\swatch{read}{a value we read; a public key}}\quad
+\mbox{\swatch{good}{the answer; right, allowed}}\quad
+\mbox{\swatch{bad}{wrong; an attacker; a private key}}\quad
+\mbox{\extralabel{extra} not in the lecture notes}\quad
+\mbox{\readlabel\ so says the lecturer}
+\end{keybox}
+\setlength{\columnsep}{9mm}
+\begin{multicols}{2}
+\parskip=0pt
+\makeatletter\@starttoc{toc}\makeatother
+\end{multicols}
+
+\clearpage
+\phantomsection\pdfbookmark[0]{Exam questions: where are the answers?}{exams}
+{\Large\bfseries\color{c-head}Exam questions: where are the answers?\par}\vspace{3mm}
+\fig{00_exams_\allkind}
+{\footnotesize\color{c-mute}The older problem sessions (2019 to 2023) ask many of the same questions. The grey text at a problem names them.\par}
+
+\clearpage\pagestyle{fancy}
+\fig{00_inputs_\allkind}
+\end{document}

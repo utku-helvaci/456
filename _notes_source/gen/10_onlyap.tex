@@ -1,0 +1,5 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (-.9,0){pc};\node[who] at (-.9,-.6){you};\pic at (3.6,0){ap};\node[who] at (3.6,-.6){access point};\pic at (7.4,0){cloud};\node[who] at (7.4,-.6){Internet};\pic at (11.2,0){server};\node[who] at (11.2,-.6){server};
+\draw[line width=2.2pt,draw=c-good] (-.35,.05)--node[small,above]{\good{encrypted by WPA2}}(3.1,.05);\draw[line width=2.2pt,draw=c-bad,dashed] (4.05,.05)--node[small,above]{\bad{not by WPA2}}(6.65,.05);\draw[line width=2.2pt,draw=c-bad,dashed] (8.2,.05)--(10.75,.05);
+\draw[line width=2.2pt,draw=c-read] (-.9,-1.15)--node[small,below]{\rd{end-to-end encryption: SSL/TLS, SSH, VPN, PGP}}(11.2,-1.15);
+\end{tikzpicture}\end{adjustbox}%

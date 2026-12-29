@@ -1,0 +1,19 @@
+\begin{steps}{2}
+\step{1. The attacker prepares a list, once}{{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}ll@{}}\toprule
+\textbf{word} & \textbf{$h$(word)}\\
+\midrule
+apple & \texttt{3A7BD3E2}\\
+caesar & \texttt{203B8ADE}\\
+dragon & \texttt{A9C43BE9}\\
+\now{summer} & \now{\texttt{E8366425}}\\
+\bottomrule
+\end{tabular}}\capt{All common words, names, pets, birthdays: fewer than 100\,000 entries.}}
+\step{2. Compare with the stolen file}{{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}ll@{}}\toprule
+\textbf{user} & \textbf{$h(P)$}\\
+\midrule
+\now{alice} & \now{\texttt{E8366425}}\\
+bob & \texttt{1F87ECFA}\\
+\now{carol} & \now{\texttt{E8366425}}\\
+\bottomrule
+\end{tabular}}\capt{Found: alice and carol use \now{summer}. The password of bob is in no list.}}
+\end{steps}%

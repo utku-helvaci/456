@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMPE455 / CMSE456 Security of Computer Systems and Networks – study notes</title>
+<meta name="description" content="Study notes for CMPE455 / CMSE456 Security of Computer Systems and Networks: every method as a picture, step by step, with solved questions of old exams. The final exam topics are marked. Read them in your browser.">
+<meta property="og:title" content="CMPE455 / CMSE456 Security of Computer Systems and Networks – study notes">
+<meta property="og:description" content="Study notes for CMPE455 / CMSE456 Security of Computer Systems and Networks: every method as a picture, step by step, with solved questions of old exams. The final exam topics are marked. Read them in your browser.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%237ddc9a' stroke-width='5'/%3E%3Crect x='14' y='29' width='36' height='24' rx='5' fill='white'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23e07a00'/%3E%3Cpath d='M32 40v7' stroke='%23e07a00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="notes/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="course">CMPE455 / CMSE456 · Security of Computer Systems and Networks · 2026–27 Fall</p>
+    <h1>Study notes</h1>
+    <p>Few words, many pictures. Every method is shown step by step, then used in the solved questions of old exams
+       and problem sessions. Tap a topic to read it here.</p>
+    <span class="tag">Unofficial student notes, not an official course page</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="final">
+    <h2 class="kind" id="final">Topics of the final exam <span class="badge fin">FINAL EXAM</span></h2>
+    <p class="under">The nine topics of the lecturer’s list for the final, and topic 11: the mathematics inside AES and elliptic curves.</p>
+    <div class="grid">
+      <a class="card final" href="notes/07-sha512.html">
+        <div class="pic"><img src="notes/img/cards/07.webp" width="520" height="75" alt=""></div>
+        <span class="badge fin">FINAL EXAM</span>
+        <div class="text">
+          <div class="head"><span class="num">7</span><h3><span class="nb">SHA-512</span></h3></div>
+          <p>The fingerprint of a message: padding, the 80 rounds and the example “abc”, step by step.</p>
+          <div class="foot"><span>9 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card final" href="notes/08-digital-signatures.html">
+        <div class="pic"><img src="notes/img/cards/08.webp" width="520" height="99" alt=""></div>
+        <span class="badge fin">FINAL EXAM</span>
+        <div class="text">
+          <div class="head"><span class="num">8</span><h3>Digital signatures, certificates, TLS</h3></div>
+          <p>RSA signatures with every step, certificates, SSL and TLS, Diffie–Hellman, DSA.</p>
+          <div class="foot"><span>15 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card final" href="notes/09-network-1.html">
+        <div class="pic"><img src="notes/img/cards/09.webp" width="520" height="218" alt=""></div>
+        <span class="badge fin">FINAL EXAM</span>
+        <div class="text">
+          <div class="head"><span class="num">9</span><h3>Network Security 1: Ethernet, ARP, IP, TCP</h3></div>
+          <p>Packets and layers, MAC addresses, <span class="nb">CRC-32</span>, ARP spoofing, IP, ping, traceroute, SYN flood.</p>
+          <div class="foot"><span>15 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card final" href="notes/10-network-2.html">
+        <div class="pic"><img src="notes/img/cards/10.webp" width="520" height="114" alt=""></div>
+        <span class="badge fin">FINAL EXAM</span>
+        <div class="text">
+          <div class="head"><span class="num">10</span><h3>Network Security 2: DNS and <span class="nb">Wi-Fi</span></h3></div>
+          <p>DNS step by step, cache poisoning, DNSSEC, WEP to WPA3, firewalls, tunnels, intrusion detection.</p>
+          <div class="foot"><span>10 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card final" href="notes/11-finite-fields.html">
+        <div class="pic"><img src="notes/img/cards/11.webp" width="520" height="189" alt=""></div>
+        <span class="badge fin">FINAL EXAM</span>
+        <div class="text">
+          <div class="head"><span class="num">11</span><h3>Finite fields and polynomials</h3></div>
+          <p>The math inside AES and elliptic curves: GF(p), long division, GF(2³), bytes, inverses.</p>
+          <div class="foot"><span>15 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card final" href="notes/12-aes.html">
+        <div class="pic"><img src="notes/img/cards/12.webp" width="520" height="119" alt=""></div>
+        <span class="badge fin">FINAL EXAM</span>
+        <div class="text">
+          <div class="head"><span class="num">12</span><h3>Advanced Encryption Standard (AES)</h3></div>
+          <p>All four steps by hand, the <span class="nb">S-box</span>, MixColumns, key expansion, and one complete encryption.</p>
+          <div class="foot"><span>18 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card final" href="notes/13-elliptic-curves.html">
+        <div class="pic"><img src="notes/img/cards/13.webp" width="321" height="250" alt=""></div>
+        <span class="badge fin">FINAL EXAM</span>
+        <div class="text">
+          <div class="head"><span class="num">13</span><h3>Elliptic curve cryptography (ECC)</h3></div>
+          <p>Adding points in pictures and with formulas, mod p and in GF(2⁴), key exchange, encryption, ECDSA.</p>
+          <div class="foot"><span>14 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card final" href="notes/14-authentication.html">
+        <div class="pic"><img src="notes/img/cards/14.webp" width="520" height="171" alt=""></div>
+        <span class="badge fin">FINAL EXAM</span>
+        <div class="text">
+          <div class="head"><span class="num">14</span><h3>Authentication procedures</h3></div>
+          <p>Passwords with and without protection, one-, two- and three-way authentication, one-time passwords.</p>
+          <div class="foot"><span>14 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card final" href="notes/15-malware.html">
+        <div class="pic"><img src="notes/img/cards/15.webp" width="520" height="132" alt=""></div>
+        <span class="badge fin">FINAL EXAM</span>
+        <div class="text">
+          <div class="head"><span class="num">15</span><h3>Malicious software (malware)</h3></div>
+          <p>Viruses, worms, Trojan horses, rootkits, botnets, spyware: how they spread, hide and get caught.</p>
+          <div class="foot"><span>10 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card final" href="notes/16-cybercrimes.html">
+        <div class="pic"><img src="notes/img/cards/16.webp" width="520" height="125" alt=""></div>
+        <span class="badge fin">FINAL EXAM</span>
+        <div class="text">
+          <div class="head"><span class="num">16</span><h3>Cybercrimes and Turkish law</h3></div>
+          <p>Articles 243, 244, 245 and 245/A: what is a crime, which penalty, and what counts as evidence.</p>
+          <div class="foot"><span>7 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card final" href="00_Course_Info/CMPE455_All_Final_Topics_Lecture_Notes.pdf" download>
+        <div class="pic page"><img src="notes/img/cards/all-final.webp" width="521" height="243" alt=""></div>
+        <span class="badge fin">FINAL EXAM</span>
+        <div class="text">
+          <div class="head"><h3>All final topics in one PDF</h3></div>
+          <p>With a contents list and the table of the exam questions.</p>
+          <div class="foot"><span>130 pages</span><span class="read">Download</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="midterm">
+    <h2 class="kind" id="midterm">Midterm topics</h2>
+    <p class="under">They are not in this year’s list for the final. But the finals of 2018 and 2019 also had questions from them,
+       and the last final problem session asks about physical security (topic 2).</p>
+    <div class="grid">
+      <a class="card midterm" href="notes/01-introduction.html">
+        <div class="pic"><img src="notes/img/cards/01.webp" width="520" height="171" alt=""></div>
+        <span class="badge mid">midterm topic</span>
+        <div class="text">
+          <div class="head"><span class="num">1</span><h3>Introduction to security</h3></div>
+          <p>CIA and AAA, attacks, access control lists, roles, Bell–LaPadula, passwords, first words of cryptography.</p>
+          <div class="foot"><span>14 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card midterm" href="notes/02-physical-security.html">
+        <div class="pic"><img src="notes/img/cards/02.webp" width="520" height="140" alt=""></div>
+        <span class="badge mid">midterm topic</span>
+        <div class="text">
+          <div class="head"><span class="num">2</span><h3>Physical security</h3></div>
+          <p>How locks work and how they are opened, cards and QR codes, biometrics, password files with salt, ATMs.</p>
+          <div class="foot"><span>9 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card midterm" href="notes/03-classical.html">
+        <div class="pic"><img src="notes/img/cards/03.webp" width="406" height="250" alt=""></div>
+        <span class="badge mid">midterm topic</span>
+        <div class="text">
+          <div class="head"><span class="num">3</span><h3>Classical encryption</h3></div>
+          <p>Caesar, key phrases, Hill cipher with every matrix, one-time pad, rail fence, columns, steganography.</p>
+          <div class="foot"><span>14 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card midterm" href="notes/04-modular.html">
+        <div class="pic"><img src="notes/img/cards/04.webp" width="520" height="206" alt=""></div>
+        <span class="badge mid">midterm topic</span>
+        <div class="text">
+          <div class="head"><span class="num">4</span><h3>Modular arithmetic</h3></div>
+          <p>Calculating with rests: big powers, prime numbers, Euclid, inverses with every step, permutations.</p>
+          <div class="foot"><span>12 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card midterm" href="notes/05-des.html">
+        <div class="pic"><img src="notes/img/cards/05.webp" width="427" height="250" alt=""></div>
+        <span class="badge mid">midterm topic</span>
+        <div class="text">
+          <div class="head"><span class="num">5</span><h3>DES: Data Encryption Standard</h3></div>
+          <p>One round with every bit, <span class="nb">S-boxes</span>, all round keys from the exams, decryption, the avalanche effect.</p>
+          <div class="foot"><span>16 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card midterm" href="notes/06-rsa.html">
+        <div class="pic"><img src="notes/img/cards/06.webp" width="520" height="156" alt=""></div>
+        <span class="badge mid">midterm topic</span>
+        <div class="text">
+          <div class="head"><span class="num">6</span><h3>RSA</h3></div>
+          <p>Two keys instead of one: key generation, encryption and decryption with every step, all exam examples.</p>
+          <div class="foot"><span>9 pages</span><span class="read">Read</span></div>
+        </div>
+      </a>
+      <a class="card midterm" href="00_Course_Info/CMPE455_All_Midterm_Topics_Lecture_Notes.pdf" download>
+        <div class="pic page"><img src="notes/img/cards/all-midterm.webp" width="521" height="243" alt=""></div>
+        <span class="badge mid">midterm topic</span>
+        <div class="text">
+          <div class="head"><h3>All midterm topics in one PDF</h3></div>
+          <p>With a contents list and the table of the exam questions.</p>
+          <div class="foot"><span>77 pages</span><span class="read">Download</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>What the colours mean</h2>
+    <ul class="legend">
+      <li><span class="sw now"></span>this step; a message on its way</li>
+      <li><span class="sw old"></span>a value we read; a public key</li>
+      <li><span class="sw good"></span>the answer; right, allowed</li>
+      <li><span class="sw bad"></span>wrong; an attacker; a private key</li>
+      <li><span class="extra">not in the lecture notes</span>a problem or remark that we added</li>
+      <li><span class="reading">for reading</span>the lecturer calls this part “for reading”</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="exams">
+    <h2 id="exams">Final exam questions: where are the answers?</h2>
+    <div class="tables">
+      <table class="exams">
+        <caption>Final problem session, 1 January 2026</caption>
+        <tr><td>Q1</td><td><span class="w">Certificates and the certificate authority (CA)</span><a href="notes/08-digital-signatures.html#question-8-1">Answer in topic 8</a>, <a href="notes/08-digital-signatures.html#problem-8-4">Problem 8.4</a></td></tr>
+        <tr><td>Q2</td><td><span class="w">TLS and SSL; Diffie–Hellman with an example</span><a href="notes/08-digital-signatures.html#question-8-2">Answer in topic 8</a>, <a href="notes/08-digital-signatures.html#problem-8-6">Problem 8.6</a></td></tr>
+        <tr><td>Q3</td><td><span class="w">DSA with an example</span><a href="notes/08-digital-signatures.html#question-8-3">Answer in topic 8</a>, <a href="notes/08-digital-signatures.html#problem-8-8">Problem 8.8</a></td></tr>
+        <tr><td>Q4</td><td><span class="w">AES: structure and all steps; polynomials over Z₆</span><a href="notes/12-aes.html#question-12-1">Answers in topic 12</a>, <a href="notes/11-finite-fields.html#problem-11-7">Problem 11.7</a></td></tr>
+        <tr><td>Q5</td><td><span class="w">AES: key expansion</span><a href="notes/12-aes.html#question-12-7">Answer in topic 12</a>, <a href="notes/12-aes.html#problem-12-15">Problem 12.15</a></td></tr>
+        <tr><td>Q6</td><td><span class="w">Five layers, IP addresses, routers, packets</span><a href="notes/09-network-1.html#question-9-1">Answer in topic 9</a></td></tr>
+        <tr><td>Q7</td><td><span class="w">Ethernet, hubs, switches, MAC addresses</span><a href="notes/09-network-1.html#question-9-2">Answer in topic 9</a>, <a href="notes/09-network-1.html#problem-9-1">Problem 9.1</a></td></tr>
+        <tr><td>Q8</td><td><span class="w">Frames, <span class="nb">CRC-32</span>, ARP and ARP spoofing, IP spoofing</span><a href="notes/09-network-1.html#question-9-3">Answer in topic 9</a>, <a href="notes/09-network-1.html#problem-9-2">Problem 9.2</a>, <a href="notes/09-network-1.html#problem-9-3">Problem 9.3</a></td></tr>
+        <tr><td>Q9</td><td><span class="w">Wireless security, DNS, cache spoofing</span><a href="notes/10-network-2.html#question-10-1">Answer in topic 10</a></td></tr>
+        <tr><td>Q10</td><td><span class="w">Authentication: simple, X.509, one-time password, small number attack</span><a href="notes/14-authentication.html#question-14-1">Answers in topic 14</a></td></tr>
+        <tr><td>Q11</td><td><span class="w">Elliptic curves: groups, key exchange, encryption</span><a href="notes/13-elliptic-curves.html#question-13-1">Answer in topic 13</a>, <a href="notes/13-elliptic-curves.html#problem-13-11">Problem 13.11</a>, <a href="notes/13-elliptic-curves.html#problem-13-13">Problem 13.13</a></td></tr>
+        <tr><td>Q12</td><td><span class="w">Physical security (not in this year’s list of final topics)</span><a href="notes/02-physical-security.html#question-2-1">Answer in topic 2</a></td></tr>
+        <tr><td>Q13</td><td><span class="w">Malicious software</span><a href="notes/15-malware.html#question-15-1">Answer in topic 15</a></td></tr>
+      </table>
+      <table class="exams">
+        <caption>Final exam, 3 January 2019</caption>
+        <tr><td>Q1</td><td><span class="w">Insider attack and four counter-measures</span><a href="notes/15-malware.html#question-15-2">Answer in topic 15</a></td></tr>
+        <tr><td>Q2</td><td><span class="w">Hill cipher with a 3×3 key</span><a href="notes/03-classical.html#problem-3-10">Problem 3.10</a></td></tr>
+        <tr><td>Q3</td><td><span class="w">DES: which <span class="nb">S-boxes</span> are affected by S₃?</span><a href="notes/05-des.html#problem-5-11">Problem 5.11</a></td></tr>
+        <tr><td>Q4</td><td><span class="w">11⁻¹&nbsp;mod&nbsp;122</span><a href="notes/04-modular.html#problem-4-9">Problem 4.9</a></td></tr>
+        <tr><td>Q5</td><td><span class="w">AES MixColumns: show that the element is {40}</span><a href="notes/12-aes.html#problem-12-11">Problem 12.11</a>, <a href="notes/12-aes.html#question-12-6">Answer in topic 12</a></td></tr>
+        <tr><td>Q6</td><td><span class="w">RSA with N&nbsp;=&nbsp;77 and M&nbsp;=&nbsp;2</span><a href="notes/06-rsa.html#problem-6-7">Problem 6.7</a></td></tr>
+        <tr><td>Q7</td><td><span class="w">Protected authentication with two functions</span><a href="notes/14-authentication.html#problem-14-1">Problem 14.1</a></td></tr>
+        <tr><td>Q8</td><td><span class="w">MD5: calculate F(B, C, D)</span><a href="notes/14-authentication.html#problem-14-6">Problem 14.6</a></td></tr>
+        <tr><td>Q9</td><td><span class="w">Anonymous protocol of electronic cash</span><span class="none">not a topic of this year</span></td></tr>
+        <tr><td>Q10</td><td><span class="w"><span class="nb">CRC-32</span>: the first nLookupIndex</span><a href="notes/09-network-1.html#problem-9-2">Problem 9.2</a></td></tr>
+      </table>
+      <table class="exams">
+        <caption>Final exam, 5 January 2018</caption>
+        <tr><td>Q1</td><td><span class="w">Macro virus, Melissa</span><a href="notes/15-malware.html#problem-15-1">Problem 15.1</a></td></tr>
+        <tr><td>Q2</td><td><span class="w">Caesar cipher, PLAIN</span><a href="notes/03-classical.html#problem-3-1">Problem 3.1</a>, <a href="notes/03-classical.html#question-3-1">Answer in topic 3</a></td></tr>
+        <tr><td>Q3</td><td><span class="w">Hill cipher with 27 symbols</span><a href="notes/03-classical.html#problem-3-11">Problem 3.11</a></td></tr>
+        <tr><td>Q4</td><td><span class="w">DES: permutation P</span><a href="notes/05-des.html#problem-5-7">Problem 5.7</a></td></tr>
+        <tr><td>Q5</td><td><span class="w">Inverse of a permutation</span><a href="notes/04-modular.html#problem-4-12">Problem 4.12</a></td></tr>
+        <tr><td>Q6</td><td><span class="w">31³¹&nbsp;mod&nbsp;54</span><a href="notes/04-modular.html#problem-4-2">Problem 4.2</a></td></tr>
+        <tr><td>Q7</td><td><span class="w">gcd(12345, 678)</span><a href="notes/04-modular.html#problem-4-5">Problem 4.5</a></td></tr>
+        <tr><td>Q8</td><td><span class="w">Inverse of x⁶+x²+1 in GF(2⁸)</span><a href="notes/11-finite-fields.html#problem-11-18">Problem 11.18</a></td></tr>
+        <tr><td>Q9</td><td><span class="w">AES MixColumns: show that the element is {37}</span><a href="notes/12-aes.html#problem-12-10">Problem 12.10</a></td></tr>
+        <tr><td>Q10</td><td><span class="w">RSA with N&nbsp;=&nbsp;55 and M&nbsp;=&nbsp;16</span><a href="notes/06-rsa.html#problem-6-6">Problem 6.6</a></td></tr>
+        <tr><td>Q11</td><td><span class="w">Digital signature with RSA</span><a href="notes/08-digital-signatures.html#problem-8-1">Problem 8.1</a></td></tr>
+        <tr><td>Q12</td><td><span class="w">Lamport’s one-time password</span><a href="notes/14-authentication.html#problem-14-2">Problem 14.2</a></td></tr>
+        <tr><td>Q13</td><td><span class="w">Electronic cash</span><span class="none">not a topic of this year</span></td></tr>
+        <tr><td>Q14</td><td><span class="w">Group key exchange (Biswas)</span><span class="none">not a topic of this year</span></td></tr>
+        <tr><td>Q15</td><td><span class="w">ARP and ARP spoofing</span><a href="notes/09-network-1.html#question-9-3">Answer in topic 9</a>, <a href="notes/09-network-1.html#problem-9-3">Problem 9.3</a></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="mexams">
+    <h2 id="mexams">Midterm exam questions: where are the answers?</h2>
+    <div class="tables">
+      <table class="exams">
+        <caption>Midterm problem session, 27 October 2025</caption>
+        <tr><td>Q1</td><td><span class="w">Confidentiality, integrity, availability</span><a href="notes/01-introduction.html#question-1-1">Answer in topic 1</a></td></tr>
+        <tr><td>Q2</td><td><span class="w">Assurance, authenticity, anonymity</span><a href="notes/01-introduction.html#question-1-2">Answer in topic 1</a></td></tr>
+        <tr><td>Q3</td><td><span class="w">Decipher the message of Kim Philby</span><a href="notes/03-classical.html#problem-3-6">Problem 3.6</a></td></tr>
+        <tr><td>Q4</td><td><span class="w">Access control matrix and lists</span><a href="notes/01-introduction.html#question-1-3">Answer in topic 1</a>, <a href="notes/01-introduction.html#problem-1-1">Problem 1.1</a></td></tr>
+        <tr><td>Q5</td><td><span class="w">Mandatory access control and its rules</span><a href="notes/01-introduction.html#question-1-4">Answer in topic 1</a>, <a href="notes/01-introduction.html#problem-1-3">Problem 1.3</a></td></tr>
+        <tr><td>Q6</td><td><span class="w">Permutation of nine numbers</span><a href="notes/04-modular.html#problem-4-13">Problem 4.13</a></td></tr>
+        <tr><td>Q7</td><td><span class="w">DES encryption; why decryption works</span><a href="notes/05-des.html#question-5-1">Answers in topic 5</a></td></tr>
+        <tr><td>Q8</td><td><span class="w">How <span class="nb">S-boxes</span> work</span><a href="notes/05-des.html#question-5-5">Answer in topic 5</a></td></tr>
+        <tr><td>Q9–Q10</td><td><span class="w">Middle bit and end bit</span><a href="notes/05-des.html#question-5-6">Answer in topic 5</a></td></tr>
+        <tr><td>Q11</td><td><span class="w">DES round keys</span><a href="notes/05-des.html#question-5-7">Answer in topic 5</a></td></tr>
+        <tr><td>Q12</td><td><span class="w">RSA: modulus, totient, keys</span><a href="notes/06-rsa.html#question-6-1">Answer in topic 6</a></td></tr>
+        <tr><td>Q13</td><td><span class="w">RSA encryption and decryption</span><a href="notes/06-rsa.html#question-6-2">Answer in topic 6</a>, <a href="notes/06-rsa.html#problem-6-1">Problem 6.1</a></td></tr>
+        <tr><td>Q14</td><td><span class="w">What the public key is used for</span><a href="notes/06-rsa.html#question-6-3">Answer in topic 6</a></td></tr>
+        <tr><td>Q15</td><td><span class="w">What the private key is used for</span><a href="notes/06-rsa.html#question-6-4">Answer in topic 6</a></td></tr>
+        <tr><td>Q16</td><td><span class="w">5⁻¹&nbsp;mod&nbsp;7, 5⁻¹&nbsp;mod&nbsp;8, 6⁻¹&nbsp;mod&nbsp;8</span><a href="notes/04-modular.html#problem-4-6">Problem 4.6</a></td></tr>
+        <tr><td>Q17</td><td><span class="w">21³⁷&nbsp;mod&nbsp;25</span><a href="notes/04-modular.html#problem-4-2">Problem 4.2</a></td></tr>
+        <tr><td>Q18</td><td><span class="w">Prime numbers, pseudocode of the test</span><a href="notes/04-modular.html#question-4-4">Answer in topic 4</a>, <a href="notes/04-modular.html#problem-4-3">Problem 4.3</a></td></tr>
+        <tr><td>Q19</td><td><span class="w">gcd and Euclid’s algorithm</span><a href="notes/04-modular.html#question-4-2">Answer in topic 4</a>, <a href="notes/04-modular.html#problem-4-4">Problem 4.4</a></td></tr>
+        <tr><td>Q20</td><td><span class="w">Relatively prime; gcd(123, 34)</span><a href="notes/04-modular.html#question-4-3">Answer in topic 4</a>, <a href="notes/04-modular.html#problem-4-5">Problem 4.5</a></td></tr>
+        <tr><td>Q21</td><td><span class="w">34⁻¹&nbsp;mod&nbsp;123</span><a href="notes/04-modular.html#problem-4-8">Problem 4.8</a></td></tr>
+        <tr><td>Q22</td><td><span class="w"><span class="nb">SHA-512</span>: padding, buffer, rounds</span><a href="notes/07-sha512.html#question-7-1">Answers in topic 7</a></td></tr>
+        <tr><td>Q23</td><td><span class="w"><span class="nb">SHA-512</span>: the words Wᵢ</span><a href="notes/07-sha512.html#question-7-6">Answer in topic 7</a>, <a href="notes/07-sha512.html#problem-7-3">Problem 7.3</a></td></tr>
+        <tr><td>Q24</td><td><span class="w">Certificates and the certificate authority (CA)</span><a href="notes/08-digital-signatures.html#question-8-1">Answer in topic 8</a></td></tr>
+        <tr><td>Q25</td><td><span class="w">TLS and SSL; Diffie–Hellman</span><a href="notes/08-digital-signatures.html#question-8-2">Answer in topic 8</a></td></tr>
+        <tr><td>Q26</td><td><span class="w">DSA</span><a href="notes/08-digital-signatures.html#question-8-3">Answer in topic 8</a></td></tr>
+      </table>
+      <table class="exams">
+        <caption>Midterm exam, December 2022</caption>
+        <tr><td>Q1</td><td><span class="w">Availability</span><a href="notes/01-introduction.html#question-1-5">Answer in topic 1</a></td></tr>
+        <tr><td>Q2</td><td><span class="w">Mandatory access control and its rules</span><a href="notes/01-introduction.html#question-1-4">Answer in topic 1</a></td></tr>
+        <tr><td>Q3</td><td><span class="w">DES: <span class="nb">PC-1</span></span><a href="notes/05-des.html#problem-5-13">Problem 5.13</a></td></tr>
+        <tr><td>Q4</td><td><span class="w">{5a}·{7b} in GF(2⁸)</span><a href="notes/11-finite-fields.html#problem-11-17">Problem 11.17</a></td></tr>
+      </table>
+      <table class="exams">
+        <caption>Midterm exam, 13 November 2019</caption>
+        <tr><td>Q1</td><td><span class="w">Confidentiality, integrity, availability</span><a href="notes/01-introduction.html#question-1-1">Answer in topic 1</a></td></tr>
+        <tr><td>Q2</td><td><span class="w">Social engineering, quid pro quo</span><a href="notes/01-introduction.html#question-1-6">Answer in topic 1</a></td></tr>
+        <tr><td>Q3</td><td><span class="w">Hill cipher with 30 symbols</span><a href="notes/03-classical.html#problem-3-13">Problem 3.13</a></td></tr>
+        <tr><td>Q4</td><td><span class="w">DES: output of S₂ and its place after P</span><a href="notes/05-des.html#problem-5-9">Problem 5.9</a></td></tr>
+      </table>
+      <table class="exams">
+        <caption>Midterm exam, 28 November 2018</caption>
+        <tr><td>Q1</td><td><span class="w">Access control list</span><a href="notes/01-introduction.html#problem-1-2">Problem 1.2</a></td></tr>
+        <tr><td>Q2</td><td><span class="w">Substitution with a key phrase</span><a href="notes/03-classical.html#problem-3-5">Problem 3.5</a></td></tr>
+        <tr><td>Q3</td><td><span class="w">Hill cipher with 29 symbols</span><a href="notes/03-classical.html#problem-3-12">Problem 3.12</a></td></tr>
+        <tr><td>Q4</td><td><span class="w">DES: the first round key</span><a href="notes/05-des.html#problem-5-15">Problem 5.15</a></td></tr>
+        <tr><td>Q5</td><td><span class="w">DES: the output of the <span class="nb">S-boxes</span></span><a href="notes/05-des.html#problem-5-5">Problem 5.5</a></td></tr>
+        <tr><td>Q6</td><td><span class="w">131⁻¹&nbsp;mod&nbsp;200</span><a href="notes/04-modular.html#problem-4-10">Problem 4.10</a>, <a href="notes/04-modular.html#question-4-1">Answer in topic 4</a></td></tr>
+        <tr><td>Q7</td><td><span class="w">AES: <span class="nb">S-box</span> entry (2,2)</span><a href="notes/12-aes.html#problem-12-5">Problem 12.5</a></td></tr>
+      </table>
+    </div>
+    <p class="note">Older problem sessions (2019 to 2023) ask many of the same questions. Their names stand at the problems.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Unofficial study notes, written from the slides, handouts, examples, problem sessions and old exams of the course.
+       Everything with the label <span class="extra">not in the lecture notes</span> is an own example or comes from another book.
+       Every number was calculated again by a program.</p>
+  </div>
+</footer>
+
+</body>
+</html>

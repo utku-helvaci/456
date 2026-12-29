@@ -1,0 +1,22 @@
+\begin{steps}{2}
+\step{$M=5$: lock with the \bad{private} key 29}{{\footnotesize $29=16+8+4+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$5^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{5}$}\\
+$5^{2}$ & $=$ & $5^2$ & $\to$ & $25$\\
+$5^{4}$ & $=$ & $25^2=625$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{79}$}\\
+$5^{8}$ & $=$ & $79^2=6241$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{53}$}\\
+$5^{16}$ & $=$ & $53^2=2809$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{79}$}\\
+\end{tabular}}\\[.8mm]$5\cdot79=395\to31$\\$31\cdot53=1643\to5$\\$5\cdot79=395\to31$\\[.8mm]$5^{29}\bmod 91=$ \colorbox{c-goodbg}{$\mathbf{31}$}}}
+\step{Open with the \rd{public} key 5}{{\footnotesize $5=4+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$31^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{31}$}\\
+$31^{2}$ & $=$ & $31^2=961$ & $\to$ & $51$\\
+$31^{4}$ & $=$ & $51^2=2601$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{53}$}\\
+\end{tabular}}\\[.8mm]$31\cdot53=1643\to5$\\[.8mm]$31^{5}\bmod 91=$ \colorbox{c-goodbg}{$\mathbf{5}$}}}
+\step{$M=2$: lock with the \bad{private} key 29}{{\footnotesize $29=16+8+4+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$2^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{2}$}\\
+$2^{2}$ & $=$ & $2^2$ & $\to$ & $4$\\
+$2^{4}$ & $=$ & $4^2$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{16}$}\\
+$2^{8}$ & $=$ & $16^2=256$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{74}$}\\
+$2^{16}$ & $=$ & $74^2=5476$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{16}$}\\
+\end{tabular}}\\[.8mm]$2\cdot16=32$\\$32\cdot74=2368\to2$\\$2\cdot16=32$\\[.8mm]$2^{29}\bmod 91=$ \colorbox{c-goodbg}{$\mathbf{32}$}}}
+\step{Open with the \rd{public} key 5}{{\footnotesize $5=4+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$32^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{32}$}\\
+$32^{2}$ & $=$ & $32^2=1024$ & $\to$ & $23$\\
+$32^{4}$ & $=$ & $23^2=529$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{74}$}\\
+\end{tabular}}\\[.8mm]$32\cdot74=2368\to2$\\[.8mm]$32^{5}\bmod 91=$ \colorbox{c-goodbg}{$\mathbf{2}$}}}
+\end{steps}%

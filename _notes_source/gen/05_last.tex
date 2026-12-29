@@ -1,0 +1,3 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[flow,fill=k1] (l) at (0,0){$L_{16}$ \texttt{75e8fd8f}};\node[flow,fill=k2] (r) at (3.3,0){$R_{16}$ \texttt{25896490}};\node[flow,fill=k2] (r2) at (0,-1.3){\texttt{25896490}};\node[flow,fill=k1] (l2) at (3.3,-1.3){\texttt{75e8fd8f}};\draw[msg] (l)--(l2);\draw[msg] (r)--(r2);\node[small,anchor=west,text=c-now] at (5.0,-.65){swap};\node[flow] (i) at (7.2,-1.3){IP$^{-1}$};\node[flow,fill=c-goodbg,draw=c-good] (c) at (10.6,-1.3){\texttt{da02ce3a89ecac3b}};\draw[msg] (l2)--(i);\draw[msg] (i)--(c);
+\end{tikzpicture}\end{adjustbox}%

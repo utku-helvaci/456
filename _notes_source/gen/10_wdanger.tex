@@ -1,0 +1,14 @@
+\begin{steps}{4}
+\step{Packet sniffing}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\pic at (2.6,0){ap};\pic at (1.3,-1.15){evil};\draw[msgread] (.5,0)--(2.15,0);\draw[msgbad,dashed] (1.3,-.05)--(1.3,-.65);
+\end{tikzpicture}\end{adjustbox}\capt{Everybody at one access point is in the same segment. The air has no walls.}}
+\step{Session hijacking}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\pic at (2.6,0){ap=c-bad};\pic at (3.4,0){evil};\draw[msgbad] (.5,0)--(2.15,0);\path (0,-1.5);
+\end{tikzpicture}\end{adjustbox}\capt{The attacker plays the access point.}}
+\step{Interloping}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){evil};\pic at (2.2,0){ap};\draw[msgbad] (.5,0)--(1.75,0);\draw[wire] (2.6,0)--(3.0,0);\pic at (3.6,0){cloud};\path (0,-1.5);
+\end{tikzpicture}\end{adjustbox}\capt{A stranger uses your Internet.}}
+\step{Who is a real user?}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person};\node[font=\Large\bfseries,text=c-now] at (1.3,0){?};\pic at (2.6,0){ap};\path (0,-1.5);
+\end{tikzpicture}\end{adjustbox}\capt{``In the room'' is no proof any more. A login is needed.}}
+\end{steps}%

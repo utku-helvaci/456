@@ -1,0 +1,32 @@
+\begin{steps}{3}
+\step{1. Everybody has a secret number}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-read,fill=c-readbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut secret $n_A$};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-1.47){\strut $P_A=n_A\cdot G$};
+\pic at (3.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (3.00,-0.42) {B};
+\node[draw=c-read,fill=c-readbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-0.95){\strut secret $n_B$};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-1.47){\strut $P_B=n_B\cdot G$};
+\end{tikzpicture}\end{adjustbox}\capt{Public for all: the curve and the point $G$.}}
+\step{2. Exchange the points, not hidden}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-read,fill=c-readbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $n_A$, $P_B$};
+\pic at (3.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (3.00,-0.42) {B};
+\node[draw=c-read,fill=c-readbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-0.95){\strut $n_B$, $P_A$};
+\draw[msg] (0.62,0.74)--(2.38,0.74);
+\node[small,anchor=south] at (1.50,0.76) {$P_A$};
+\draw[msg] (2.38,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (1.50,0.14) {$P_B$};
+\end{tikzpicture}\end{adjustbox}\capt{An attacker sees $G$, $P_A$, $P_B$. To find $n_A$ the attacker must solve the hard problem.}}
+\step{3. Both calculate the same point}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {A};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $K=n_A\cdot P_B$};
+\pic at (3.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (3.00,-0.42) {B};
+\node[draw=c-good,fill=c-goodbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (3.00,-0.95){\strut $K=n_B\cdot P_A$};
+\end{tikzpicture}\end{adjustbox}\capt{$n_AP_B=n_A(n_BG)=n_B(n_AG)=n_BP_A$}}
+\end{steps}%

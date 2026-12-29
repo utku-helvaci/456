@@ -1,0 +1,18 @@
+\begin{steps}{2}
+\step{Traffic analysis (passive)}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){Alice};
+\pic at (6.6,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (6.6,-0.42){Bob};
+\foreach\y in{-.12,.08,.28}{\draw[msg] (.6,\y)--(6.0,\y);}\pic[scale=.9] at (3.3,.72){lock};\pic at (3.3,-0.8){evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.3,-1.22){Eve};
+\node[small,anchor=west,text=c-bad,align=left] at (3.8,-.75){``50 mails today,\\every one 2 MB''};
+\end{tikzpicture}\end{adjustbox}\capt{Everything is encrypted. Eve still sees \textbf{who} talks to whom, \textbf{how often} and \textbf{how much}.}}
+\step{Replay (active)}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){Alice};
+\pic at (6.6,0){bank};\node[who,anchor=north] at (6.6,-.42){bank};\draw[msg] (.6,.18)--node[small,above]{pay 10 to Eve}(6.0,.18);\pic at (3.3,-0.8){evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (3.3,-1.22){Eve};
+\draw[msgbad] (3.8,-.75)--node[small,below,sloped]{the same again}(6.0,-.1);\path (0,1.0);
+\end{tikzpicture}\end{adjustbox}\capt{Eve records a message and \textbf{sends it again} later. Eve does not need to understand it.}}
+\end{steps}%

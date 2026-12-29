@@ -1,0 +1,5 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\pic at (0,0){person};\node[who,anchor=north] at (0,-.42){Signer};\pic at (10.6,0){person};\node[who,anchor=north] at (10.6,-.42){Checker};
+\node[tag=c-bad,anchor=west] at (.6,.55){private $x$, secret $k$ (new for every message)};\draw[msg] (.7,-.05)--node[small,below]{message $M$ and signature $(r,s)$}(9.9,-.05);
+\node[tag=c-read,anchor=east] at (10.0,.55){public $p,q,g,y$};\node[tag=c-good,anchor=west] at (11.2,.0){computes $v$. Is $v=r$?};\end{tikzpicture}\end{adjustbox}%

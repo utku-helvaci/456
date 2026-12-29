@@ -1,0 +1,34 @@
+\begin{steps}{4}
+\step{1. It comes in}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {cloud=c-bad};
+\node[who,text=c-bad,anchor=north] at (0.00,-0.42) {infected page};
+\pic at (2.70,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (2.70,-0.42) {user};
+\draw[msgbad] (0.62,0.12)--(2.08,0.12);
+\node[small,anchor=south] at (1.35,0.14) {adware};
+\end{tikzpicture}\end{adjustbox}\capt{Infected page, e-mail attachment, or inside a free program.}}
+\step{2. A company pays}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {bank=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {advertiser};
+\pic at (2.70,0) {server=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.70,-0.42) {adware agent};
+\draw[msg] (0.62,0.12)--(2.08,0.12);
+\node[small,anchor=south] at (1.35,0.14) {contract};
+\end{tikzpicture}\end{adjustbox}\capt{Advertisers give their ads to the agent.}}
+\step{3. It asks for ads}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {user};
+\pic at (2.70,0) {server=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.70,-0.42) {adware agent};
+\draw[msgbad] (0.62,0.12)--(2.08,0.12);
+\node[small,anchor=south] at (1.35,0.14) {ads, please};
+\end{tikzpicture}\end{adjustbox}\capt{The adware runs in the background.}}
+\step{4. Pop-up}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {user};
+\pic at (2.70,0) {server=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.70,-0.42) {adware agent};
+\draw[msgbad] (2.08,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (1.35,0.14) {\bad{BUY NOW!}};
+\end{tikzpicture}\end{adjustbox}\capt{Again and again, and the user never agreed.}}
+\end{steps}%

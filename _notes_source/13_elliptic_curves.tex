@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage{cmpe455}
+\begin{document}
+\maketopic{13}{Elliptic Curve Cryptography (ECC)}{Adding points on a curve: as secure as RSA, but with much shorter keys.}
+  {ECC 16122026, slides Ch10 Crypto7e (Stallings), the ECDSA article in the course files, final problem session 1.1.2026 (Q11)}
+
+\section{Why elliptic curves?}
+\begin{plainbox}
+RSA keys must become longer and longer to stay secure, and this makes RSA slow. An \textbf{elliptic curve} gives the \textbf{same security with a much shorter key}. We do not multiply numbers any more. We \textbf{add points of a curve}.
+\end{plainbox}
+Public keys with the same security (80 bits: an attacker needs $2^{80}$ steps):
+\cfig{13_keys}
+\Needspace{5cm}
+Everything we know from Diffie--Hellman comes back in a new dress:
+\cfig{13_analogy}
+
+\Needspace{6cm}
+\section{Curves over the real numbers}
+\begin{formulabox}[Elliptic curve $E(a,b)$]
+{\centering\large $y^2=x^3+ax+b$\qquad with\qquad $\squig[.4cm][0mm][5.4cm]{4a^3+27b^2\ne0}{otherwise adding does not work}$\par}
+\vspace{1mm}
+\end{formulabox}
+All points $(x,y)$ of the curve, \textbf{plus one extra point $O$}, the ``point at infinity'' or ``zero point''. The curve is the same above and below, because $y$ and $-y$ have the same square. (An elliptic curve is \emph{not} an ellipse. The general form is the Weierstrass equation $y^2+axy+by=x^3+cx^2+dx+e$.)
+
+\fig{13_real2}
+\begin{methodbox}[Add two points: line, third point, mirror]
+\textbf{If three points of the curve lie on one line, their sum is $O$.} So: draw the line through $P$ and $Q$. It meets the curve in a third point. This is $-(P+Q)$. Its mirror image (other sign of $y$) is $P+Q$.
+\end{methodbox}
+\Needspace{7cm}
+\fig{13_rules}
+
+\Needspace{9cm}
+\subsection{The same with formulas}
+$\Delta$ (or $\lambda$) is the \textbf{slope} of the line: how much it goes up when we go 1 to the right.
+\begin{formulabox}[$R=P+Q$]
+{\centering $\displaystyle\Delta=\squig[.35cm][0mm][3.6cm]{\frac{y_Q-y_P}{x_Q-x_P}}{two different points}\qquad\qquad\text{or}\qquad\qquad\Delta=\squig[.35cm][0mm][3.6cm]{\frac{3x_P^2+a}{2y_P}}{the same point: $P+P$}$\par
+\vspace{3mm}
+$x_R=\Delta^2-x_P-x_Q$\qquad\qquad $y_R=\Delta(x_P-x_R)-y_P$\par}
+\end{formulabox}
+
+\problem[9cm]{Add points with real numbers}{own example}
+\fig{13_real_ex}
+
+\Needspace{5cm}
+\textbf{The points form an abelian group} (topic 11). So we can calculate with them as with numbers:
+\cfig{13_axioms}
+
+\section{Curves mod a prime number: \texorpdfstring{$E_p(a,b)$}{Eₚ(a,b)}}
+A computer needs exact numbers. So we take \textbf{everything mod $p$}: $x$, $y$, $a$, $b$ are numbers $0\dots p-1$.
+\begin{formulabox}[Prime curve $E_p(a,b)$]
+{\centering $y^2\bmod p=(x^3+ax+b)\bmod p$\qquad\quad $(4a^3+27b^2)\bmod p\ne0$\par}
+\end{formulabox}
+There is no line any more, only single dots. But the \textbf{formulas stay the same}. Dividing = multiplying by the inverse.
+
+\problem[4cm]{Is $(9,7)$ a point of $E_{23}(1,1)$?}{Stallings, eq. 10.5}
+$a=1$, $b=1$, $p=23$.\quad Left: $7^2=49\bmod23=\good{3}$.\quad Right: $9^3+9+1=739\bmod23=\good{3}$.\par
+{\centering\answer{Yes, both sides are 3.}\enspace {\footnotesize The condition: $4+27=31\bmod23=8\ne0$, ok.}\par}
+
+\problem[13.5cm]{Find all points of $E_{23}(1,1)$}{Table 10.1 and Figure 10.5}
+\textbf{Step 1.} Make a list of the squares. $y$ and $23-y$ have the same square.
+\cfig{13_sq23}
+\textbf{Step 2.} For every $x$ calculate $x^3+x+1$. Is it in the list of \rd{squares}? Then we have the $y$ values. \bad{--} = no point.
+\cfig{13_find23}
+\Needspace{8cm}
+\textbf{Step 3.} Draw them:\par
+\noindent\begin{minipage}[c]{.52\linewidth}\fig{13_dots23}\end{minipage}\hfill\begin{minipage}[c]{.46\linewidth}\centering{\footnotesize\bfseries\color{c-head}27 points}\par\vspace{1mm}\fig{13_plist}\par\vspace{2mm}
+{\footnotesize\raggedright The dots are symmetric about $y=11.5$. Only $(4,0)$ stands alone: it is its own negative.\par}\end{minipage}
+\vspace{1mm}
+
+{\centering\answer{27 points and $O$: together $N=28$.}\par}
+\begin{keybox}
+\textbf{How many points?} Always about $p$:\enspace $p+1-2\sqrt p\le N\le p+1+2\sqrt p$. Here $24\pm9.6$, so between 15 and 33. We have 28, ok.
+\end{keybox}
+
+\problem[4cm]{The negative of $P=(13,7)$}{Stallings, 10.3}
+$-P=(13,-7)$ and $-7\bmod23=16$.\par
+{\centering\answer{$-P=(13,16)$. It is also in the table.}\par}
+
+\problem[7cm]{$P+Q$ for $P=(3,10)$ and $Q=(9,7)$ on $E_{23}(1,1)$}{Stallings, 10.3; slide 24}
+\fig{13_add23}
+{\centering\answer{$P+Q=(17,20)$}\enspace {\footnotesize The slides shorten first: $\frac{-3}{6}=\frac{-1}{2}=22\cdot12\bmod23=11$. The same.}\par}
+
+\problem[7cm]{$2P$ for $P=(3,10)$ on $E_{23}(1,1)$}{Stallings, 10.3; slide 24}
+\fig{13_dbl23}
+{\centering\answer{$2P=(7,12)$}\enspace {\footnotesize Shorter: $\frac{5}{20}=\frac14=6$, because $4\cdot6=24=23+1$.}\par}
+
+\Needspace{9cm}
+\section{Curves over \texorpdfstring{GF(2\textsuperscript{m})}{GF(2ᵐ)}}
+Now $x$, $y$, $a$, $b$ are \textbf{polynomials} (bits), as in topic 11. The equation looks different:
+\begin{formulabox}[Binary curve]
+{\centering $y^2+xy=x^3+ax^2+b$\qquad\quad $b\ne0$\par}
+\end{formulabox}
+\begin{keybox}
+\textbf{Which one is used where?} Prime curves (mod $p$): best for \textbf{software}. Binary curves (GF($2^m$)): best for \textbf{hardware}, only a few logic gates.
+\end{keybox}
+\textbf{Example field GF($2^4$)} with $f(x)=x^4+x+1$. We call $x$ the \textbf{generator} $g=0010$. From $f(g)=0$ we get \now{$\mathbf{g^4=g+1}$}. Now all 15 elements are powers of $g$: shift left; if a 1 falls out, $\oplus\,0011$.
+\cfig{13_g16}
+\begin{keybox}
+\textbf{This table is a calculator.} Multiply: add the exponents (mod 15). Divide: subtract them. Add: XOR the bits. Example: $g^5=g^4\cdot g=(g+1)g=g^2+g=0110$.
+\end{keybox}
+
+\problem[4.5cm]{Is $(g^5,g^3)$ a point of $y^2+xy=x^3+g^4x^2+1$?}{Stallings, 10.3}
+\fig{13_checkg}
+{\centering\answer{Yes, both sides are 1001.}\par}
+
+\Needspace{9cm}
+\textbf{All 15 points} of this curve (Table 10.2 and Figure 10.6):\par
+\noindent\begin{minipage}[c]{.5\linewidth}\fig{13_dotsg}\end{minipage}\hfill\begin{minipage}[c]{.48\linewidth}\centering\fig{13_plistg}\end{minipage}
+
+\begin{formulabox}[Rules in GF($2^m$)]
+\centering$-P=(x_P,\;x_P+y_P)$\par\vspace{1.5mm}
+\begin{tabular}{@{}lll@{}}
+$P\ne Q$: & $\displaystyle\lambda=\frac{y_Q+y_P}{x_Q+x_P}$ & $x_R=\lambda^2+\lambda+x_P+x_Q+a$,\enspace $y_R=\lambda(x_P+x_R)+x_R+y_P$\\[3mm]
+$P=Q$: & $\displaystyle\lambda=x_P+\frac{y_P}{x_P}$ & $x_R=\lambda^2+\lambda+a$,\enspace $y_R=x_P^2+(\lambda+1)x_R$
+\end{tabular}
+\end{formulabox}
+
+\problem[13cm]{$2P$ for $P=(g^5,g^3)$}{ECC 16122026, page 9; slides 32--33}
+\textbf{The inverse of $x_P=g^5=g^2+g$} with extended Euclid. One division is enough:
+\cfig{13_invg}
+{\centering $x_P^{-1}=g^2+g+1=0111=g^{10}$.\quad With the table: $1/g^5=g^{15-5}=$ \good{$\mathbf{g^{10}}$}. Much faster!\par}
+\fig{13_dblg}
+{\centering\answer{$2P=(1,\,g^{13})$. It is in the table.}\par}
+
+\problem[7cm]{$P+Q$ for $P=(g^5,g^3)$ and $Q=(g^9,g^{13})$ on the same curve}{own example}
+\fig{13_addg}
+{\centering\answer{\fig{13_addg_P} $+$ \fig{13_addg_Q} $=$ \fig{13_addg_R}. It is in the table.}\par}
+
+\Needspace{8cm}
+\section{The hard problem: from \texorpdfstring{$Q=kP$}{Q = kP} back to \texorpdfstring{$k$}{k}}
+$kP=P+P+\dots+P$ ($k$ times). From $k$ to $Q$ is \good{easy}. From $Q$ back to $k$ is \bad{very hard} for big numbers. This is the \textbf{discrete logarithm problem for elliptic curves}. All of ECC stands on it.
+
+\problem[11cm]{Find $k$ with $(4,5)=k\cdot(16,5)$ on $E_{23}(9,17)$}{example of Certicom; Stallings, 10.4}
+$y^2=x^3+9x+17\bmod23$. \textbf{Brute force}: add $P$ again and again until $(4,5)$ comes.
+\cfig{13_dlog}
+{\centering\answer{$k=9$}\enspace {\footnotesize With a real curve ($k$ has more than 160 bits) nobody can try all $k$.}\par}
+
+\Needspace{4.5cm}
+\textbf{Why is the other direction easy?} We do not need $k$ steps. We \textbf{double}: $9=8+1$, so 4 steps are enough.
+\cfig{13_double9}
+\Needspace{5cm}
+\textbf{All multiples of $P=(16,5)$} (after 32 steps we are at $O$; 32 is the \textbf{order} of $P$):
+\cfig{13_dlog32}
+
+\Needspace{9cm}
+\section{Diffie--Hellman with elliptic curves (ECDH)}
+\textbf{Public:} the curve $E_q(a,b)$ ($q$ is a prime or $2^m$) and a base point $G$ with a very large \textbf{order} $n$ = the smallest $n$ with $nG=O$. The secret numbers must be smaller than $n$.
+
+\fig{13_ecdh}
+
+\problem[13cm]{Key exchange on $y^2=x^3-4\bmod211$ with $G=(2,2)$, $n_A=121$, $n_B=203$}{Stallings, 10.4}
+\textbf{Double} $G$ again and again (each step as in Problem 13.6), then \textbf{add} the ones we need:
+\cfig{13_dh_table}
+\fig{13_dh_sums}
+{\centering\answer{The shared secret key is $K=(161,69)$.}\par}
+\begin{keybox}
+The key is a pair of numbers. For AES we need one number: take the $x$-coordinate (or a simple function of it).\enspace \textbf{Slips in the textbook page:} it says $240G=O$. Right is $\mathbf{241G=O}$; $240G=(2,209)=-G$. It also prints $203(2,3)$ instead of $203(2,2)$.
+\end{keybox}
+
+\problem[4cm]{A small one for paper: $E_{23}(9,17)$, $G=(16,5)$, $n_A=3$, $n_B=5$}{own example; use the table of multiples}
+$P_A=3G=(14,14)$,\quad $P_B=5G=(13,10)$.\quad A: $K=3\cdot P_B=15G$.\quad B: $K=5\cdot P_A=15G$.\par
+{\centering\answer{$K=15G=$ \fig{13_small_K}}\par}
+
+\Needspace{9cm}
+\section{Encryption and decryption}
+\begin{plainbox}
+A \textbf{hides} the message under a \textbf{mask} (adds a secret point). A also sends a clue. Only B can make the same mask from the clue, and takes it away.
+\end{plainbox}
+\fig{13_enc}
+\begin{formulabox}[ECC encryption]
+{\centering $C_m=\{\,\squig[.35cm][-5mm][1.4cm]{kG}{clue}\,,\;\squig[.35cm][5mm][3cm]{P_m+kP_B}{message + mask}\,\}$\qquad\qquad $\underbrace{P_m+kP_B}_{C_2}-n_B\underbrace{(kG)}_{C_1}=P_m+k(n_BG)-n_B(kG)=\mathbf{P_m}$\par}
+\vspace{1mm}
+\end{formulabox}
+{\footnotesize An attacker sees $G$ and $kG$ and must find $k$: the hard problem again. We cannot simply write the message as $x$, because not every $x$ has a point. There are simple methods to turn a message into a point.\par}
+
+\problem[10cm]{Encrypt $P_m=(112,26)$ on $y^2=x^3-4\bmod257$, $G=(2,2)$, $n_B=101$, $k=41$}{slide 39}
+\fig{13_enc257_a}
+\steprow{A adds the mask: $(112,26)+(68,84)$}
+\fig{13_enc257_add}
+{\centering\answer{A sends $C_m=\{(136,128),\,(246,174)\}$}\par}
+\steprow{B decrypts: mask $=101\cdot(136,128)=(68,84)$. Subtract = add the negative $(68,-84)=(68,173)$}
+\fig{13_enc257_sub}
+{\centering\answer{$P_m=(112,26)$. The message is back.}\par}
+
+\problem[8.5cm]{$E_{751}(-1,188)$, $G=(0,376)$, $P_m=(562,201)$, $k=386$, $P_B=(201,5)$}{ECC 16122026, page 13}
+$C_1=386\cdot(0,376)=(676,558)$.\quad Mask: $386\cdot(201,5)=(239,377)$.\quad $C_2=(562,201)+(239,377)$:
+
+\fig{13_enc751}
+{\centering\answer{A sends $\{(676,558),\,(385,328)\}$}\par}
+
+\problem[5cm]{A small one for paper: $E_{23}(9,17)$, $G=(16,5)$, $n_B=5$, $P_m=(20,20)$, $k=3$}{own example; use the table of multiples}
+$P_B=5G=(13,10)$.\enspace $C_1=3G=(14,14)$.\enspace Mask $=3P_B=15G=$ \fig{13_small_K}.\quad $P_m=2G$, so $C_2=2G+15G=17G=$ \fig{13_small_C2}.\par
+B: mask $=5C_1=15G$, and $17G-15G=2G$.\par
+{\centering\answer{$C_m=\{(14,14),$ \fig{13_small_C2}$\}$, and B gets $2G=(20,20)$ back.}\par}
+
+\Needspace{10cm}
+\section{ECDSA: signatures with elliptic curves}
+The same idea as DSA (topic 08), but with points. Everybody knows the curve, $G$ and its order $n$ ($n$ must be a \textbf{prime} number). A has the private key $d_A$ and the public key $Q_A=d_A\cdot G$.
+
+\noindent\begin{minipage}[t]{.49\linewidth}\begin{methodbox}[A signs message $m$]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item $z=$ HASH($m$) (the leftmost bits, as many as $n$ has)
+\item random secret $k$ from $1\dots n-1$
+\item $(x_1,y_1)=k\cdot G$
+\item $r=x_1\bmod n$
+\item $s=k^{-1}(z+r\,d_A)\bmod n$
+\item signature $(r,s)$. ($r$ or $s$ is 0: new $k$)
+\end{enumerate}
+\end{methodbox}\end{minipage}\hfill\begin{minipage}[t]{.49\linewidth}\begin{methodbox}[B checks $(r,s)$]
+\begin{enumerate}[label=\textcolor{c-good}{\textbf{\arabic*.}}]
+\item $Q_A$ is a point of the curve, not $O$, and $n\cdot Q_A=O$; $r$ and $s$ are in $1\dots n-1$
+\item $z=$ HASH($m$)
+\item $w=s^{-1}\bmod n$
+\item $u_1=z\,w\bmod n$,\enspace $u_2=r\,w\bmod n$
+\item $(x_1,y_1)=u_1G+u_2Q_A$
+\item valid if $r=x_1\bmod n$
+\end{enumerate}
+\end{methodbox}\end{minipage}
+
+\textbf{Why it works:} $u_1G+u_2Q_A=(u_1+u_2d_A)G=(z+r\,d_A)\,s^{-1}G=(z+r\,d_A)(z+r\,d_A)^{-1}k\,G=kG$. So B gets the same point and the same $r$.
+
+\problem[10cm]{Sign $z=100$ and check it: $y^2=x^3-4\bmod211$, $G=(2,2)$, $n=241$, $d_A=121$, $k=57$}{own example}
+$Q_A=121\cdot G=(115,48)$, as in Problem 13.11.
+\steprow{A signs}
+\fig{13_sign}
+{\centering\answer{Signature \fig{13_sig}}\par}
+\steprow{B checks}
+\fig{13_verify}
+\begin{trapbox}[Never use the same $k$ twice]
+\fig{13_samek}\par\vspace{1mm}
+{\small This really happened: Sony used one fixed $k$ (PlayStation 3, 2010), and bad random numbers opened Bitcoin wallets on Android (2013). Way out: calculate $k$ from the message and the private key (RFC 6979).}
+\end{trapbox}
+\begin{keybox}
+\textbf{Sizes.} Security level $t$ bits (attacker needs $2^t$ steps): ECDSA public key about $2t$ bits, signature about $4t$ bits. For $t=80$: key 160 bits (DSA: 1024 bits or more), signature 320 bits (the same as DSA).
+\end{keybox}
+
+\examsection
+\qa{Elliptic curve definition}{final session 2026, Q11}{%
+All points $(x,y)$ with $y^2=x^3+ax+b$, together with the point at infinity $O$, where $4a^3+27b^2\ne0$. For cryptography $x,y,a,b$ come from a finite field: GF($p$) or GF($2^m$).}
+\qa{Elliptic curve group over real numbers}{final session 2026, Q11}{%
+Three points on a line have the sum $O$. $P+O=P$. $-P=(x,-y)$. $P+Q$: line through $P$ and $Q$, third point, mirror. $2P$: tangent, other point, mirror. Give the formulas of $\Delta$, $x_R$, $y_R$. The points are an abelian group.}
+\qa{Elliptic curve group over GF($p$) and GF($2^m$)}{final session 2026, Q11}{%
+GF($p$): $y^2=x^3+ax+b\bmod p$, $-P=(x,-y\bmod p)$, the same formulas mod $p$, dividing with the inverse. Example $(3,10)+(9,7)=(17,20)$ on $E_{23}(1,1)$. GF($2^m$): $y^2+xy=x^3+ax^2+b$, $b\ne0$, $-P=(x,x+y)$, own formulas for $\lambda$. Example $2(g^5,g^3)=(1,g^{13})$.}
+\qa{ECC Diffie--Hellman key exchange}{final session 2026, Q11}{%
+Public: curve, $G$ of order $n$. A: secret $n_A<n$, sends $P_A=n_AG$. B: secret $n_B<n$, sends $P_B=n_BG$. Key: $K=n_AP_B=n_BP_A$. It is secure because nobody can find $n_A$ from $G$ and $n_AG$ (discrete logarithm).}
+\qa{ECC encryption/decryption}{final session 2026, Q11}{%
+B has $n_B$ and $P_B=n_BG$. A chooses a random $k$ and sends $\{kG,\;P_m+kP_B\}$. B calculates $P_m+kP_B-n_B(kG)=P_m$.}
+
+\begin{trapbox}[Typical mistakes]
+\begin{itemize}
+\item Forgetting the mirror: the third point of the line is $-(P+Q)$, not $P+Q$.
+\item Dividing mod $p$ with a calculator. $\frac{-3}{6}$ means $-3\cdot6^{-1}$.
+\item Negative numbers: always add $p$ until the number is in $0\dots p-1$.
+\item $\lambda$ for $P=Q$ needs $a$ of the curve. $\lambda$ for $P\ne Q$ does not.
+\item In GF($2^m$): $-P$ is $(x,x+y)$, not $(x,-y)$.
+\item Encryption uses the public key of the \textbf{receiver}.
+\end{itemize}
+\end{trapbox}
+
+\begin{sumbox}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\textbf{Curve} & $y^2=x^3+ax+b$ and $O$;\enspace GF($2^m$): $y^2+xy=x^3+ax^2+b$\\
+\textbf{Add} & $\lambda=\frac{y_Q-y_P}{x_Q-x_P}$ or $\frac{3x_P^2+a}{2y_P}$;\enspace $x_R=\lambda^2-x_P-x_Q$;\enspace $y_R=\lambda(x_P-x_R)-y_P$\\
+\textbf{Hard problem} & $Q=kP$: find $k$. Example: $(4,5)=9\cdot(16,5)$ on $E_{23}(9,17)$\\
+\textbf{ECDH} & $K=n_AP_B=n_BP_A$\\
+\textbf{Encrypt} & $\{kG,\;P_m+kP_B\}$;\enspace decrypt: $C_2-n_BC_1$\\
+\textbf{ECDSA} & $r=x(kG)\bmod n$,\enspace $s=k^{-1}(z+rd_A)\bmod n$;\enspace never the same $k$ twice\\
+\textbf{Why} & same security with much shorter keys (160 bits instead of 1024)\\
+\end{tabularx}
+\end{sumbox}
+\end{document}

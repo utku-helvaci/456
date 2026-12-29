@@ -1,0 +1,14 @@
+\begin{steps}{2}
+\step{Packet comes from outside with an \emph{inside} address}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0.00) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (0.00,-0.40) {outside};
+\pic at (3.6,0){wall};\node[who] at (3.6,-.65){border router};\pic at (7.0,0){cloud};\node[who] at (7.0,-.6){inside, 10.1.x.x};
+\draw[msgbad] (.6,.1)--node[tiny,above]{source 10.1.5.5}(3.3,.1);\node[text=c-bad,font=\bfseries\large] at (4.3,.1){$\times$};
+\end{tikzpicture}\end{adjustbox}\capt{This cannot be true: block it.}}
+\step{Packet leaves with a source address that is \emph{not ours}}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0.00) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (0.00,-0.40) {inside, own net 10.1.x.x};
+\pic at (3.6,0){wall};\node[who] at (3.6,-.65){border router};\pic at (7.0,0){cloud};\node[who] at (7.0,-.6){outside};
+\draw[msgbad] (.6,.1)--node[tiny,above]{source 77.8.9.9}(3.3,.1);\node[text=c-bad,font=\bfseries\large] at (4.3,.1){$\times$};
+\end{tikzpicture}\end{adjustbox}\capt{Somebody inside attacks others (or has malware): block it.}}
+\end{steps}%

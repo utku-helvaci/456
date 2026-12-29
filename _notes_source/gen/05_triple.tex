@@ -1,0 +1,3 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[small] (p) at (0,0){plaintext};\node[flow] (a) at (2.6,0){DES};\node[flow] (b) at (5.0,0){DES};\node[flow] (c) at (7.4,0){DES};\node[small] (q) at (10,0){ciphertext};\foreach\x/\n in{2.6/1,5.0/2,7.4/3}{\pic at (\x,-1.0){key};\draw[msgold] (\x,-.8)--(\x,-.3);\node[small,anchor=west] at (\x+.4,-1.0){key \n};}\draw[msg] (p)--(a);\draw[msg] (a)--(b);\draw[msg] (b)--(c);\draw[msg] (c)--(q);
+\end{tikzpicture}\end{adjustbox}%

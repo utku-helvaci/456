@@ -1,0 +1,35 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[fill=c-nowbg,draw=c-line,line width=0.5pt] (-0.430,0.275) rectangle (0.430,-0.275);
+\draw[fill=c-readbg,draw=c-line,line width=0.5pt] (0.430,0.275) rectangle (1.290,-0.275);
+\draw[draw=c-line,line width=0.5pt] (1.290,0.275) rectangle (2.150,-0.275);
+\draw[draw=c-line,line width=0.5pt] (2.150,0.275) rectangle (3.010,-0.275);
+\draw[draw=c-line,line width=0.5pt] (3.010,0.275) rectangle (3.870,-0.275);
+\draw[draw=c-line,line width=0.5pt] (3.870,0.275) rectangle (4.730,-0.275);
+\draw[draw=c-line,line width=0.5pt] (4.730,0.275) rectangle (5.590,-0.275);
+\draw[draw=c-line,line width=0.5pt] (5.590,0.275) rectangle (6.450,-0.275);
+\draw[draw=c-line,line width=0.5pt] (6.450,0.275) rectangle (7.310,-0.275);
+\draw[fill=c-nowbg,draw=c-line,line width=0.5pt] (7.310,0.275) rectangle (8.170,-0.275);
+\draw[draw=c-line,line width=0.5pt] (8.170,0.275) rectangle (9.030,-0.275);
+\draw[draw=c-line,line width=0.5pt] (9.030,0.275) rectangle (9.890,-0.275);
+\draw[draw=c-line,line width=0.5pt] (9.890,0.275) rectangle (10.750,-0.275);
+\draw[draw=c-line,line width=0.5pt] (10.750,0.275) rectangle (11.610,-0.275);
+\draw[fill=c-readbg,draw=c-line,line width=0.5pt] (11.610,0.275) rectangle (12.470,-0.275);
+\draw[draw=c-line,line width=0.5pt] (12.470,0.275) rectangle (13.330,-0.275);
+\draw[fill=c-goodbg,draw=c-line,line width=0.5pt] (13.674,0.275) rectangle (14.534,-0.275);
+\node[font=\scriptsize\bfseries,inner sep=0pt] at (0.000,-0.000){$W_{t-16}$};
+\node[font=\scriptsize\bfseries,inner sep=0pt] at (0.860,-0.000){$W_{t-15}$};
+\node[font=\scriptsize\bfseries,inner sep=0pt] at (7.740,-0.000){$W_{t-7}$};
+\node[font=\scriptsize\bfseries,inner sep=0pt] at (12.040,-0.000){$W_{t-2}$};
+\node[font=\scriptsize\bfseries,inner sep=0pt] at (14.104,-0.000){$W_t$};
+\node[circle,draw=c-good,fill=c-goodbg,inner sep=1.2pt,font=\small](p) at (14.104,-1.050){$+$};
+\draw[msgok] (p)--(14.104,-.29);
+\draw[line width=.7pt,c-now] (0.000,-.28)--(0.000,-1.050);
+\node[draw=c-read,fill=white,rounded corners=.5mm,font=\footnotesize,inner sep=1.4pt](s15) at (0.860,-.62){$\sigma_0$};
+\draw[line width=.7pt,c-read] (0.860,-.28)--(s15);
+\draw[line width=.7pt,c-read] (s15)--(0.860,-1.050);
+\draw[line width=.7pt,c-now] (7.740,-.28)--(7.740,-1.050);
+\node[draw=c-read,fill=white,rounded corners=.5mm,font=\footnotesize,inner sep=1.4pt](s2) at (12.040,-.62){$\sigma_1$};
+\draw[line width=.7pt,c-read] (12.040,-.28)--(s2);
+\draw[line width=.7pt,c-read] (s2)--(12.040,-1.050);
+\draw[line width=.9pt,-{Stealth[length=1.8mm]},c-mute] (0,-1.050)--(p);
+\end{tikzpicture}\end{adjustbox}%

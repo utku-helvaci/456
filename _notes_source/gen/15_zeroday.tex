@@ -1,0 +1,7 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+
+\draw[draw=none,fill=c-badbg] (3.6,-.16) rectangle (12.4,.16);
+\draw[line width=1.2pt,draw=c-mute!60,-{Stealth[length=2.4mm]}] (0,0)--(16.6,0);
+\foreach \x/\c/\t in {1.3/c-head/software is sold\\with an unknown hole,5.0/c-bad/an attacker\\finds the hole,8.6/c-bad/first attacks:\\\textbf{day zero},12.4/c-good/the maker sends\\an update (patch),15.4/c-good/you install it:\\safe again}{
+  \fill[\c] (\x,0)circle(.1);\node[small,anchor=south] at (\x,.2){\t};}
+\node[small,anchor=north,text=c-bad] at (8.0,-.2){no update and no signature exist: nobody is protected};\end{tikzpicture}\end{adjustbox}%

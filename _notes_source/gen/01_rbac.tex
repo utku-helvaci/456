@@ -1,0 +1,23 @@
+\begin{steps}{3}
+\step{1. Rights belong to \emph{roles}}{{\footnotesize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}@{}lccc@{}@{}}\toprule
+\textbf{Role} & \textbf{File 1} & \textbf{File 2} & \textbf{File 3}\\
+\midrule
+TA & r,\,w,\,x & r,\,x & ---\\
+Student & r & r & ---\\
+\bottomrule
+\end{tabular}}\capt{Written once by the administrator.}}
+\step{2. People get roles}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){Alice};
+\pic at (0,-1.25){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-1.67){Bob};
+\node[tag=c-extra] (t) at (3.2,.1){TA};\node[tag=c-extra] (s) at (3.2,-1.15){Student};\draw[msg] (.5,.1)--(t.west);\draw[msg] (.5,-.1)--(s.north west);\draw[msg] (.5,-1.2)--(s.west);
+\end{tikzpicture}\end{adjustbox}\capt{Alice has two roles. Alice can also write File 3: a right of Alice alone.}}
+\step{3. A person has the \textbf{union}}{{\footnotesize\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}@{}lccc@{}@{}}\toprule
+\textbf{Person} & \textbf{File 1} & \textbf{File 2} & \textbf{File 3}\\
+\midrule
+Alice & r,\,w,\,x & r,\,x & w\\
+Bob & r & r & ---\\
+\bottomrule
+\end{tabular}}\capt{Union = everything that at least one role allows. In the role Student only, Alice can just read File 1.}}
+\end{steps}%

@@ -1,0 +1,20 @@
+\begin{steps}{4}
+\step{1. Mallory buys}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){Mallory};
+\pic at (2.6,0){phone};\draw[msg] (.5,.05)--node[small,above]{100 \$}(2.2,.05);
+\end{tikzpicture}\end{adjustbox}\capt{A cell phone, paid with a paper cheque.}}
+\step{2. Mallory signs}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-head};
+\node[who,text=c-head,anchor=north] at (0,-0.42){Mallory};
+\draw[msg] (.5,.05)--(1.3,.05);\pic at (1.9,.05){cert};
+\end{tikzpicture}\end{adjustbox}\capt{With a pen.}}
+\step{3. Mallory denies}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){person=c-bad};
+\node[who,text=c-bad,anchor=north] at (0,-0.42){Mallory};
+\node[tag=c-bad,anchor=west] at (.5,.1){``not my signature!''};
+\end{tikzpicture}\end{adjustbox}\capt{This is \bad{repudiation}.}}
+\step{4. The bank pays anyway}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){bank};\pic at (1.4,.0){cert};\draw[msgok] (2.0,.05)--(2.8,.05);\node[small,anchor=west] at (2.85,.05){100 \$};\path (0,-.75);
+\end{tikzpicture}\end{adjustbox}\capt{The signature is the proof: \good{nonrepudiation}.}}
+\end{steps}%

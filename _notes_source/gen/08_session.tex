@@ -1,0 +1,30 @@
+\begin{steps}{3}
+\step[raster multicolumn=2]{1. The keys of the server}{\small $N=55=11\cdot5$, $\varphi(N)=40$\\[1mm]{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}rrrr@{\hspace{6mm}}c@{}rrl@{}}\toprule
+\textbf{$q$} & \textbf{$m$} & \textbf{$b$} & \textbf{$r$} &  & \textbf{$t_1$} & \textbf{$t_2$} & \textbf{$t_3=t_1-q\cdot t_2$}\\
+\midrule
+5 & 40 & 7 & 5 &  & $0$ & $1$ & $0-5\cdot1=-5$\\
+1 & 7 & 5 & 2 &  & $1$ & $-5$ & $1-1\cdot(-5)=6$\\
+2 & 5 & 2 & 1 &  & $-5$ & $6$ & $-5-2\cdot6=-17$\\
+2 & 2 & \good{1} & 0 &  & $6$ & \colorbox{c-goodbg}{$\mathbf{-17}$} & $6-2\cdot(-17)=40$\\
+\bottomrule
+\end{tabular}}\\[1mm]$-17\bmod40=\mathbf{23}$. Check: $7\cdot23=161=4\cdot40+1$ \good{ok}\\[.5mm]\textbf{7 = private key of S,\enspace 23 = public key of S}}
+\step{2. C takes a random $K=12$}{\small $0<K<55$\\[1mm]C has the public key 23 from the certificate of S.\\[1mm]The CA signed the certificate, C checked it.}
+\step{3. C locks $K$ with the \rd{public} key}{{\footnotesize $23=16+4+2+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$12^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{12}$}\\
+$12^{2}$ & $=$ & $12^2=144$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{34}$}\\
+$12^{4}$ & $=$ & $34^2=1156$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{1}$}\\
+$12^{8}$ & $=$ & $1^2$ & $\to$ & $1$\\
+$12^{16}$ & $=$ & $1^2$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{1}$}\\
+\end{tabular}}\\[.8mm]$12\cdot34=408\to23$\\$23\cdot1=23$\\$23\cdot1=23$\\[.8mm]$12^{23}\bmod 55=$ \colorbox{c-goodbg}{$\mathbf{23}$}}}
+\step{4. The message on the wire}{\vspace{3mm}\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {pc=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {C};
+\pic at (3.40,0) {server=c-head};
+\node[who,text=c-head,anchor=north] at (3.40,-0.42) {S};
+\draw[msg] (0.62,0.12)--(2.78,0.12);
+\node[small,anchor=south] at (1.70,0.14) {$K'=\mathbf{23}$};
+\end{tikzpicture}\end{adjustbox}\capt{Who listens sees 23, but does not know the private key 7.}}
+\step{5. S opens it with the \bad{private} key}{{\footnotesize $7=4+2+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$23^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{23}$}\\
+$23^{2}$ & $=$ & $23^2=529$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{34}$}\\
+$23^{4}$ & $=$ & $34^2=1156$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{1}$}\\
+\end{tabular}}\\[.8mm]$23\cdot34=782\to12$\\$12\cdot1=12$\\[.8mm]$23^{7}\bmod 55=$ \colorbox{c-goodbg}{$\mathbf{12}$}\enspace$=K$ \good{ok}}}
+\end{steps}%

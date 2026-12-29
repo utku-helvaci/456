@@ -1,0 +1,89 @@
+\begin{steps}{3}
+\step{1. The client asks its ISP server}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic[scale=.85] at (0,0){pc=c-head};
+\node[tiny,text=c-head] at (0,-0.47){client};
+\pic[scale=.85] at (2.15,0){server=c-head};
+\node[tiny,text=c-head] at (2.15,-0.47){ISP server};
+\pic[scale=.85] at (4.35,1.0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,1.0){root};
+\pic[scale=.85] at (4.35,0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,0){com};
+\pic[scale=.85] at (4.35,-1.0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,-1.0){example.com};
+\draw[msg] (0.42,0.30)--(1.73,0.30);
+\path (-.45,-1.6) rectangle (6.2,1.45);
+\end{tikzpicture}\end{adjustbox}\capt{``www.example.com?'' The answer is not in the cache.}}
+\step{2. The ISP server asks the root}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic[scale=.85] at (0,0){pc=c-dim};
+\node[tiny,text=c-dim] at (0,-0.47){client};
+\pic[scale=.85] at (2.15,0){server=c-head};
+\node[tiny,text=c-head] at (2.15,-0.47){ISP server};
+\pic[scale=.85] at (4.35,1.0){server=c-head};
+\node[tiny,text=c-head,anchor=west] at (4.71,1.0){root};
+\pic[scale=.85] at (4.35,0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,0){com};
+\pic[scale=.85] at (4.35,-1.0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,-1.0){example.com};
+\draw[msg] (2.57,0.08)--(3.93,1.08);
+\draw[msgread] (3.93,0.88)--(2.57,-0.12);
+\path (-.45,-1.6) rectangle (6.2,1.45);
+\end{tikzpicture}\end{adjustbox}\capt{Answer: ``Try the \textbf{com} name server.''}}
+\step{3. It asks com}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic[scale=.85] at (0,0){pc=c-dim};
+\node[tiny,text=c-dim] at (0,-0.47){client};
+\pic[scale=.85] at (2.15,0){server=c-head};
+\node[tiny,text=c-head] at (2.15,-0.47){ISP server};
+\pic[scale=.85] at (4.35,1.0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,1.0){root};
+\pic[scale=.85] at (4.35,0){server=c-head};
+\node[tiny,text=c-head,anchor=west] at (4.71,0){com};
+\pic[scale=.85] at (4.35,-1.0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,-1.0){example.com};
+\draw[msg] (2.57,0.10)--(3.93,0.10);
+\draw[msgread] (3.93,-0.12)--(2.57,-0.12);
+\path (-.45,-1.6) rectangle (6.2,1.45);
+\end{tikzpicture}\end{adjustbox}\capt{Answer: ``Try the \textbf{example.com} name server.''}}
+\step{4. It asks example.com}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic[scale=.85] at (0,0){pc=c-dim};
+\node[tiny,text=c-dim] at (0,-0.47){client};
+\pic[scale=.85] at (2.15,0){server=c-head};
+\node[tiny,text=c-head] at (2.15,-0.47){ISP server};
+\pic[scale=.85] at (4.35,1.0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,1.0){root};
+\pic[scale=.85] at (4.35,0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,0){com};
+\pic[scale=.85] at (4.35,-1.0){server=c-head};
+\node[tiny,text=c-head,anchor=west] at (4.71,-1.0){example.com};
+\draw[msg] (2.57,0.12)--(3.93,-0.88);
+\draw[msgok] (3.93,-1.08)--(2.57,-0.08);
+\path (-.45,-1.6) rectangle (6.2,1.45);
+\end{tikzpicture}\end{adjustbox}\capt{Answer: \good{208.77.188.166}. This server is \textbf{authoritative}: it is responsible for the name.}}
+\step{5. The client gets the answer}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic[scale=.85] at (0,0){pc=c-head};
+\node[tiny,text=c-head] at (0,-0.47){client};
+\pic[scale=.85] at (2.15,0){server=c-head};
+\node[tiny,text=c-head] at (2.15,-0.47){ISP server};
+\pic[scale=.85] at (4.35,1.0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,1.0){root};
+\pic[scale=.85] at (4.35,0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,0){com};
+\pic[scale=.85] at (4.35,-1.0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,-1.0){example.com};
+\draw[msgok] (1.73,0.30)--(0.42,0.30);
+\path (-.45,-1.6) rectangle (6.2,1.45);
+\end{tikzpicture}\end{adjustbox}\capt{\good{208.77.188.166}}}
+\step{6. Both keep it in the \textbf{cache}}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic[scale=.85] at (0,0){pc=c-head};
+\node[tiny,text=c-head] at (0,-0.47){client};
+\pic[scale=.85] at (2.15,0){server=c-head};
+\node[tiny,text=c-head] at (2.15,-0.47){ISP server};
+\pic[scale=.85] at (4.35,1.0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,1.0){root};
+\pic[scale=.85] at (4.35,0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,0){com};
+\pic[scale=.85] at (4.35,-1.0){server=c-dim};
+\node[tiny,text=c-dim,anchor=west] at (4.71,-1.0){example.com};
+\node[tag=c-good,font=\scriptsize] at (1.1,.95){www.example.com $\to$ 208.77.188.166};\draw[wire] (.3,.68)--(.1,.42) (1.9,.68)--(2.1,.4);
+\path (-.45,-1.6) rectangle (6.2,1.45);
+\end{tikzpicture}\end{adjustbox}\capt{For a limited time (TTL). The next question is answered at once.}}
+\end{steps}%

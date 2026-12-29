@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 · Finite fields and polynomials – CMPE455 notes</title>
+<meta name="description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Final exam topic. Finite fields and polynomials: The math inside AES and elliptic curves: GF(p), long division, GF(2³), bytes, inverses.">
+<meta property="og:title" content="11 · Finite fields and polynomials – CMPE455 notes">
+<meta property="og:description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Final exam topic. Finite fields and polynomials: The math inside AES and elliptic curves: GF(p), long division, GF(2³), bytes, inverses.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%237ddc9a' stroke-width='5'/%3E%3Crect x='14' y='29' width='36' height='24' rx='5' fill='white'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23e07a00'/%3E%3Cpath d='M32 40v7' stroke='%23e07a00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="badge fin">FINAL EXAM</span><span class="title">11 · Finite fields and polynomials</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../11_Finite_Fields/11_Finite_Fields_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>11 · Finite fields and polynomials</h1>
+  <p><span class="badge fin">FINAL EXAM</span> 15 pages. On a phone, turn it sideways or pinch to zoom.</p>
+  <p class="remark"><strong>Is this in the final?</strong> It has no line of its own in the exam list. But AES is in the list, and question 4 of the final problem session asks one calculation with polynomials. Elliptic curves need it too.</p>
+
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="section"><a href="#part-1"><span class="n">Groups, rings and fields</span><span class="p">1</span></a></li>
+    <li class="problem"><a href="#problem-11-1"><span class="n">11.1 Permutations are a group, but not abelian</span><span class="p">2</span></a></li>
+    <li class="section"><a href="#part-2"><span class="n">The field GF(p): calculate&nbsp;mod&nbsp;a prime number</span><span class="p">2</span></a></li>
+    <li class="subsection"><a href="#sub-1"><span class="n">The inverse with the extended Euclidean algorithm</span><span class="p">2</span></a></li>
+    <li class="problem"><a href="#problem-11-2"><span class="n">11.2 550⁻¹&nbsp;mod&nbsp;1759</span><span class="p">3</span></a></li>
+    <li class="problem"><a href="#problem-11-3"><span class="n">11.3 20⁻¹&nbsp;mod&nbsp;73 with both tables</span><span class="p">3</span></a></li>
+    <li class="problem"><a href="#problem-11-4"><span class="n">11.4 123⁻¹&nbsp;mod&nbsp;321</span><span class="p">3</span></a></li>
+    <li class="section"><a href="#part-3"><span class="n">Polynomials</span><span class="p">4</span></a></li>
+    <li class="problem"><a href="#problem-11-5"><span class="n">11.5 Kind 1: f(x)&nbsp;=&nbsp;x³+x²+2 and g(x)&nbsp;=&nbsp;x²−x+1</span><span class="p">4</span></a></li>
+    <li class="problem"><a href="#problem-11-6"><span class="n">11.6 Kind 2 over GF(2): f(x)&nbsp;=&nbsp;x⁷+x⁵+x⁴+x³+x+1 and g(x)&nbsp;=&nbsp;x³+x+1</span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-11-7"><span class="n">11.7 Kind 3: (x²+3x+1)(x⁴−2x³+2)&nbsp;mod&nbsp;(x⁵+2x+1) over Z₆ <span class="pill">Final session 2026, Q4</span></span><span class="p">5</span></a></li>
+    <li class="subsection"><a href="#sub-2"><span class="n">Irreducible polynomials</span><span class="p">6</span></a></li>
+    <li class="problem"><a href="#problem-11-8"><span class="n">11.8 Reducible or irreducible?</span><span class="p">6</span></a></li>
+    <li class="problem"><a href="#problem-11-9"><span class="n">11.9 gcd of x⁶+x⁵+x⁴+x³+x²+x+1 and x⁴+x²+x+1 over GF(2)</span><span class="p">6</span></a></li>
+    <li class="section"><a href="#part-4"><span class="n">The fields GF(2ⁿ)</span><span class="p">7</span></a></li>
+    <li class="problem"><a href="#problem-11-10"><span class="n">11.10 Add in GF(2³)</span><span class="p">7</span></a></li>
+    <li class="problem"><a href="#problem-11-11"><span class="n">11.11 Multiply in GF(2³) with m(x)&nbsp;=&nbsp;x³+x+1</span><span class="p">7</span></a></li>
+    <li class="problem"><a href="#problem-11-12"><span class="n">11.12 The inverse of 4 in GF(2³) with the extended Euclidean algorithm</span><span class="p">8</span></a></li>
+    <li class="problem"><a href="#problem-11-13"><span class="n">11.13 Show that 2⊗5&nbsp;=&nbsp;1 in GF(2³). Find 5⁻¹ with Euclid</span><span class="p">9</span></a></li>
+    <li class="section"><a href="#part-5"><span class="n">GF(2⁸): the field of bytes (used in AES)</span><span class="p">9</span></a></li>
+    <li class="problem"><a href="#problem-11-14"><span class="n">11.14 Add: {57}⊕{83}</span><span class="p">9</span></a></li>
+    <li class="subsection"><a href="#sub-3"><span class="n">Multiply by x: shift to the left</span><span class="p">10</span></a></li>
+    <li class="problem"><a href="#problem-11-15"><span class="n">11.15 {26}⊗{9E}: with polynomials</span><span class="p">10</span></a></li>
+    <li class="problem"><a href="#problem-11-16"><span class="n">11.16 The same with shifts</span><span class="p">10</span></a></li>
+    <li class="problem"><a href="#problem-11-17"><span class="n">11.17 {5A}⊗{7B} <span class="pill">Midterm 2022, Q4</span></span><span class="p">11</span></a></li>
+    <li class="problem"><a href="#problem-11-18"><span class="n">11.18 The inverse of x⁶+x²+1&nbsp;=&nbsp;{45} <span class="pill">Final 2018, Q8</span></span><span class="p">12</span></a></li>
+    <li class="problem"><a href="#problem-11-19"><span class="n">11.19 The inverse of x⁷+x+1&nbsp;=&nbsp;{83}</span><span class="p">13</span></a></li>
+    <li class="section"><a href="#part-6"><span class="n">Exam questions</span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-11-1"><span class="n">What is a group? What is a field? What are identity element, additive inverse, multiplicative inverse? What are the associative, the commutative and the distributive law?</span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-11-2"><span class="n">What is Zₙ? Is (Z₁₀,+,·) a field? Is (Z₇,+,·) a field?</span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-11-3"><span class="n">What is GF(p)? What is GF(pⁿ)?</span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-11-4"><span class="n">Polynomial arithmetic, monic polynomial. Find (x²+3x+1)(x⁴−2x³+2)&nbsp;mod&nbsp;(x⁵+2x+1) over Z₆.</span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-11-5"><span class="n">In GF(2³) with x³+x+1: prove that the inverse of 4 is 7.</span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-11-6"><span class="n">Use the extended Euclidean algorithm to calculate (x⁶+x²+1)⁻¹ in GF(2⁸) with m(x)&nbsp;=&nbsp;x⁸+x⁴+x³+x+1. Check by multiplication.</span><span class="p">14</span></a></li>
+    <li class="qa"><a href="#question-11-7"><span class="n">In GF(2⁸) with m(x)&nbsp;=&nbsp;x⁸+x⁴+x³+x+1 calculate {5a}·{7b}. Show your calculations.</span><span class="p">14</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>this step; a message on its way</li>
+    <li><span class="sw old"></span>a value we read; a public key</li>
+    <li><span class="sw good"></span>the answer; right, allowed</li>
+    <li><span class="sw bad"></span>wrong; an attacker; a private key</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/11-finite-fields/p01.webp" width="1401" height="1499" alt="Page 1 of 15: Groups, rings and fields" decoding="async"><span class="t" id="part-1" style="top:30.00%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/11-finite-fields/p02.webp" width="1401" height="1851" alt="Page 2 of 15: Problem 11.1 Permutations are a group, but not abelian; The field GF(p): calculate mod a prime number; The inverse with the extended Euclidean algorithm" loading="lazy" decoding="async"><span class="t" id="problem-11-1" style="top:0.59%"></span><span class="t" id="part-2" style="top:36.45%"></span><span class="t" id="sub-1" style="top:77.95%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/11-finite-fields/p03.webp" width="1401" height="1629" alt="Page 3 of 15: Problem 11.2 550⁻¹ mod 1759; Problem 11.3 20⁻¹ mod 73 with both tables; Problem 11.4 123⁻¹ mod 321" loading="lazy" decoding="async"><span class="t" id="problem-11-2" style="top:0.67%"></span><span class="t" id="problem-11-3" style="top:27.30%"></span><span class="t" id="problem-11-4" style="top:63.22%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/11-finite-fields/p04.webp" width="1401" height="1778" alt="Page 4 of 15: Polynomials; Problem 11.5 Kind 1: f(x) = x³+x²+2 and g(x) = x²−x+1" loading="lazy" decoding="async"><span class="t" id="part-3" style="top:0.62%"></span><span class="t" id="problem-11-5" style="top:40.87%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/11-finite-fields/p05.webp" width="1401" height="1767" alt="Page 5 of 15: Problem 11.6 Kind 2 over GF(2): f(x) = x⁷+x⁵+x⁴+x³+x+1 and g(x) = x³+x+1; Problem 11.7 Kind 3: (x²+3x+1)(x⁴−2x³+2) mod (x⁵+2x+1) over Z₆" loading="lazy" decoding="async"><span class="t" id="problem-11-6" style="top:0.62%"></span><span class="t" id="problem-11-7" style="top:41.88%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/11-finite-fields/p06.webp" width="1401" height="1589" alt="Page 6 of 15: Irreducible polynomials; Problem 11.8 Reducible or irreducible?; Problem 11.9 gcd of x⁶+x⁵+x⁴+x³+x²+x+1 and x⁴+x²+x+1 over GF(2)" loading="lazy" decoding="async"><span class="t" id="sub-2" style="top:0.35%"></span><span class="t" id="problem-11-8" style="top:13.54%"></span><span class="t" id="problem-11-9" style="top:44.75%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/11-finite-fields/p07.webp" width="1401" height="1656" alt="Page 7 of 15: The fields GF(2ⁿ); Problem 11.10 Add in GF(2³); Problem 11.11 Multiply in GF(2³) with m(x) = x³+x+1" loading="lazy" decoding="async"><span class="t" id="part-4" style="top:0.66%"></span><span class="t" id="problem-11-10" style="top:40.49%"></span><span class="t" id="problem-11-11" style="top:64.36%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/11-finite-fields/p08.webp" width="1401" height="1350" alt="Page 8 of 15: Problem 11.12 The inverse of 4 in GF(2³) with the extended Euclidean algorithm" loading="lazy" decoding="async"><span class="t" id="problem-11-12" style="top:30.17%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/11-finite-fields/p09.webp" width="1401" height="1613" alt="Page 9 of 15: Problem 11.13 Show that 2⊗5 = 1 in GF(2³). Find 5⁻¹ with Euclid; GF(2⁸): the field of bytes (used in AES); Problem 11.14 Add: {57}⊕{83}" loading="lazy" decoding="async"><span class="t" id="problem-11-13" style="top:0.68%"></span><span class="t" id="part-5" style="top:48.44%"></span><span class="t" id="problem-11-14" style="top:79.66%"></span></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/11-finite-fields/p10.webp" width="1401" height="1724" alt="Page 10 of 15: Multiply by x: shift to the left; Problem 11.15 {26}⊗{9E}: with polynomials; Problem 11.16 The same with shifts" loading="lazy" decoding="async"><span class="t" id="sub-3" style="top:0.32%"></span><span class="t" id="problem-11-15" style="top:19.92%"></span><span class="t" id="problem-11-16" style="top:64.51%"></span></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/11-finite-fields/p11.webp" width="1401" height="975" alt="Page 11 of 15: Problem 11.17 {5A}⊗{7B}" loading="lazy" decoding="async"><span class="t" id="problem-11-17" style="top:1.13%"></span></div><span class="no" aria-hidden="true">11</span></div>
+  <div class="pg" id="p12"><div class="im"><img src="img/11-finite-fields/p12.webp" width="1401" height="1105" alt="Page 12 of 15: Problem 11.18 The inverse of x⁶+x²+1 = {45}" loading="lazy" decoding="async"><span class="t" id="problem-11-18" style="top:0.99%"></span></div><span class="no" aria-hidden="true">12</span></div>
+  <div class="pg" id="p13"><div class="im"><img src="img/11-finite-fields/p13.webp" width="1401" height="1488" alt="Page 13 of 15: Problem 11.19 The inverse of x⁷+x+1 = {83}" loading="lazy" decoding="async"><span class="t" id="problem-11-19" style="top:0.74%"></span></div><span class="no" aria-hidden="true">13</span></div>
+  <div class="pg" id="p14"><div class="im"><img src="img/11-finite-fields/p14.webp" width="1401" height="1843" alt="Page 14 of 15: Exam questions; What is a group? What is a field? What are identity element, additive inverse, multiplicative inverse? What are the associative, the commutative and the distributive law?; What is Zₙ? Is (Z₁₀,+,·) a field? Is (Z₇,+,·) a field?; What is GF(p)? What is GF(pⁿ)?; Polynomial arithmetic, monic polynomial. Find (x²+3x+1)(x⁴−2x³+2) mod (x⁵+2x+1) over Z₆.; In GF(2³) with x³+x+1: prove that the inverse of 4 is 7.; Use the extended Euclidean algorithm to calculate (x⁶+x²+1)⁻¹ in GF(2⁸) with m(x) = x⁸+x⁴+x³+x+1. Check by multiplication.; In GF(2⁸) with m(x) = x⁸+x⁴+x³+x+1 calculate {5a}·{7b}. Show your calculations." loading="lazy" decoding="async"><span class="t" id="part-6" style="top:0.60%"></span><span class="t" id="question-11-1" style="top:3.81%"></span><span class="t" id="question-11-2" style="top:21.94%"></span><span class="t" id="question-11-3" style="top:45.80%"></span><span class="t" id="question-11-4" style="top:56.95%"></span><span class="t" id="question-11-5" style="top:68.16%"></span><span class="t" id="question-11-6" style="top:77.91%"></span><span class="t" id="question-11-7" style="top:87.38%"></span></div><span class="no" aria-hidden="true">14</span></div>
+  <div class="pg" id="p15"><div class="im"><img src="img/11-finite-fields/p15.webp" width="1401" height="912" alt="Page 15 of 15" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">15</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="10-network-2.html"><small>‹ Previous</small>10 · Network Security 2: DNS and <span class="nb">Wi-Fi</span></a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="12-aes.html"><small>Next ›</small>12 · Advanced Encryption Standard (AES)</a>
+</nav>
+</body>
+</html>

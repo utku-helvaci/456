@@ -1,0 +1,12 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[draw=c-now,fill=c-nowbg,rounded corners=.8mm,minimum width=1.35cm,minimum height=.85cm,font=\small](h0) at (0.00,0){$H_{MD5}$};
+\node[tag=c-read](y0) at (0.00,1.25){$Y_0$};\draw[msgread] (y0)--node[tiny,right]{512}(h0);
+\node[draw=c-now,fill=c-nowbg,rounded corners=.8mm,minimum width=1.35cm,minimum height=.85cm,font=\small](h1) at (3.30,0){$H_{MD5}$};
+\node[tag=c-read](y1) at (3.30,1.25){$Y_1$};\draw[msgread] (y1)--node[tiny,right]{512}(h1);
+\node[draw=c-now,fill=c-nowbg,rounded corners=.8mm,minimum width=1.35cm,minimum height=.85cm,font=\small](h2) at (6.60,0){$H_{MD5}$};
+\node[tag=c-read](y2) at (6.60,1.25){\dots};\draw[msgread] (y2)--node[tiny,right]{512}(h2);
+\node[draw=c-now,fill=c-nowbg,rounded corners=.8mm,minimum width=1.35cm,minimum height=.85cm,font=\small](h3) at (9.90,0){$H_{MD5}$};
+\node[tag=c-read](y3) at (9.90,1.25){$Y_{L-1}$};\draw[msgread] (y3)--node[tiny,right]{512}(h3);
+\node[tag=c-line](iv) at (-2.4,0){IV};\draw[msgold] (iv)--node[tiny,above]{128}(h0);\draw[msgold] (h0)--node[tiny,above]{$CV_1$}(h1);\draw[msgold] (h1)--node[tiny,above]{$CV_2$}(h2);\draw[msgold] (h2)--node[tiny,above]{$CV_{L-1}$}(h3);
+\node[tag=c-good](d) at (12.9,0){digest: 128 bits};\draw[msgok] (h3)--(d);
+\end{tikzpicture}\end{adjustbox}%

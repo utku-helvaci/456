@@ -1,0 +1,21 @@
+\begin{steps}{12}
+\step[raster multicolumn=4]{1. The numbers}{\small $N=7\cdot13=\mathbf{91}$\\[1.2mm]$\varphi(N)=6\cdot12=\mathbf{72}$\\[1.2mm]choose $e=\mathbf{5}$:\\$\gcd(5,72)=1$ \good{ok}}
+\step[raster multicolumn=8]{2. $d=5^{-1}\bmod72$ with extended Euclid}{{\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}rrrr@{\hspace{6mm}}c@{}rrl@{}}\toprule
+\textbf{$q$} & \textbf{$m$} & \textbf{$b$} & \textbf{$r$} &  & \textbf{$t_1$} & \textbf{$t_2$} & \textbf{$t_3=t_1-q\cdot t_2$}\\
+\midrule
+14 & 72 & 5 & 2 &  & $0$ & $1$ & $0-14\cdot1=-14$\\
+2 & 5 & 2 & 1 &  & $1$ & $-14$ & $1-2\cdot(-14)=29$\\
+2 & 2 & \good{1} & 0 &  & $-14$ & \colorbox{c-goodbg}{$\mathbf{29}$} & $-14-2\cdot29=-72$\\
+\bottomrule
+\end{tabular}}\\[1mm]$d=\mathbf{29}$.\enspace Check: $5\cdot29=145=2\cdot72+1$ \good{ok}\\[.8mm]\rd{public key $\mathbf{(5,91)}$},\enspace \bad{private key $\mathbf{(29,91)}$}}
+\step[raster multicolumn=6]{3. Encrypt $M=2$ with the \rd{public} key}{{\footnotesize $5=4+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$2^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{2}$}\\
+$2^{2}$ & $=$ & $2^2$ & $\to$ & $4$\\
+$2^{4}$ & $=$ & $4^2$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{16}$}\\
+\end{tabular}}\\[.8mm]$2\cdot16=32$\\[.8mm]$2^{5}\bmod 91=$ \colorbox{c-goodbg}{$\mathbf{32}$}}}
+\step[raster multicolumn=6]{4. Decrypt $C=32$ with the \bad{private} key}{{\footnotesize $29=16+8+4+1$\\[.6mm]{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}r@{\,}c@{\,}l@{\;}c@{\;}r@{}}$32^{1}$ & $=$ &  &  & \colorbox{c-goodbg}{$\mathbf{32}$}\\
+$32^{2}$ & $=$ & $32^2=1024$ & $\to$ & $23$\\
+$32^{4}$ & $=$ & $23^2=529$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{74}$}\\
+$32^{8}$ & $=$ & $74^2=5476$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{16}$}\\
+$32^{16}$ & $=$ & $16^2=256$ & $\to$ & \colorbox{c-goodbg}{$\mathbf{74}$}\\
+\end{tabular}}\\[.8mm]$32\cdot74=2368\to2$\\$2\cdot16=32$\\$32\cdot74=2368\to2$\\[.8mm]$32^{29}\bmod 91=$ \colorbox{c-goodbg}{$\mathbf{2}$}}}
+\end{steps}%

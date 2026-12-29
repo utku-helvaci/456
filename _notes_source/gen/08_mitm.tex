@@ -1,0 +1,83 @@
+\begin{steps}{2}
+\step{1. Darth prepares two keys}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Alice};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $X_A$, $Y_A$};
+\pic at (2.75,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.75,-0.42) {Darth};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.75,-0.95){\strut $X_{D1}$, $Y_{D1}$};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.75,-1.47){\strut $X_{D2}$, $Y_{D2}$};
+\pic at (5.50,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (5.50,-0.42) {Bob};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-0.95){\strut $X_B$, $Y_B$};
+\end{tikzpicture}\end{adjustbox}}
+\step{2--3. Darth catches $Y_A$ and sends $Y_{D1}$}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Alice};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $X_A$};
+\pic at (2.75,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.75,-0.42) {Darth};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.75,-0.95){\strut $K_2=(Y_A)^{X_{D2}}$};
+\pic at (5.50,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (5.50,-0.42) {Bob};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-0.95){\strut $Y_{D1}$};
+\draw[msg] (0.62,0.12)--(2.13,0.12);
+\node[small,anchor=south] at (1.38,0.14) {$Y_A$};
+\draw[msgbad] (3.37,0.12)--(4.88,0.12);
+\node[small,anchor=south] at (4.12,0.14) {$Y_{D1}$};
+\end{tikzpicture}\end{adjustbox}}
+\step{4. Bob computes a key}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Alice};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $X_A$};
+\pic at (2.75,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.75,-0.42) {Darth};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.75,-0.95){\strut $K_2$};
+\pic at (5.50,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (5.50,-0.42) {Bob};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-0.95){\strut $K_1=(Y_{D1})^{X_B}$};
+\end{tikzpicture}\end{adjustbox}\capt{Bob thinks that $Y_{D1}$ came from Alice.}}
+\step{5--6. Darth catches $Y_B$ and sends $Y_{D2}$}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Alice};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $Y_{D2}$};
+\pic at (2.75,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.75,-0.42) {Darth};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.75,-0.95){\strut $K_1=(Y_B)^{X_{D1}}$};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.75,-1.47){\strut $K_2$};
+\pic at (5.50,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (5.50,-0.42) {Bob};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-0.95){\strut $K_1$};
+\draw[msg] (4.88,0.12)--(3.37,0.12);
+\node[small,anchor=south] at (4.12,0.14) {$Y_B$};
+\draw[msgbad] (2.13,0.12)--(0.62,0.12);
+\node[small,anchor=south] at (1.38,0.14) {$Y_{D2}$};
+\end{tikzpicture}\end{adjustbox}}
+\step{7. Alice computes a key}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Alice};
+\node[draw=c-now,fill=c-nowbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $K_2=(Y_{D2})^{X_A}$};
+\pic at (2.75,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.75,-0.42) {Darth};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.75,-0.95){\strut $K_1$ and $K_2$};
+\pic at (5.50,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (5.50,-0.42) {Bob};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-0.95){\strut $K_1$};
+\end{tikzpicture}\end{adjustbox}\capt{Alice and Bob have \bad{different} keys. Darth has both.}}
+\step{Later: Darth reads everything}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0.00,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (0.00,-0.42) {Alice};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (0.00,-0.95){\strut $K_2$};
+\pic at (2.75,0) {evil=c-bad};
+\node[who,text=c-bad,anchor=north] at (2.75,-0.42) {Darth};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.75,-0.95){\strut reads $M$};
+\node[draw=c-bad,fill=c-badbg,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (2.75,-1.47){\strut may send $M'$};
+\pic at (5.50,0) {person=c-head};
+\node[who,text=c-head,anchor=north] at (5.50,-0.42) {Bob};
+\node[draw=c-line,fill=white,line width=.6pt,rounded corners=.5mm,font=\footnotesize,inner xsep=1.3mm,inner ysep=.9mm,align=center,anchor=north] at (5.50,-0.95){\strut $K_1$};
+\draw[msg] (0.62,0.12)--(2.13,0.12);
+\node[small,anchor=south] at (1.38,0.14) {$E(K_2,M)$};
+\draw[msgbad] (3.37,0.12)--(4.88,0.12);
+\node[small,anchor=south] at (4.12,0.14) {$E(K_1,M')$};
+\end{tikzpicture}\end{adjustbox}}
+\end{steps}%

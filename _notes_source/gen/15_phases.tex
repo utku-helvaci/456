@@ -1,0 +1,14 @@
+\begin{steps}{4}
+\step{1. Dormant phase}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){bug=c-dim};\node[small,anchor=west,text=c-mute] at (.4,.22){z z z};
+\end{tikzpicture}\end{adjustbox}\capt{The virus only exists. It hides.}}
+\step{2. Propagation phase}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){bug};\draw[msgbad] (.45,.1)--(1.1,.35);\draw[msgbad] (.45,-.1)--(1.1,-.35);\pic[scale=.75] at (1.5,.4){bug};\pic[scale=.75] at (1.5,-.4){bug};
+\end{tikzpicture}\end{adjustbox}\capt{It copies itself into new files on new systems.}}
+\step{3. Triggering phase}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){clock};\node[small,anchor=west] at (.4,0){Friday the 13th?};
+\end{tikzpicture}\end{adjustbox}\capt{A condition becomes true.}}
+\step{4. Action phase}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){bug};\draw[msgbad] (.45,0)--(1.1,0);\pic at (1.55,0){doc=c-bad};\draw[c-bad,line width=1.2pt] (1.25,-.35)--(1.85,.35);
+\end{tikzpicture}\end{adjustbox}\capt{It does its work, the \textbf{payload}: a silly picture, or deleted files.}}
+\end{steps}%

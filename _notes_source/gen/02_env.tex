@@ -1,0 +1,11 @@
+\begin{steps}{3}
+\step{Electricity}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\draw[line width=1.4pt,draw=c-now] (.9,.4)--(.72,.05)--(.98,.05)--(.8,-.3);
+\end{tikzpicture}\end{adjustbox}\capt{The computer needs steady power \textbf{without a break}.}}
+\step{Temperature}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc=c-bad};\node[tag=c-bad,anchor=west] at (.65,.05){too hot};
+\end{tikzpicture}\end{adjustbox}\capt{Chips break when they are much hotter than allowed.}}
+\step{Water: limited conductance}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\pic at (0,0){pc};\foreach\x in{.8,1.0,1.2}{\draw[line width=1.1pt,draw=c-read] (\x,.32)--(\x-.1,0);}\draw[line width=1.1pt,draw=c-read,decorate,decoration={snake,amplitude=.5mm,segment length=2.4mm}] (.55,-.28)--(1.5,-.28);
+\end{tikzpicture}\end{adjustbox}\capt{Water connects parts that must stay apart: \textbf{short circuit}. Protect from floods (and from spaghetti water).}}
+\end{steps}%

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 · Authentication procedures – CMPE455 notes</title>
+<meta name="description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Final exam topic. Authentication procedures: Passwords with and without protection, one-, two- and three-way authentication, one-time passwords.">
+<meta property="og:title" content="14 · Authentication procedures – CMPE455 notes">
+<meta property="og:description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Final exam topic. Authentication procedures: Passwords with and without protection, one-, two- and three-way authentication, one-time passwords.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%237ddc9a' stroke-width='5'/%3E%3Crect x='14' y='29' width='36' height='24' rx='5' fill='white'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23e07a00'/%3E%3Cpath d='M32 40v7' stroke='%23e07a00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="badge fin">FINAL EXAM</span><span class="title">14 · Authentication procedures</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../14_Authentication/14_Authentication_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>14 · Authentication procedures</h1>
+  <p><span class="badge fin">FINAL EXAM</span> 14 pages. On a phone, turn it sideways or pinch to zoom.</p>
+
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="section"><a href="#part-1"><span class="n">What is authentication?</span><span class="p">1</span></a></li>
+    <li class="section"><a href="#part-2"><span class="n">Simple authentication: with a password</span><span class="p">2</span></a></li>
+    <li class="subsection"><a href="#sub-1"><span class="n">Unprotected</span><span class="p">2</span></a></li>
+    <li class="subsection"><a href="#sub-2"><span class="n">Protected</span><span class="p">2</span></a></li>
+    <li class="problem"><a href="#problem-14-1"><span class="n">14.1 Compute Protected2 <span class="pill">Final 2019, Q7</span></span><span class="p">3</span></a></li>
+    <li class="section"><a href="#part-3"><span class="n">Strong authentication: with certificates (X.509)</span><span class="p">3</span></a></li>
+    <li class="subsection"><a href="#sub-3"><span class="n">One-way: A sends one message</span><span class="p">4</span></a></li>
+    <li class="subsection"><a href="#sub-4"><span class="n">Two-way: B answers</span><span class="p">4</span></a></li>
+    <li class="subsection"><a href="#sub-5"><span class="n">Three-way: A answers once more</span><span class="p">4</span></a></li>
+    <li class="subsection"><a href="#sub-6"><span class="n">What do we know after each procedure?</span><span class="p">5</span></a></li>
+    <li class="section"><a href="#part-4"><span class="n">The flaw of the three-way procedure</span><span class="p">5</span></a></li>
+    <li class="section"><a href="#part-5"><span class="n">One-time password (OTP)</span><span class="p">7</span></a></li>
+    <li class="subsection"><a href="#sub-7"><span class="n">Lamport’s idea: a chain of hashes</span><span class="p">7</span></a></li>
+    <li class="subsection"><a href="#sub-8"><span class="n">The procedure</span><span class="p">7</span></a></li>
+    <li class="problem"><a href="#problem-14-2"><span class="n">14.2 OTP with N&nbsp;=&nbsp;6, h(x)&nbsp;=&nbsp;(3x+4)²&nbsp;mod&nbsp;19, p₀&nbsp;=&nbsp;2 <span class="pill">Final 2018, Q12</span></span><span class="p">8</span></a></li>
+    <li class="problem"><a href="#problem-14-3"><span class="n">14.3 OTP with N&nbsp;=&nbsp;6, h(x)&nbsp;=&nbsp;(3x+2)³&nbsp;mod&nbsp;13, p₀&nbsp;=&nbsp;1</span><span class="p">9</span></a></li>
+    <li class="subsection"><a href="#sub-9"><span class="n">Three kinds of one-time passwords</span><span class="p">10</span></a></li>
+    <li class="section"><a href="#part-6"><span class="n">Small number attacks</span><span class="p">10</span></a></li>
+    <li class="subsection"><a href="#sub-10"><span class="n">On the one-time password</span><span class="p">10</span></a></li>
+    <li class="problem"><a href="#problem-14-4"><span class="n">14.4 C steals the logins of A (chain of Problem 14.2) <span class="extra">not in the lecture notes</span></span><span class="p">10</span></a></li>
+    <li class="subsection"><a href="#sub-11"><span class="n">On RSA and Diffie–Hellman</span><span class="p">11</span></a></li>
+    <li class="problem"><a href="#problem-14-5"><span class="n">14.5 Four small numbers, four attacks <span class="extra">not in the lecture notes</span></span><span class="p">11</span></a></li>
+    <li class="section"><a href="#part-7"><span class="n">MD5 <span class="reading">for reading</span></span><span class="p">11</span></a></li>
+    <li class="subsection"><a href="#sub-12"><span class="n">One step</span><span class="p">12</span></a></li>
+    <li class="problem"><a href="#problem-14-6"><span class="n">14.6 Calculate F(B,C,D) for B&nbsp;=&nbsp;11010, C&nbsp;=&nbsp;00101, D&nbsp;=&nbsp;11101 <span class="pill">Final 2019, Q8</span></span><span class="p">13</span></a></li>
+    <li class="section"><a href="#part-8"><span class="n">Exam questions</span><span class="p">13</span></a></li>
+    <li class="qa"><a href="#question-14-1"><span class="n">How is a client authenticated in the simple unprotected procedure? And in the simple protected one? <span class="pill">Final session 2026, Q10</span></span><span class="p">13</span></a></li>
+    <li class="qa"><a href="#question-14-2"><span class="n">Who is authenticated in X.509 one-way authentication? In two-way? In three-way? <span class="pill">Final session 2026, Q10</span></span><span class="p">13</span></a></li>
+    <li class="qa"><a href="#question-14-3"><span class="n">What is the flaw of the three-way procedure? What is the reason? How can it be fixed?</span><span class="p">13</span></a></li>
+    <li class="qa"><a href="#question-14-4"><span class="n">How is a client authenticated with Lamport’s one-time password? Why is a new initialization necessary? <span class="pill">Final session 2026, Q10</span></span><span class="p">13</span></a></li>
+    <li class="qa"><a href="#question-14-5"><span class="n">What is a small number attack? How is it conducted on OTP? <span class="pill">Final session 2026, Q10</span></span><span class="p">14</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>this step; a message on its way</li>
+    <li><span class="sw old"></span>a value we read; a public key</li>
+    <li><span class="sw good"></span>the answer; right, allowed</li>
+    <li><span class="sw bad"></span>wrong; an attacker; a private key</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/14-authentication/p01.webp" width="1401" height="1540" alt="Page 1 of 14: What is authentication?" decoding="async"><span class="t" id="part-1" style="top:22.18%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/14-authentication/p02.webp" width="1401" height="1637" alt="Page 2 of 14: Simple authentication: with a password; Unprotected; Protected" loading="lazy" decoding="async"><span class="t" id="part-2" style="top:0.67%"></span><span class="t" id="sub-1" style="top:4.05%"></span><span class="t" id="sub-2" style="top:38.40%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/14-authentication/p03.webp" width="1401" height="1480" alt="Page 3 of 14: Problem 14.1 Compute Protected2; Strong authentication: with certificates (X.509)" loading="lazy" decoding="async"><span class="t" id="problem-14-1" style="top:0.74%"></span><span class="t" id="part-3" style="top:72.99%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/14-authentication/p04.webp" width="1401" height="1789" alt="Page 4 of 14: One-way: A sends one message; Two-way: B answers; Three-way: A answers once more" loading="lazy" decoding="async"><span class="t" id="sub-3" style="top:0.31%"></span><span class="t" id="sub-4" style="top:54.55%"></span><span class="t" id="sub-5" style="top:76.48%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/14-authentication/p05.webp" width="1401" height="1713" alt="Page 5 of 14: What do we know after each procedure?; The flaw of the three-way procedure" loading="lazy" decoding="async"><span class="t" id="sub-6" style="top:6.40%"></span><span class="t" id="part-4" style="top:48.19%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/14-authentication/p06.webp" width="1401" height="975" alt="Page 6 of 14" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/14-authentication/p07.webp" width="1401" height="1347" alt="Page 7 of 14: One-time password (OTP); Lamport’s idea: a chain of hashes; The procedure" loading="lazy" decoding="async"><span class="t" id="part-5" style="top:0.82%"></span><span class="t" id="sub-7" style="top:34.50%"></span><span class="t" id="sub-8" style="top:83.84%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/14-authentication/p08.webp" width="1401" height="1811" alt="Page 8 of 14: Problem 14.2 OTP with N = 6, h(x) = (3x+4)² mod 19, p₀ = 2" loading="lazy" decoding="async"><span class="t" id="problem-14-2" style="top:46.52%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/14-authentication/p09.webp" width="1401" height="1404" alt="Page 9 of 14: Problem 14.3 OTP with N = 6, h(x) = (3x+2)³ mod 13, p₀ = 1" loading="lazy" decoding="async"><span class="t" id="problem-14-3" style="top:26.26%"></span></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/14-authentication/p10.webp" width="1401" height="1730" alt="Page 10 of 14: Three kinds of one-time passwords; Small number attacks; On the one-time password; Problem 14.4 C steals the logins of A (chain of Problem 14.2)" loading="lazy" decoding="async"><span class="t" id="sub-9" style="top:0.32%"></span><span class="t" id="part-6" style="top:25.01%"></span><span class="t" id="sub-10" style="top:34.94%"></span><span class="t" id="problem-14-4" style="top:41.60%"></span></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/14-authentication/p11.webp" width="1401" height="1762" alt="Page 11 of 14: On RSA and Diffie–Hellman; Problem 14.5 Four small numbers, four attacks; MD5" loading="lazy" decoding="async"><span class="t" id="sub-11" style="top:0.31%"></span><span class="t" id="problem-14-5" style="top:19.38%"></span><span class="t" id="part-7" style="top:71.30%"></span></div><span class="no" aria-hidden="true">11</span></div>
+  <div class="pg" id="p12"><div class="im"><img src="img/14-authentication/p12.webp" width="1401" height="1350" alt="Page 12 of 14: One step" loading="lazy" decoding="async"><span class="t" id="sub-12" style="top:45.17%"></span></div><span class="no" aria-hidden="true">12</span></div>
+  <div class="pg" id="p13"><div class="im"><img src="img/14-authentication/p13.webp" width="1401" height="1648" alt="Page 13 of 14: Problem 14.6 Calculate F(B,C,D) for B = 11010, C = 00101, D = 11101; Exam questions; How is a client authenticated in the simple unprotected procedure? And in the simple protected one?; Who is authenticated in X.509 one-way authentication? In two-way? In three-way?; What is the flaw of the three-way procedure? What is the reason? How can it be fixed?; How is a client authenticated with Lamport’s one-time password? Why is a new initialization necessary?" loading="lazy" decoding="async"><span class="t" id="problem-14-6" style="top:0.67%"></span><span class="t" id="part-8" style="top:29.32%"></span><span class="t" id="question-14-1" style="top:33.65%"></span><span class="t" id="question-14-2" style="top:51.50%"></span><span class="t" id="question-14-3" style="top:65.77%"></span><span class="t" id="question-14-4" style="top:80.07%"></span></div><span class="no" aria-hidden="true">13</span></div>
+  <div class="pg" id="p14"><div class="im"><img src="img/14-authentication/p14.webp" width="1401" height="1357" alt="Page 14 of 14: What is a small number attack? How is it conducted on OTP?" loading="lazy" decoding="async"><span class="t" id="question-14-5" style="top:0.10%"></span></div><span class="no" aria-hidden="true">14</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="13-elliptic-curves.html"><small>‹ Previous</small>13 · Elliptic curve cryptography (ECC)</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="15-malware.html"><small>Next ›</small>15 · Malicious software (malware)</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,8 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\node[draw=c-head,fill=white,rounded corners=.6mm,minimum width=1.05cm,minimum height=.56cm,font=\small](p3) at (0.00,0){$p_3$};
+\node[draw=c-head,fill=c-badbg,rounded corners=.6mm,minimum width=1.05cm,minimum height=.56cm,font=\small](p4) at (2.90,0){$p_4$};
+\node[draw=c-head,fill=white,rounded corners=.6mm,minimum width=1.05cm,minimum height=.56cm,font=\small](p5) at (5.80,0){$p_5$};
+\node[draw=c-head,fill=white,rounded corners=.6mm,minimum width=1.05cm,minimum height=.56cm,font=\small](p6) at (8.70,0){$p_6$};
+\draw[msgok] (p4)--node[tiny,above]{$h$: easy}(p5);\draw[msgok] (p5)--node[tiny,above]{$h$: easy}(p6);\draw[msgbad,dashed] (p4)--node[tiny,above]{not possible}(p3);
+\node[small,anchor=north,text=c-bad] at (p4.south){C heard this};\node[small,anchor=north,text=c-mute] at ([yshift=-.4mm]$(p5.south)!.5!(p6.south)$){old passwords, already used};\node[small,anchor=north,text=c-good] at (p3.south){next password};
+\end{tikzpicture}\end{adjustbox}%

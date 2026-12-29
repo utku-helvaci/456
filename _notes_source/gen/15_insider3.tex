@@ -1,0 +1,27 @@
+\begin{steps}{3}
+\step{Backdoor (trapdoor)}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-line,fill=c-soft,rounded corners=.8mm] (0,.32) rectangle (4.6,-1.58);
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt] at (.1,-0.00){if password is right:};
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt] at (.1,-0.44){\ \ open the account};
+\fill[c-badbg] (.04,-0.68) rectangle (4.56,-1.10);
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt,text=c-bad] at (.1,-0.88){if name = "maxx":};
+\fill[c-badbg] (.04,-1.12) rectangle (4.56,-1.54);
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt,text=c-bad] at (.1,-1.32){\ \ open the account};
+\end{tikzpicture}\end{adjustbox}\capt{A hidden way in. In normal use the program is perfect. It gives \textbf{more rights than allowed} (privilege escalation).}}
+\step{Easter egg}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-line,fill=c-soft,rounded corners=.8mm] (0,.32) rectangle (4.6,-1.14);
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt] at (.1,-0.00){if keys = "egg egg":};
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt] at (.1,-0.44){\ \ show a joke and};
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt] at (.1,-0.88){\ \ the programmers' names};
+\end{tikzpicture}\end{adjustbox}\capt{Also hidden, also a secret input, but \good{harmless}.}}
+\step{Logic bomb}{\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-line,fill=c-soft,rounded corners=.8mm] (0,.32) rectangle (4.6,-1.58);
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt] at (.1,-0.00){pay all workers};
+\fill[c-badbg] (.04,-0.24) rectangle (4.56,-0.66);
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt,text=c-bad] at (.1,-0.44){if I was not paid};
+\fill[c-badbg] (.04,-0.68) rectangle (4.56,-1.10);
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt,text=c-bad] at (.1,-0.88){\ \ \ 2 times in a row:};
+\fill[c-badbg] (.04,-1.12) rectangle (4.56,-1.54);
+\node[anchor=west,font=\footnotesize\ttfamily,inner sep=1pt,text=c-bad] at (.1,-1.32){\ \ crash};
+\end{tikzpicture}\end{adjustbox}\capt{Sleeps until a \textbf{condition} is true: a date, or ``I am not on the payroll any more''.}}
+\end{steps}%

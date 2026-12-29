@@ -1,0 +1,27 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[]
+\draw[draw=c-mute,fill=c-nowbg,line width=.6pt] (0.00,0.00) rectangle (2.10,0.60);
+\node[font=\small\ttfamily,align=center,inner sep=0pt] at (1.05,0.30) {06};
+\draw[draw=c-mute,fill=k5,line width=.6pt] (2.10,0.00) rectangle (4.20,0.60);
+\node[font=\small\ttfamily,align=center,inner sep=0pt] at (3.15,0.30) {00};
+\draw[draw=c-mute,fill=k5,line width=.6pt] (4.20,0.00) rectangle (6.30,0.60);
+\node[font=\small\ttfamily,align=center,inner sep=0pt] at (5.25,0.30) {00};
+\draw[draw=c-mute,fill=c-soft,line width=.6pt] (6.30,0.00) rectangle (8.40,0.60);
+\node[font=\small\ttfamily,align=center,inner sep=0pt] at (7.35,0.30) {00};
+\draw[draw=c-mute,fill=c-soft,line width=.6pt] (8.40,0.00) rectangle (10.50,0.60);
+\node[font=\small\ttfamily,align=center,inner sep=0pt] at (9.45,0.30) {00};
+\draw[draw=c-mute,fill=c-soft,line width=.6pt] (10.50,0.00) rectangle (12.60,0.60);
+\node[font=\small\ttfamily,align=center,inner sep=0pt] at (11.55,0.30) {00};
+\draw[decorate,decoration={brace,amplitude=1.4mm},c-name,line width=.7pt] (0,.68)--(6.25,.68) node[midway,above=1.3mm,lab]{first 3 bytes: \textbf{OUI}, who made it (given by IEEE)};
+\draw[decorate,decoration={brace,amplitude=1.4mm},c-name,line width=.7pt] (6.35,.68)--(12.6,.68) node[midway,above=1.3mm,lab]{last 3 bytes: number of this card};
+\draw[wire] (0,0)--(.2,-.75) (2.1,0)--(4.0,-.75);
+\draw[draw=c-mute,fill=white,line width=.6pt] (0.200,-1.25) rectangle (0.675,-.75);\node[font=\footnotesize\ttfamily] at (0.438,-1.0){0};\node[tiny,text=c-mute] at (0.438,-1.42){$b_7$};
+\draw[draw=c-mute,fill=white,line width=.6pt] (0.675,-1.25) rectangle (1.150,-.75);\node[font=\footnotesize\ttfamily] at (0.912,-1.0){0};\node[tiny,text=c-mute] at (0.912,-1.42){$b_6$};
+\draw[draw=c-mute,fill=white,line width=.6pt] (1.150,-1.25) rectangle (1.625,-.75);\node[font=\footnotesize\ttfamily] at (1.387,-1.0){0};\node[tiny,text=c-mute] at (1.387,-1.42){$b_5$};
+\draw[draw=c-mute,fill=white,line width=.6pt] (1.625,-1.25) rectangle (2.100,-.75);\node[font=\footnotesize\ttfamily] at (1.862,-1.0){0};\node[tiny,text=c-mute] at (1.862,-1.42){$b_4$};
+\draw[draw=c-mute,fill=white,line width=.6pt] (2.100,-1.25) rectangle (2.575,-.75);\node[font=\footnotesize\ttfamily] at (2.337,-1.0){0};\node[tiny,text=c-mute] at (2.337,-1.42){$b_3$};
+\draw[draw=c-mute,fill=white,line width=.6pt] (2.575,-1.25) rectangle (3.050,-.75);\node[font=\footnotesize\ttfamily] at (2.812,-1.0){1};\node[tiny,text=c-mute] at (2.812,-1.42){$b_2$};
+\draw[draw=c-mute,fill=c-nowbg,line width=.6pt] (3.050,-1.25) rectangle (3.525,-.75);\node[font=\footnotesize\ttfamily] at (3.287,-1.0){1};\node[tiny,text=c-mute] at (3.287,-1.42){$b_1$};
+\draw[draw=c-mute,fill=c-readbg,line width=.6pt] (3.525,-1.25) rectangle (4.000,-.75);\node[font=\footnotesize\ttfamily] at (3.762,-1.0){0};\node[tiny,text=c-mute] at (3.762,-1.42){$b_0$};
+\node[small,anchor=west,text=c-now] at (4.5,-.85){$b_1$:\enspace 0 = from the factory,\enspace \textbf{1 = locally administered}};
+\node[small,anchor=west,text=c-read] at (4.5,-1.3){$b_0$:\enspace 0 = unicast (one machine),\enspace 1 = multicast (a group)};
+\end{tikzpicture}\end{adjustbox}%
