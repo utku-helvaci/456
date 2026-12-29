@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 · Classical encryption – CMPE455 notes</title>
+<meta name="description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Midterm topic. Classical encryption: Caesar, key phrases, Hill cipher with every matrix, one-time pad, rail fence, columns, steganography.">
+<meta property="og:title" content="3 · Classical encryption – CMPE455 notes">
+<meta property="og:description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Midterm topic. Classical encryption: Caesar, key phrases, Hill cipher with every matrix, one-time pad, rail fence, columns, steganography.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%237ddc9a' stroke-width='5'/%3E%3Crect x='14' y='29' width='36' height='24' rx='5' fill='white'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23e07a00'/%3E%3Cpath d='M32 40v7' stroke='%23e07a00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="badge mid">midterm topic</span><span class="title">3 · Classical encryption</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../03_Classical_Encryption/03_Classical_Encryption_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>3 · Classical encryption</h1>
+  <p><span class="badge mid">midterm topic</span> 14 pages. On a phone, turn it sideways or pinch to zoom.</p>
+
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="section"><a href="#part-1"><span class="n">The words and the picture</span><span class="p">1</span></a></li>
+    <li class="subsection"><a href="#sub-1"><span class="n">How ciphers are attacked</span><span class="p">1</span></a></li>
+    <li class="subsection"><a href="#sub-2"><span class="n">When is a cipher secure?</span><span class="p">2</span></a></li>
+    <li class="section"><a href="#part-2"><span class="n">Caesar cipher</span><span class="p">2</span></a></li>
+    <li class="problem"><a href="#problem-3-1"><span class="n">3.1 Encrypt PLAIN with the Caesar cipher. Then decrypt it <span class="pill">Final 2018, Q2</span></span><span class="p">3</span></a></li>
+    <li class="section"><a href="#part-3"><span class="n">Substitution with any order of letters</span><span class="p">3</span></a></li>
+    <li class="problem"><a href="#problem-3-2"><span class="n">3.2 The text UZQSOVUOHXMOPV… is encrypted with a substitution. Which letters are e and t?</span><span class="p">3</span></a></li>
+    <li class="subsection"><a href="#sub-3"><span class="n">A key that you can remember: the key phrase</span><span class="p">4</span></a></li>
+    <li class="problem"><a href="#problem-3-3"><span class="n">3.3 Encrypt “Pierre”. Key phrase: “Pierre discusses weeks with an artificial intelligence and ends his life”</span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-3-4"><span class="n">3.4 Encrypt “November”. Key phrase: “What are the computer virus phases for execution”</span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-3-5"><span class="n">3.5 Encrypt “Software Security”. Key phrase: “MPs to vote on May’s Brexit deal on 11 December” <span class="pill">Midterm 2018, Q2</span></span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-3-6"><span class="n">3.6 Decipher SIDKHKDM AF HCRKIABIE SHIMC KD LFEAILA <span class="pill">Midterm session 2025, Q3</span></span><span class="p">6</span></a></li>
+    <li class="section"><a href="#part-4"><span class="n">Hill cipher <span class="reading">reading assignment, but asked 4 times</span></span><span class="p">6</span></a></li>
+    <li class="problem"><a href="#problem-3-7"><span class="n">3.7 Find the inverse of a 2×2 matrix&nbsp;mod&nbsp;26</span><span class="p">7</span></a></li>
+    <li class="problem"><a href="#problem-3-8"><span class="n">3.8 Encrypt “paymoremoney” with a 3×3 key, then decrypt</span><span class="p">7</span></a></li>
+    <li class="problem"><a href="#problem-3-9"><span class="n">3.9 “friday” becomes PQCFKU. Find the 2×2 key</span><span class="p">8</span></a></li>
+    <li class="problem"><a href="#problem-3-10"><span class="n">3.10 Encrypt p&nbsp;=&nbsp;“key” with the 3×3 key of Problem 3.8 <span class="pill">Final 2019, Q2</span></span><span class="p">8</span></a></li>
+    <li class="problem"><a href="#problem-3-11"><span class="n">3.11 Alphabet with space (27 symbols): encrypt “PLA” and decrypt it <span class="pill">Final 2018, Q3</span></span><span class="p">9</span></a></li>
+    <li class="problem"><a href="#problem-3-12"><span class="n">3.12 Encrypt the first block of “Hello, World!” and decrypt it <span class="pill">Midterm 2018, Q3</span></span><span class="p">10</span></a></li>
+    <li class="problem"><a href="#problem-3-13"><span class="n">3.13 Encrypt the first block of “Good morning, guys!” and decrypt it <span class="pill">Midterm 2019, Q3</span></span><span class="p">10</span></a></li>
+    <li class="section"><a href="#part-5"><span class="n">One-time pad: the unbreakable cipher</span><span class="p">11</span></a></li>
+    <li class="problem"><a href="#problem-3-14"><span class="n">3.14 One ciphertext, two keys</span><span class="p">11</span></a></li>
+    <li class="section"><a href="#part-6"><span class="n">Transposition: the letters move</span><span class="p">11</span></a></li>
+    <li class="problem"><a href="#problem-3-15"><span class="n">3.15 Rail fence with depth 2: “meet me after the toga party”</span><span class="p">11</span></a></li>
+    <li class="problem"><a href="#problem-3-16"><span class="n">3.16 Columns with the key 4 3 1 2 5 6 7: “attack postponed until two am”</span><span class="p">12</span></a></li>
+    <li class="section"><a href="#part-7"><span class="n">Steganography: hide that there is a message</span><span class="p">12</span></a></li>
+    <li class="problem"><a href="#problem-3-17"><span class="n">3.17 Find the hidden message</span><span class="p">12</span></a></li>
+    <li class="problem"><a href="#problem-3-18"><span class="n">3.18 Hide the letter A in a file, with the least significant bits</span><span class="p">13</span></a></li>
+    <li class="section"><a href="#part-8"><span class="n">Exam questions</span><span class="p">13</span></a></li>
+    <li class="qa"><a href="#question-3-1"><span class="n">Why is the Caesar cipher not secure? <span class="pill">Final 2018, Q2</span></span><span class="p">13</span></a></li>
+    <li class="qa"><a href="#question-3-2"><span class="n">What conditions must the key of a Hill cipher satisfy? What modulo is used?</span><span class="p">13</span></a></li>
+    <li class="qa"><a href="#question-3-3"><span class="n">How do you get a substitution table from a key phrase?</span><span class="p">13</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>this step; a message on its way</li>
+    <li><span class="sw old"></span>a value we read; a public key</li>
+    <li><span class="sw good"></span>the answer; right, allowed</li>
+    <li><span class="sw bad"></span>wrong; an attacker; a private key</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/03-classical/p01.webp" width="1401" height="1778" alt="Page 1 of 14: The words and the picture; How ciphers are attacked" decoding="async"><span class="t" id="part-1" style="top:17.40%"></span><span class="t" id="sub-1" style="top:67.55%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/03-classical/p02.webp" width="1401" height="1399" alt="Page 2 of 14: When is a cipher secure?; Caesar cipher" loading="lazy" decoding="async"><span class="t" id="sub-2" style="top:0.40%"></span><span class="t" id="part-2" style="top:54.68%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/03-classical/p03.webp" width="1401" height="1575" alt="Page 3 of 14: Problem 3.1 Encrypt PLAIN with the Caesar cipher. Then decrypt it; Substitution with any order of letters; Problem 3.2 The text UZQSOVUOHXMOPV… is encrypted with a substitution. Which letters are e and t?" loading="lazy" decoding="async"><span class="t" id="problem-3-1" style="top:0.70%"></span><span class="t" id="part-3" style="top:48.15%"></span><span class="t" id="problem-3-2" style="top:58.78%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/03-classical/p04.webp" width="1401" height="1092" alt="Page 4 of 14: A key that you can remember: the key phrase" loading="lazy" decoding="async"><span class="t" id="sub-3" style="top:51.47%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/03-classical/p05.webp" width="1401" height="1469" alt="Page 5 of 14: Problem 3.3 Encrypt “Pierre”. Key phrase: “Pierre discusses weeks with an artificial intelligence and ends his life”; Problem 3.4 Encrypt “November”. Key phrase: “What are the computer virus phases for execution”; Problem 3.5 Encrypt “Software Security”. Key phrase: “MPs to vote on May’s Brexit deal on 11 December”" loading="lazy" decoding="async"><span class="t" id="problem-3-3" style="top:0.75%"></span><span class="t" id="problem-3-4" style="top:33.64%"></span><span class="t" id="problem-3-5" style="top:63.75%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/03-classical/p06.webp" width="1401" height="1531" alt="Page 6 of 14: Problem 3.6 Decipher SIDKHKDM AF HCRKIABIE SHIMC KD LFEAILA; Hill cipher" loading="lazy" decoding="async"><span class="t" id="problem-3-6" style="top:0.72%"></span><span class="t" id="part-4" style="top:48.00%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/03-classical/p07.webp" width="1401" height="1528" alt="Page 7 of 14: Problem 3.7 Find the inverse of a 2×2 matrix mod 26; Problem 3.8 Encrypt “paymoremoney” with a 3×3 key, then decrypt" loading="lazy" decoding="async"><span class="t" id="problem-3-7" style="top:0.72%"></span><span class="t" id="problem-3-8" style="top:35.89%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/03-classical/p08.webp" width="1401" height="1702" alt="Page 8 of 14: Problem 3.9 “friday” becomes PQCFKU. Find the 2×2 key; Problem 3.10 Encrypt p = “key” with the 3×3 key of Problem 3.8" loading="lazy" decoding="async"><span class="t" id="problem-3-9" style="top:25.22%"></span><span class="t" id="problem-3-10" style="top:74.92%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/03-classical/p09.webp" width="1401" height="1252" alt="Page 9 of 14: Problem 3.11 Alphabet with space (27 symbols): encrypt “PLA” and decrypt it" loading="lazy" decoding="async"><span class="t" id="problem-3-11" style="top:0.88%"></span></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/03-classical/p10.webp" width="1401" height="1835" alt="Page 10 of 14: Problem 3.12 Encrypt the first block of “Hello, World!” and decrypt it; Problem 3.13 Encrypt the first block of “Good morning, guys!” and decrypt it" loading="lazy" decoding="async"><span class="t" id="problem-3-12" style="top:0.60%"></span><span class="t" id="problem-3-13" style="top:47.93%"></span></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/03-classical/p11.webp" width="1401" height="1569" alt="Page 11 of 14: One-time pad: the unbreakable cipher; Problem 3.14 One ciphertext, two keys; Transposition: the letters move; Problem 3.15 Rail fence with depth 2: “meet me after the toga party”" loading="lazy" decoding="async"><span class="t" id="part-5" style="top:0.70%"></span><span class="t" id="problem-3-14" style="top:28.76%"></span><span class="t" id="part-6" style="top:72.20%"></span><span class="t" id="problem-3-15" style="top:76.33%"></span></div><span class="no" aria-hidden="true">11</span></div>
+  <div class="pg" id="p12"><div class="im"><img src="img/03-classical/p12.webp" width="1401" height="1547" alt="Page 12 of 14: Problem 3.16 Columns with the key 4 3 1 2 5 6 7: “attack postponed until two am”; Steganography: hide that there is a message; Problem 3.17 Find the hidden message" loading="lazy" decoding="async"><span class="t" id="problem-3-16" style="top:0.71%"></span><span class="t" id="part-7" style="top:53.23%"></span><span class="t" id="problem-3-17" style="top:77.73%"></span></div><span class="no" aria-hidden="true">12</span></div>
+  <div class="pg" id="p13"><div class="im"><img src="img/03-classical/p13.webp" width="1401" height="1759" alt="Page 13 of 14: Problem 3.18 Hide the letter A in a file, with the least significant bits; Exam questions; Why is the Caesar cipher not secure?; What conditions must the key of a Hill cipher satisfy? What modulo is used?; How do you get a substitution table from a key phrase?" loading="lazy" decoding="async"><span class="t" id="problem-3-18" style="top:0.62%"></span><span class="t" id="part-8" style="top:45.47%"></span><span class="t" id="question-3-1" style="top:49.37%"></span><span class="t" id="question-3-2" style="top:57.34%"></span><span class="t" id="question-3-3" style="top:69.09%"></span></div><span class="no" aria-hidden="true">13</span></div>
+  <div class="pg" id="p14"><div class="im"><img src="img/03-classical/p14.webp" width="1401" height="636" alt="Page 14 of 14" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">14</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="02-physical-security.html"><small>‹ Previous</small>2 · Physical security</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="04-modular.html"><small>Next ›</small>4 · Modular arithmetic</a>
+</nav>
+</body>
+</html>

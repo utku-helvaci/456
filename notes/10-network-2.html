@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · Network Security 2: DNS and Wi-Fi – CMPE455 notes</title>
+<meta name="description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Final exam topic. Network Security 2: DNS and Wi-Fi: DNS step by step, cache poisoning, DNSSEC, WEP to WPA3, firewalls, tunnels, intrusion detection.">
+<meta property="og:title" content="10 · Network Security 2: DNS and Wi-Fi – CMPE455 notes">
+<meta property="og:description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Final exam topic. Network Security 2: DNS and Wi-Fi: DNS step by step, cache poisoning, DNSSEC, WEP to WPA3, firewalls, tunnels, intrusion detection.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%237ddc9a' stroke-width='5'/%3E%3Crect x='14' y='29' width='36' height='24' rx='5' fill='white'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23e07a00'/%3E%3Cpath d='M32 40v7' stroke='%23e07a00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="badge fin">FINAL EXAM</span><span class="title">10 · Network Security 2: DNS and <span class="nb">Wi-Fi</span></span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../10_Network_Security_2/10_Network_Security_2_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>10 · Network Security 2: DNS and <span class="nb">Wi-Fi</span></h1>
+  <p><span class="badge fin">FINAL EXAM</span> 10 pages. On a phone, turn it sideways or pinch to zoom.</p>
+
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="section"><a href="#part-1"><span class="n">DNS: from a name to an IP address</span><span class="p">1</span></a></li>
+    <li class="subsection"><a href="#sub-1"><span class="n">The tree of names</span><span class="p">1</span></a></li>
+    <li class="subsection"><a href="#sub-2"><span class="n">Name resolution: how the answer is found</span><span class="p">2</span></a></li>
+    <li class="subsection"><a href="#sub-3"><span class="n">DNS caching</span><span class="p">3</span></a></li>
+    <li class="section"><a href="#part-2"><span class="n">Attacks on DNS</span><span class="p">3</span></a></li>
+    <li class="subsection"><a href="#sub-4"><span class="n">Pharming and phishing</span><span class="p">3</span></a></li>
+    <li class="subsection"><a href="#sub-5"><span class="n">DNS cache poisoning (DNS spoofing)</span><span class="p">4</span></a></li>
+    <li class="subsection"><a href="#sub-6"><span class="n">DNSSEC: signed answers</span><span class="p">4</span></a></li>
+    <li class="section"><a href="#part-3"><span class="n">Wireless networks</span><span class="p">5</span></a></li>
+    <li class="subsection"><a href="#sub-7"><span class="n">How a client joins</span><span class="p">5</span></a></li>
+    <li class="subsection"><a href="#sub-8"><span class="n">Why is <span class="nb">Wi-Fi</span> more dangerous than a cable?</span><span class="p">6</span></a></li>
+    <li class="subsection"><a href="#sub-9"><span class="n">From WEP to WPA3</span><span class="p">6</span></a></li>
+    <li class="section"><a href="#part-4"><span class="n">Firewalls, tunnels, intrusion detection <span class="reading">for reading</span></span><span class="p">7</span></a></li>
+    <li class="subsection"><a href="#sub-10"><span class="n">Firewalls</span><span class="p">7</span></a></li>
+    <li class="subsection"><a href="#sub-11"><span class="n">Tunnels</span><span class="p">7</span></a></li>
+    <li class="subsection"><a href="#sub-12"><span class="n">Intrusion detection systems (IDS)</span><span class="p">8</span></a></li>
+    <li class="problem"><a href="#problem-10-1"><span class="n">10.1 Base-rate fallacy: an IDS that is 99% right <span class="extra">not in the lecture notes</span></span><span class="p">9</span></a></li>
+    <li class="section"><a href="#part-5"><span class="n">Exam questions</span><span class="p">9</span></a></li>
+    <li class="qa"><a href="#question-10-1"><span class="n">Wireless security, DNS, DNS caching, DNS cache spoofing <span class="pill">Final session 2026, Q9</span></span><span class="p">9</span></a></li>
+    <li class="qa"><a href="#question-10-2"><span class="n">What is the difference between ARP spoofing and DNS cache poisoning?</span><span class="p">9</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>this step; a message on its way</li>
+    <li><span class="sw old"></span>a value we read; a public key</li>
+    <li><span class="sw good"></span>the answer; right, allowed</li>
+    <li><span class="sw bad"></span>wrong; an attacker; a private key</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/10-network-2/p01.webp" width="1401" height="1765" alt="Page 1 of 10: DNS: from a name to an IP address; The tree of names" decoding="async"><span class="t" id="part-1" style="top:17.62%"></span><span class="t" id="sub-1" style="top:56.93%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/10-network-2/p02.webp" width="1401" height="1412" alt="Page 2 of 10: Name resolution: how the answer is found" loading="lazy" decoding="async"><span class="t" id="sub-2" style="top:0.39%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/10-network-2/p03.webp" width="1401" height="1637" alt="Page 3 of 10: DNS caching; Attacks on DNS; Pharming and phishing" loading="lazy" decoding="async"><span class="t" id="sub-3" style="top:0.34%"></span><span class="t" id="part-2" style="top:50.97%"></span><span class="t" id="sub-4" style="top:55.25%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/10-network-2/p04.webp" width="1401" height="1873" alt="Page 4 of 10: DNS cache poisoning (DNS spoofing); DNSSEC: signed answers" loading="lazy" decoding="async"><span class="t" id="sub-5" style="top:0.30%"></span><span class="t" id="sub-6" style="top:67.81%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/10-network-2/p05.webp" width="1401" height="1486" alt="Page 5 of 10: Wireless networks; How a client joins" loading="lazy" decoding="async"><span class="t" id="part-3" style="top:7.09%"></span><span class="t" id="sub-7" style="top:52.35%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/10-network-2/p06.webp" width="1401" height="1589" alt="Page 6 of 10: Why is Wi-Fi more dangerous than a cable?; From WEP to WPA3" loading="lazy" decoding="async"><span class="t" id="sub-8" style="top:0.35%"></span><span class="t" id="sub-9" style="top:34.86%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/10-network-2/p07.webp" width="1401" height="1642" alt="Page 7 of 10: Firewalls, tunnels, intrusion detection; Firewalls; Tunnels" loading="lazy" decoding="async"><span class="t" id="part-4" style="top:0.67%"></span><span class="t" id="sub-10" style="top:8.70%"></span><span class="t" id="sub-11" style="top:79.44%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/10-network-2/p08.webp" width="1401" height="1656" alt="Page 8 of 10: Intrusion detection systems (IDS)" loading="lazy" decoding="async"><span class="t" id="sub-12" style="top:76.39%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/10-network-2/p09.webp" width="1401" height="1732" alt="Page 9 of 10: Problem 10.1 Base-rate fallacy: an IDS that is 99% right; Exam questions; Wireless security, DNS, DNS caching, DNS cache spoofing; What is the difference between ARP spoofing and DNS cache poisoning?" loading="lazy" decoding="async"><span class="t" id="problem-10-1" style="top:20.12%"></span><span class="t" id="part-5" style="top:52.00%"></span><span class="t" id="question-10-1" style="top:56.83%"></span><span class="t" id="question-10-2" style="top:85.54%"></span></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/10-network-2/p10.webp" width="1401" height="834" alt="Page 10 of 10" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">10</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="09-network-1.html"><small>‹ Previous</small>9 · Network Security 1: Ethernet, ARP, IP, TCP</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="11-finite-fields.html"><small>Next ›</small>11 · Finite fields and polynomials</a>
+</nav>
+</body>
+</html>

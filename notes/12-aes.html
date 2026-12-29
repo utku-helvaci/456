@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 · Advanced Encryption Standard (AES) – CMPE455 notes</title>
+<meta name="description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Final exam topic. Advanced Encryption Standard (AES): All four steps by hand, the S-box, MixColumns, key expansion, and one complete encryption.">
+<meta property="og:title" content="12 · Advanced Encryption Standard (AES) – CMPE455 notes">
+<meta property="og:description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Final exam topic. Advanced Encryption Standard (AES): All four steps by hand, the S-box, MixColumns, key expansion, and one complete encryption.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%237ddc9a' stroke-width='5'/%3E%3Crect x='14' y='29' width='36' height='24' rx='5' fill='white'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23e07a00'/%3E%3Cpath d='M32 40v7' stroke='%23e07a00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="badge fin">FINAL EXAM</span><span class="title">12 · Advanced Encryption Standard (AES)</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../12_AES/12_AES_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>12 · Advanced Encryption Standard (AES)</h1>
+  <p><span class="badge fin">FINAL EXAM</span> 18 pages. On a phone, turn it sideways or pinch to zoom.</p>
+
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="section"><a href="#part-1"><span class="n">What is AES?</span><span class="p">1</span></a></li>
+    <li class="section"><a href="#part-2"><span class="n">The state: a 4 × 4 table of bytes</span><span class="p">2</span></a></li>
+    <li class="section"><a href="#part-3"><span class="n">The whole cipher</span><span class="p">2</span></a></li>
+    <li class="section"><a href="#part-4"><span class="n">Step 1: SubBytes</span><span class="p">4</span></a></li>
+    <li class="problem"><a href="#problem-12-1"><span class="n">12.1 Use the <span class="nb">S-box</span>: S(95), S(AB), S⁻¹(AB)</span><span class="p">4</span></a></li>
+    <li class="subsection"><a href="#sub-1"><span class="n">How the <span class="nb">S-box</span> is made</span><span class="p">4</span></a></li>
+    <li class="problem"><a href="#problem-12-2"><span class="n">12.2 Why is S(95)&nbsp;=&nbsp;2A? (1) The inverse of {95}</span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-12-3"><span class="n">12.3 Why is S(95)&nbsp;=&nbsp;2A? (2) The matrix and {63}</span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-12-4"><span class="n">12.4 S(37) with the formula</span><span class="p">6</span></a></li>
+    <li class="problem"><a href="#problem-12-5"><span class="n">12.5 Calculate the <span class="nb">S-box</span> entry (2,2) <span class="pill">Midterm 2018, Q7</span></span><span class="p">7</span></a></li>
+    <li class="problem"><a href="#problem-12-6"><span class="n">12.6 The inverse of {25} in GF(2⁸)</span><span class="p">8</span></a></li>
+    <li class="problem"><a href="#problem-12-7"><span class="n">12.7 Calculate matrix&nbsp;·&nbsp;B⊕{63} for B&nbsp;=&nbsp;{32}</span><span class="p">8</span></a></li>
+    <li class="subsection"><a href="#sub-2"><span class="n">The way back: InvSubBytes</span><span class="p">9</span></a></li>
+    <li class="problem"><a href="#problem-12-8"><span class="n">12.8 S⁻¹(2A) with the matrix</span><span class="p">9</span></a></li>
+    <li class="section"><a href="#part-5"><span class="n">Step 2: ShiftRows</span><span class="p">10</span></a></li>
+    <li class="problem"><a href="#problem-12-9"><span class="n">12.9 ShiftRows of an exam state</span><span class="p">10</span></a></li>
+    <li class="section"><a href="#part-6"><span class="n">Step 3: MixColumns</span><span class="p">10</span></a></li>
+    <li class="problem"><a href="#problem-12-10"><span class="n">12.10 The first column: 87, 6E, 46, A6 <span class="pill">Final 2018, Q9</span></span><span class="p">11</span></a></li>
+    <li class="problem"><a href="#problem-12-11"><span class="n">12.11 Show that the element in the 1st row, 2nd column is {40} <span class="pill">Final 2019, Q5</span></span><span class="p">11</span></a></li>
+    <li class="subsection"><a href="#sub-3"><span class="n">The way back: InvMixColumns</span><span class="p">12</span></a></li>
+    <li class="problem"><a href="#problem-12-12"><span class="n">12.12 Check the first element of the product</span><span class="p">12</span></a></li>
+    <li class="problem"><a href="#problem-12-13"><span class="n">12.13 Go back: from the column 47, 37, 94, ED to the element {87}</span><span class="p">13</span></a></li>
+    <li class="section"><a href="#part-7"><span class="n">Step 4: AddRoundKey</span><span class="p">13</span></a></li>
+    <li class="problem"><a href="#problem-12-14"><span class="n">12.14 The first byte of the state is {AB}, of the key {CD}</span><span class="p">13</span></a></li>
+    <li class="section"><a href="#part-8"><span class="n">Key expansion: from 4 words to 44 words</span><span class="p">14</span></a></li>
+    <li class="problem"><a href="#problem-12-15"><span class="n">12.15 Round key 8 is given. Calculate round key 9. <span class="pill">Final session 2026, Q5</span></span><span class="p">15</span></a></li>
+    <li class="section"><a href="#part-9"><span class="n">Decryption</span><span class="p">15</span></a></li>
+    <li class="problem"><a href="#problem-12-16"><span class="n">12.16 The complete encryption of one block <span class="extra">not in the lecture notes</span></span><span class="p">16</span></a></li>
+    <li class="section"><a href="#part-10"><span class="n">Exam questions</span><span class="p">17</span></a></li>
+    <li class="qa"><a href="#question-12-1"><span class="n">AES structure. How many rounds? What are the key sizes? Which field and which irreducible polynomial? <span class="pill">Final session 2026, Q4</span></span><span class="p">17</span></a></li>
+    <li class="qa"><a href="#question-12-2"><span class="n">What is the state array? What is column-major and row-major order? How do we get the ciphertext? How many round keys are there?</span><span class="p">17</span></a></li>
+    <li class="qa"><a href="#question-12-3"><span class="n">Which transformations are used in a round? Which one mixes the state with secret information? <span class="pill">Final session 2026, Q4</span></span><span class="p">17</span></a></li>
+    <li class="qa"><a href="#question-12-4"><span class="n">How is the <span class="nb">S-box</span> used and how is it constructed?</span><span class="p">17</span></a></li>
+    <li class="qa"><a href="#question-12-5"><span class="n">Explain ShiftRows and its inverse.</span><span class="p">17</span></a></li>
+    <li class="qa"><a href="#question-12-6"><span class="n">What is MixColumns? <span class="pill">Final 2019, Q5</span></span><span class="p">17</span></a></li>
+    <li class="qa"><a href="#question-12-7"><span class="n">Expanded key generation <span class="pill">Final session 2026, Q5</span></span><span class="p">17</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>this step; a message on its way</li>
+    <li><span class="sw old"></span>a value we read; a public key</li>
+    <li><span class="sw good"></span>the answer; right, allowed</li>
+    <li><span class="sw bad"></span>wrong; an attacker; a private key</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/12-aes/p01.webp" width="1401" height="1483" alt="Page 1 of 18: What is AES?" decoding="async"><span class="t" id="part-1" style="top:20.99%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/12-aes/p02.webp" width="1401" height="1414" alt="Page 2 of 18: The state: a 4 × 4 table of bytes; The whole cipher" loading="lazy" decoding="async"><span class="t" id="part-2" style="top:0.78%"></span><span class="t" id="part-3" style="top:34.99%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/12-aes/p03.webp" width="1401" height="1084" alt="Page 3 of 18" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/12-aes/p04.webp" width="1401" height="1775" alt="Page 4 of 18: Step 1: SubBytes; Problem 12.1 Use the S-box: S(95), S(AB), S⁻¹(AB); How the S-box is made" loading="lazy" decoding="async"><span class="t" id="part-4" style="top:0.62%"></span><span class="t" id="problem-12-1" style="top:42.32%"></span><span class="t" id="sub-1" style="top:78.60%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/12-aes/p05.webp" width="1401" height="1599" alt="Page 5 of 18: Problem 12.2 Why is S(95) = 2A? (1) The inverse of {95}; Problem 12.3 Why is S(95) = 2A? (2) The matrix and {63}" loading="lazy" decoding="async"><span class="t" id="problem-12-2" style="top:0.69%"></span><span class="t" id="problem-12-3" style="top:60.95%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/12-aes/p06.webp" width="1401" height="1485" alt="Page 6 of 18: Problem 12.4 S(37) with the formula" loading="lazy" decoding="async"><span class="t" id="problem-12-4" style="top:0.74%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/12-aes/p07.webp" width="1401" height="1368" alt="Page 7 of 18: Problem 12.5 Calculate the S-box entry (2,2)" loading="lazy" decoding="async"><span class="t" id="problem-12-5" style="top:0.80%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/12-aes/p08.webp" width="1401" height="1854" alt="Page 8 of 18: Problem 12.6 The inverse of {25} in GF(2⁸); Problem 12.7 Calculate matrix · B⊕{63} for B = {32}" loading="lazy" decoding="async"><span class="t" id="problem-12-6" style="top:0.59%"></span><span class="t" id="problem-12-7" style="top:65.75%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/12-aes/p09.webp" width="1401" height="1570" alt="Page 9 of 18: The way back: InvSubBytes; Problem 12.8 S⁻¹(2A) with the matrix" loading="lazy" decoding="async"><span class="t" id="sub-2" style="top:0.35%"></span><span class="t" id="problem-12-8" style="top:55.53%"></span></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/12-aes/p10.webp" width="1401" height="1474" alt="Page 10 of 18: Step 2: ShiftRows; Problem 12.9 ShiftRows of an exam state; Step 3: MixColumns" loading="lazy" decoding="async"><span class="t" id="part-5" style="top:0.74%"></span><span class="t" id="problem-12-9" style="top:28.48%"></span><span class="t" id="part-6" style="top:50.29%"></span></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/12-aes/p11.webp" width="1401" height="1529" alt="Page 11 of 18: Problem 12.10 The first column: 87, 6E, 46, A6; Problem 12.11 Show that the element in the 1st row, 2nd column is {40}" loading="lazy" decoding="async"><span class="t" id="problem-12-10" style="top:22.78%"></span><span class="t" id="problem-12-11" style="top:63.08%"></span></div><span class="no" aria-hidden="true">11</span></div>
+  <div class="pg" id="p12"><div class="im"><img src="img/12-aes/p12.webp" width="1401" height="1694" alt="Page 12 of 18: The way back: InvMixColumns; Problem 12.12 Check the first element of the product" loading="lazy" decoding="async"><span class="t" id="sub-3" style="top:51.48%"></span><span class="t" id="problem-12-12" style="top:68.31%"></span></div><span class="no" aria-hidden="true">12</span></div>
+  <div class="pg" id="p13"><div class="im"><img src="img/12-aes/p13.webp" width="1401" height="1241" alt="Page 13 of 18: Problem 12.13 Go back: from the column 47, 37, 94, ED to the element {87}; Step 4: AddRoundKey; Problem 12.14 The first byte of the state is {AB}, of the key {CD}" loading="lazy" decoding="async"><span class="t" id="problem-12-13" style="top:0.88%"></span><span class="t" id="part-7" style="top:45.84%"></span><span class="t" id="problem-12-14" style="top:69.79%"></span></div><span class="no" aria-hidden="true">13</span></div>
+  <div class="pg" id="p14"><div class="im"><img src="img/12-aes/p14.webp" width="1401" height="956" alt="Page 14 of 18: Key expansion: from 4 words to 44 words" loading="lazy" decoding="async"><span class="t" id="part-8" style="top:1.15%"></span></div><span class="no" aria-hidden="true">14</span></div>
+  <div class="pg" id="p15"><div class="im"><img src="img/12-aes/p15.webp" width="1401" height="1691" alt="Page 15 of 18: Problem 12.15 Round key 8 is given. Calculate round key 9.; Decryption" loading="lazy" decoding="async"><span class="t" id="problem-12-15" style="top:0.65%"></span><span class="t" id="part-9" style="top:61.95%"></span></div><span class="no" aria-hidden="true">15</span></div>
+  <div class="pg" id="p16"><div class="im"><img src="img/12-aes/p16.webp" width="1401" height="1721" alt="Page 16 of 18: Problem 12.16 The complete encryption of one block" loading="lazy" decoding="async"><span class="t" id="problem-12-16" style="top:0.64%"></span></div><span class="no" aria-hidden="true">16</span></div>
+  <div class="pg" id="p17"><div class="im"><img src="img/12-aes/p17.webp" width="1401" height="1835" alt="Page 17 of 18: Exam questions; AES structure. How many rounds? What are the key sizes? Which field and which irreducible polynomial?; What is the state array? What is column-major and row-major order? How do we get the ciphertext? How many round keys are there?; Which transformations are used in a round? Which one mixes the state with secret information?; How is the S-box used and how is it constructed?; Explain ShiftRows and its inverse.; What is MixColumns?; Expanded key generation" loading="lazy" decoding="async"><span class="t" id="part-10" style="top:0.60%"></span><span class="t" id="question-12-1" style="top:3.83%"></span><span class="t" id="question-12-2" style="top:16.45%"></span><span class="t" id="question-12-3" style="top:31.17%"></span><span class="t" id="question-12-4" style="top:42.22%"></span><span class="t" id="question-12-5" style="top:51.82%"></span><span class="t" id="question-12-6" style="top:59.46%"></span><span class="t" id="question-12-7" style="top:70.19%"></span></div><span class="no" aria-hidden="true">17</span></div>
+  <div class="pg" id="p18"><div class="im"><img src="img/12-aes/p18.webp" width="1401" height="522" alt="Page 18 of 18" loading="lazy" decoding="async"></div><span class="no" aria-hidden="true">18</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="11-finite-fields.html"><small>‹ Previous</small>11 · Finite fields and polynomials</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="13-elliptic-curves.html"><small>Next ›</small>13 · Elliptic curve cryptography (ECC)</a>
+</nav>
+</body>
+</html>

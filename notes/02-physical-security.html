@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 · Physical security – CMPE455 notes</title>
+<meta name="description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Midterm topic. Physical security: How locks work and how they are opened, cards and QR codes, biometrics, password files with salt, ATMs.">
+<meta property="og:title" content="2 · Physical security – CMPE455 notes">
+<meta property="og:description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Midterm topic. Physical security: How locks work and how they are opened, cards and QR codes, biometrics, password files with salt, ATMs.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%237ddc9a' stroke-width='5'/%3E%3Crect x='14' y='29' width='36' height='24' rx='5' fill='white'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23e07a00'/%3E%3Cpath d='M32 40v7' stroke='%23e07a00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="badge mid">midterm topic</span><span class="title">2 · Physical security</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../02_Physical_Security/02_Physical_Security_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>2 · Physical security</h1>
+  <p><span class="badge mid">midterm topic</span> 9 pages. On a phone, turn it sideways or pinch to zoom.</p>
+  <p class="remark"><strong>Not in this year’s list of final topics.</strong> But question 12 of the final problem session (1 January 2026) asks about it, so read it once more before the final.</p>
+
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="section"><a href="#part-1"><span class="n">Mechanical locks</span><span class="p">1</span></a></li>
+    <li class="subsection"><a href="#sub-1"><span class="n">The pin tumbler lock</span><span class="p">1</span></a></li>
+    <li class="subsection"><a href="#sub-2"><span class="n">Other locks</span><span class="p">1</span></a></li>
+    <li class="section"><a href="#part-2"><span class="n">Attacks on locks</span><span class="p">2</span></a></li>
+    <li class="subsection"><a href="#sub-3"><span class="n">Lockpicking</span><span class="p">2</span></a></li>
+    <li class="subsection"><a href="#sub-4"><span class="n">Bumping</span><span class="p">2</span></a></li>
+    <li class="subsection"><a href="#sub-5"><span class="n">Pick or bypass</span><span class="p">2</span></a></li>
+    <li class="section"><a href="#part-3"><span class="n">Authentication with cards and codes</span><span class="p">3</span></a></li>
+    <li class="subsection"><a href="#sub-6"><span class="n">SIM card: how a phone proves who it is</span><span class="p">4</span></a></li>
+    <li class="section"><a href="#part-4"><span class="n">Biometrics: something you are</span><span class="p">4</span></a></li>
+    <li class="section"><a href="#part-5"><span class="n">Password files</span><span class="p">5</span></a></li>
+    <li class="subsection"><a href="#sub-7"><span class="n">Dictionary attack</span><span class="p">5</span></a></li>
+    <li class="subsection"><a href="#sub-8"><span class="n">Salt</span><span class="p">6</span></a></li>
+    <li class="section"><a href="#part-6"><span class="n">Attacks on the computer itself</span><span class="p">6</span></a></li>
+    <li class="subsection"><a href="#sub-9"><span class="n">The environment</span><span class="p">6</span></a></li>
+    <li class="subsection"><a href="#sub-10"><span class="n">Listen and look</span><span class="p">7</span></a></li>
+    <li class="subsection"><a href="#sub-11"><span class="n">Guards, visitors, and evidence</span><span class="p">7</span></a></li>
+    <li class="section"><a href="#part-7"><span class="n">Cash machines (ATM)</span><span class="p">8</span></a></li>
+    <li class="section"><a href="#part-8"><span class="n">Exam questions</span><span class="p">8</span></a></li>
+    <li class="qa"><a href="#question-2-1"><span class="n">What is physical security? How does a mechanical lock work? <span class="pill">Final session 2026, Q12</span></span><span class="p">8</span></a></li>
+    <li class="qa"><a href="#question-2-2"><span class="n">Which attacks on mechanical locks do you know?</span><span class="p">8</span></a></li>
+    <li class="qa"><a href="#question-2-3"><span class="n">How do electronic locks work?</span><span class="p">8</span></a></li>
+    <li class="qa"><a href="#question-2-4"><span class="n">Explain authentication by bar code, QR code, SIM card, RFID and biometrics.</span><span class="p">9</span></a></li>
+    <li class="qa"><a href="#question-2-5"><span class="n">Which physical attacks on computers exist?</span><span class="p">9</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>this step; a message on its way</li>
+    <li><span class="sw old"></span>a value we read; a public key</li>
+    <li><span class="sw good"></span>the answer; right, allowed</li>
+    <li><span class="sw bad"></span>wrong; an attacker; a private key</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/02-physical-security/p01.webp" width="1401" height="1835" alt="Page 1 of 9: Mechanical locks; The pin tumbler lock; Other locks" decoding="async"><span class="t" id="part-1" style="top:24.38%"></span><span class="t" id="sub-1" style="top:34.08%"></span><span class="t" id="sub-2" style="top:73.66%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/02-physical-security/p02.webp" width="1401" height="1718" alt="Page 2 of 9: Attacks on locks; Lockpicking; Bumping; Pick or bypass" loading="lazy" decoding="async"><span class="t" id="part-2" style="top:0.64%"></span><span class="t" id="sub-3" style="top:3.36%"></span><span class="t" id="sub-4" style="top:37.95%"></span><span class="t" id="sub-5" style="top:77.35%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/02-physical-security/p03.webp" width="1401" height="1260" alt="Page 3 of 9: Authentication with cards and codes" loading="lazy" decoding="async"><span class="t" id="part-3" style="top:0.87%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/02-physical-security/p04.webp" width="1401" height="1469" alt="Page 4 of 9: SIM card: how a phone proves who it is; Biometrics: something you are" loading="lazy" decoding="async"><span class="t" id="sub-6" style="top:0.38%"></span><span class="t" id="part-4" style="top:43.63%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/02-physical-security/p05.webp" width="1401" height="1806" alt="Page 5 of 9: Password files; Dictionary attack" loading="lazy" decoding="async"><span class="t" id="part-5" style="top:31.71%"></span><span class="t" id="sub-7" style="top:61.09%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/02-physical-security/p06.webp" width="1401" height="1331" alt="Page 6 of 9: Salt; Attacks on the computer itself; The environment" loading="lazy" decoding="async"><span class="t" id="sub-8" style="top:0.42%"></span><span class="t" id="part-6" style="top:68.13%"></span><span class="t" id="sub-9" style="top:74.12%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/02-physical-security/p07.webp" width="1401" height="1287" alt="Page 7 of 9: Listen and look; Guards, visitors, and evidence" loading="lazy" decoding="async"><span class="t" id="sub-10" style="top:0.43%"></span><span class="t" id="sub-11" style="top:69.90%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/02-physical-security/p08.webp" width="1401" height="1433" alt="Page 8 of 9: Cash machines (ATM); Exam questions; What is physical security? How does a mechanical lock work?; Which attacks on mechanical locks do you know?; How do electronic locks work?" loading="lazy" decoding="async"><span class="t" id="part-7" style="top:0.77%"></span><span class="t" id="part-8" style="top:48.27%"></span><span class="t" id="question-2-1" style="top:56.24%"></span><span class="t" id="question-2-2" style="top:72.81%"></span><span class="t" id="question-2-3" style="top:87.12%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/02-physical-security/p09.webp" width="1401" height="1200" alt="Page 9 of 9: Explain authentication by bar code, QR code, SIM card, RFID and biometrics.; Which physical attacks on computers exist?" loading="lazy" decoding="async"><span class="t" id="question-2-4" style="top:0.12%"></span><span class="t" id="question-2-5" style="top:19.92%"></span></div><span class="no" aria-hidden="true">9</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="01-introduction.html"><small>‹ Previous</small>1 · Introduction to security</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="03-classical.html"><small>Next ›</small>3 · Classical encryption</a>
+</nav>
+</body>
+</html>

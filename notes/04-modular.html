@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 · Modular arithmetic – CMPE455 notes</title>
+<meta name="description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Midterm topic. Modular arithmetic: Calculating with rests: big powers, prime numbers, Euclid, inverses with every step, permutations.">
+<meta property="og:title" content="4 · Modular arithmetic – CMPE455 notes">
+<meta property="og:description" content="CMPE455 / CMSE456 Security of Computer Systems and Networks, study notes. Midterm topic. Modular arithmetic: Calculating with rests: big powers, prime numbers, Euclid, inverses with every step, permutations.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314365d'/%3E%3Cpath d='M21 30v-8a11 11 0 0 1 22 0v8' fill='none' stroke='%237ddc9a' stroke-width='5'/%3E%3Crect x='14' y='29' width='36' height='24' rx='5' fill='white'/%3E%3Ccircle cx='32' cy='39' r='4' fill='%23e07a00'/%3E%3Cpath d='M32 40v7' stroke='%23e07a00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="back" href="../index.html">‹ All topics</a>
+  <span class="badge mid">midterm topic</span><span class="title">4 · Modular arithmetic</span>
+  <a class="btn" href="#contents">Contents</a>
+  <a class="btn" href="../04_Modular_Arithmetic/04_Modular_Arithmetic_Lecture_Notes.pdf" download>PDF</a>
+</div></header>
+<div class="intro">
+  <h1>4 · Modular arithmetic</h1>
+  <p><span class="badge mid">midterm topic</span> 12 pages. On a phone, turn it sideways or pinch to zoom.</p>
+
+</div>
+<nav class="toc" id="contents" aria-label="Contents">
+  <h2>Contents</h2>
+  <ul>
+    <li class="section"><a href="#part-1"><span class="n">What is a&nbsp;mod&nbsp;n?</span><span class="p">1</span></a></li>
+    <li class="section"><a href="#part-2"><span class="n">Congruent: the same rest</span><span class="p">2</span></a></li>
+    <li class="section"><a href="#part-3"><span class="n">Calculate with the rests</span><span class="p">2</span></a></li>
+    <li class="subsection"><a href="#sub-1"><span class="n">Why do some numbers have no inverse?</span><span class="p">3</span></a></li>
+    <li class="section"><a href="#part-4"><span class="n">Big powers: square and multiply</span><span class="p">3</span></a></li>
+    <li class="problem"><a href="#problem-4-1"><span class="n">4.1 Calculate 5⁴⁰&nbsp;mod&nbsp;7 and 17³⁵&nbsp;mod&nbsp;19</span><span class="p">4</span></a></li>
+    <li class="problem"><a href="#problem-4-2"><span class="n">4.2 Calculate 31³¹&nbsp;mod&nbsp;54 and 21³⁷&nbsp;mod&nbsp;25 <span class="pill">Final 2018, Q6</span> <span class="pill">Midterm session 2025, Q17</span></span><span class="p">4</span></a></li>
+    <li class="section"><a href="#part-5"><span class="n">Prime numbers</span><span class="p">4</span></a></li>
+    <li class="problem"><a href="#problem-4-3"><span class="n">4.3 How can we check if n is a prime number? Write pseudocode <span class="pill">Midterm session 2025, Q18</span></span><span class="p">5</span></a></li>
+    <li class="section"><a href="#part-6"><span class="n">Greatest common divisor</span><span class="p">5</span></a></li>
+    <li class="subsection"><a href="#sub-2"><span class="n">Euclid’s algorithm</span><span class="p">5</span></a></li>
+    <li class="problem"><a href="#problem-4-4"><span class="n">4.4 Find gcd(1970,1066) <span class="pill">Midterm session 2025, Q19</span></span><span class="p">6</span></a></li>
+    <li class="problem"><a href="#problem-4-5"><span class="n">4.5 Six more, among them gcd(12345,678) and gcd(123,34) <span class="pill">Final 2018, Q7</span> <span class="pill">Midterm session 2025, Q20</span></span><span class="p">6</span></a></li>
+    <li class="section"><a href="#part-7"><span class="n">The inverse b⁻¹&nbsp;mod&nbsp;m</span><span class="p">7</span></a></li>
+    <li class="problem"><a href="#problem-4-6"><span class="n">4.6 Find 5⁻¹&nbsp;mod&nbsp;7, 5⁻¹&nbsp;mod&nbsp;8 and 6⁻¹&nbsp;mod&nbsp;8 <span class="pill">Midterm session 2025, Q16</span></span><span class="p">7</span></a></li>
+    <li class="subsection"><a href="#sub-3"><span class="n">Extended Euclid: the idea</span><span class="p">7</span></a></li>
+    <li class="problem"><a href="#problem-4-7"><span class="n">4.7 20⁻¹&nbsp;mod&nbsp;73 with every round of the algorithm</span><span class="p">8</span></a></li>
+    <li class="subsection"><a href="#sub-4"><span class="n">The same work in one table</span><span class="p">8</span></a></li>
+    <li class="problem"><a href="#problem-4-8"><span class="n">4.8 Find 34⁻¹&nbsp;mod&nbsp;123 with the extended Euclidean algorithm <span class="pill">Midterm session 2025, Q21</span></span><span class="p">9</span></a></li>
+    <li class="problem"><a href="#problem-4-9"><span class="n">4.9 Find 11⁻¹&nbsp;mod&nbsp;122 <span class="pill">Final 2019, Q4</span></span><span class="p">9</span></a></li>
+    <li class="problem"><a href="#problem-4-10"><span class="n">4.10 Find 131⁻¹&nbsp;mod&nbsp;200. Check the result with the definition <span class="pill">Midterm 2018, Q6</span></span><span class="p">9</span></a></li>
+    <li class="problem"><a href="#problem-4-11"><span class="n">4.11 Find 550⁻¹&nbsp;mod&nbsp;1759</span><span class="p">10</span></a></li>
+    <li class="section"><a href="#part-8"><span class="n">Permutations: a new order</span><span class="p">10</span></a></li>
+    <li class="problem"><a href="#problem-4-12"><span class="n">4.12 Find the inverse of the permutation p&nbsp;=&nbsp;(1,3,5,2,4) <span class="pill">Final 2018, Q5</span></span><span class="p">10</span></a></li>
+    <li class="problem"><a href="#problem-4-13"><span class="n">4.13 P&nbsp;=&nbsp;(159742638). Find P(578632149), then P⁻¹, then go back <span class="pill">Midterm session 2025, Q6</span></span><span class="p">11</span></a></li>
+    <li class="problem"><a href="#problem-4-14"><span class="n">4.14 Two permutations of ten numbers</span><span class="p">11</span></a></li>
+    <li class="section"><a href="#part-9"><span class="n">Exam questions</span><span class="p">12</span></a></li>
+    <li class="qa"><a href="#question-4-1"><span class="n">Write the formula that defines a multiplicative inverse in Zₙ <span class="pill">Midterm 2018, Q6</span></span><span class="p">12</span></a></li>
+    <li class="qa"><a href="#question-4-2"><span class="n">What is gcd(a,b)? How is it calculated? <span class="pill">Midterm session 2025, Q19</span></span><span class="p">12</span></a></li>
+    <li class="qa"><a href="#question-4-3"><span class="n">What is relative primality? How do you decide it? <span class="pill">Midterm session 2025, Q20</span></span><span class="p">12</span></a></li>
+    <li class="qa"><a href="#question-4-4"><span class="n">What is a prime number? <span class="pill">Midterm session 2025, Q18</span></span><span class="p">12</span></a></li>
+  </ul>
+  <ul class="legend">
+    <li><span class="sw now"></span>this step; a message on its way</li>
+    <li><span class="sw old"></span>a value we read; a public key</li>
+    <li><span class="sw good"></span>the answer; right, allowed</li>
+    <li><span class="sw bad"></span>wrong; an attacker; a private key</li>
+  </ul>
+</nav>
+<main class="pages">
+  <div class="pg" id="p1"><div class="im"><img src="img/04-modular/p01.webp" width="1401" height="1531" alt="Page 1 of 12: What is a mod n?" decoding="async"><span class="t" id="part-1" style="top:22.29%"></span></div><span class="no" aria-hidden="true">1</span></div>
+  <div class="pg" id="p2"><div class="im"><img src="img/04-modular/p02.webp" width="1401" height="1740" alt="Page 2 of 12: Congruent: the same rest; Calculate with the rests" loading="lazy" decoding="async"><span class="t" id="part-2" style="top:0.63%"></span><span class="t" id="part-3" style="top:51.45%"></span></div><span class="no" aria-hidden="true">2</span></div>
+  <div class="pg" id="p3"><div class="im"><img src="img/04-modular/p03.webp" width="1401" height="1214" alt="Page 3 of 12: Why do some numbers have no inverse?; Big powers: square and multiply" loading="lazy" decoding="async"><span class="t" id="sub-1" style="top:0.46%"></span><span class="t" id="part-4" style="top:53.41%"></span></div><span class="no" aria-hidden="true">3</span></div>
+  <div class="pg" id="p4"><div class="im"><img src="img/04-modular/p04.webp" width="1401" height="1759" alt="Page 4 of 12: Problem 4.1 Calculate 5⁴⁰ mod 7 and 17³⁵ mod 19; Problem 4.2 Calculate 31³¹ mod 54 and 21³⁷ mod 25; Prime numbers" loading="lazy" decoding="async"><span class="t" id="problem-4-1" style="top:0.62%"></span><span class="t" id="problem-4-2" style="top:30.45%"></span><span class="t" id="part-5" style="top:67.83%"></span></div><span class="no" aria-hidden="true">4</span></div>
+  <div class="pg" id="p5"><div class="im"><img src="img/04-modular/p05.webp" width="1401" height="1865" alt="Page 5 of 12: Problem 4.3 How can we check if n is a prime number? Write pseudocode; Greatest common divisor; Euclid’s algorithm" loading="lazy" decoding="async"><span class="t" id="problem-4-3" style="top:0.59%"></span><span class="t" id="part-6" style="top:36.59%"></span><span class="t" id="sub-2" style="top:58.80%"></span></div><span class="no" aria-hidden="true">5</span></div>
+  <div class="pg" id="p6"><div class="im"><img src="img/04-modular/p06.webp" width="1401" height="1876" alt="Page 6 of 12: Problem 4.4 Find gcd(1970,1066); Problem 4.5 Six more, among them gcd(12345,678) and gcd(123,34)" loading="lazy" decoding="async"><span class="t" id="problem-4-4" style="top:18.56%"></span><span class="t" id="problem-4-5" style="top:50.71%"></span></div><span class="no" aria-hidden="true">6</span></div>
+  <div class="pg" id="p7"><div class="im"><img src="img/04-modular/p07.webp" width="1401" height="1632" alt="Page 7 of 12: The inverse b⁻¹ mod m; Problem 4.6 Find 5⁻¹ mod 7, 5⁻¹ mod 8 and 6⁻¹ mod 8; Extended Euclid: the idea" loading="lazy" decoding="async"><span class="t" id="part-7" style="top:0.67%"></span><span class="t" id="problem-4-6" style="top:16.77%"></span><span class="t" id="sub-3" style="top:45.29%"></span></div><span class="no" aria-hidden="true">7</span></div>
+  <div class="pg" id="p8"><div class="im"><img src="img/04-modular/p08.webp" width="1401" height="1227" alt="Page 8 of 12: Problem 4.7 20⁻¹ mod 73 with every round of the algorithm; The same work in one table" loading="lazy" decoding="async"><span class="t" id="problem-4-7" style="top:0.89%"></span><span class="t" id="sub-4" style="top:73.26%"></span></div><span class="no" aria-hidden="true">8</span></div>
+  <div class="pg" id="p9"><div class="im"><img src="img/04-modular/p09.webp" width="1401" height="1792" alt="Page 9 of 12: Problem 4.8 Find 34⁻¹ mod 123 with the extended Euclidean algorithm; Problem 4.9 Find 11⁻¹ mod 122; Problem 4.10 Find 131⁻¹ mod 200. Check the result with the definition" loading="lazy" decoding="async"><span class="t" id="problem-4-8" style="top:0.61%"></span><span class="t" id="problem-4-9" style="top:38.95%"></span><span class="t" id="problem-4-10" style="top:64.56%"></span></div><span class="no" aria-hidden="true">9</span></div>
+  <div class="pg" id="p10"><div class="im"><img src="img/04-modular/p10.webp" width="1401" height="1618" alt="Page 10 of 12: Problem 4.11 Find 550⁻¹ mod 1759; Permutations: a new order; Problem 4.12 Find the inverse of the permutation p = (1,3,5,2,4)" loading="lazy" decoding="async"><span class="t" id="problem-4-11" style="top:0.68%"></span><span class="t" id="part-8" style="top:36.58%"></span><span class="t" id="problem-4-12" style="top:49.20%"></span></div><span class="no" aria-hidden="true">10</span></div>
+  <div class="pg" id="p11"><div class="im"><img src="img/04-modular/p11.webp" width="1401" height="1569" alt="Page 11 of 12: Problem 4.13 P = (159742638). Find P(578632149), then P⁻¹, then go back; Problem 4.14 Two permutations of ten numbers" loading="lazy" decoding="async"><span class="t" id="problem-4-13" style="top:0.70%"></span><span class="t" id="problem-4-14" style="top:67.04%"></span></div><span class="no" aria-hidden="true">11</span></div>
+  <div class="pg" id="p12"><div class="im"><img src="img/04-modular/p12.webp" width="1401" height="1653" alt="Page 12 of 12: Exam questions; Write the formula that defines a multiplicative inverse in Zₙ; What is gcd(a,b)? How is it calculated?; What is relative primality? How do you decide it?; What is a prime number?" loading="lazy" decoding="async"><span class="t" id="part-9" style="top:0.66%"></span><span class="t" id="question-4-1" style="top:4.25%"></span><span class="t" id="question-4-2" style="top:12.96%"></span><span class="t" id="question-4-3" style="top:23.41%"></span><span class="t" id="question-4-4" style="top:33.85%"></span></div><span class="no" aria-hidden="true">12</span></div>
+</main>
+<nav class="pn" aria-label="Other topics">
+  <a href="03-classical.html"><small>‹ Previous</small>3 · Classical encryption</a>
+  <a href="../index.html"><small>Back to</small>All topics</a>
+  <a class="next" href="05-des.html"><small>Next ›</small>5 · DES: Data Encryption Standard</a>
+</nav>
+</body>
+</html>
